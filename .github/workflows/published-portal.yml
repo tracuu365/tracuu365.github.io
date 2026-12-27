@@ -1,6 +1,10 @@
 name: Published portal smoke test
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/published-portal.yml'
   push:
     branches: [main]
     paths:
@@ -8,6 +12,8 @@ on:
       - 'index.html'
       - 'portal.css'
       - 'van-hoa.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
 permissions:
   contents: read
 jobs:
@@ -40,3 +46,51 @@ jobs:
             echo "LIVE PASS $path"
           done
           echo "LIVE PASS homepage and cultural portal; public HTML and navigation targets verified"
+
+      - name: Verify public sitemap and crawler access
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          import urllib.parse
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          base = "https://tracuu365.github.io/"
+          def get(path):
+              req = urllib.request.Request(base + path, headers={"User-Agent": "TraCuu365-SEO-Check/1.0", "Accept": "*/*"})
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  assert response.status == 200, (path, response.status)
+                  assert response.geturl() == base + path, (path, response.geturl())
+                  data = response.read(52_428_801)
+                  print(path or "/", response.status, response.headers.get("Content-Type"), len(data))
+                  return data
+          robots = get("robots.txt").decode("utf-8-sig")
+          assert any(line.strip().lower() == ("sitemap: " + base + "sitemap.xml").lower() for line in robots.splitlines()), "Missing sitemap declaration"
+          assert "User-agent: *" in robots and "Allow: /" in robots, "Unexpected robots directives"
+          assert not any(line.strip().lower() == "disallow: /" for line in robots.splitlines()), "Root crawling blocked"
+          data = get("sitemap.xml")
+          assert len(data) <= 52_428_800, "Sitemap exceeds 50 MiB"
+          root = ET.fromstring(data)
+          ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          assert root.tag == ns + "urlset", root.tag
+          urls = [x.text for x in root.findall(ns + "url/" + ns + "loc")]
+          assert 0 < len(urls) <= 50000 and len(urls) == len(set(urls)), "Invalid sitemap count or duplicates"
+          for url in urls:
+              assert url and url.startswith(base), url
+              parsed = urllib.parse.urlsplit(url)
+              assert not parsed.query and not parsed.fragment, url
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.canon = []; self.noindex = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "link" and a.get("rel", "").lower() == "canonical":
+                      self.canon.append(a.get("href"))
+                  if tag == "meta" and a.get("name", "").lower() in ("robots", "googlebot", "bingbot"):
+                      self.noindex |= "noindex" in a.get("content", "").lower()
+          for path in ("", "tin-hoc.html", "ai-hoc.html", "van-hoa.html", "excel-tra-cuu-du-lieu-bang-vlookup.html"):
+              assert base + path in urls, path
+              page = Page(); page.feed(get(path).decode("utf-8"))
+              assert page.canon == [base + path] and not page.noindex, (path, page.canon, page.noindex)
+          print("LIVE SEO PASS:", len(urls), "unique sitemap URLs; 5 sampled canonical pages")
+          PY
