@@ -71,6 +71,11 @@ def guide_page(g, guides):
     cat = g["cat"]
     title = e(g["title"])
     gid = g["id"]
+    seo_title = g["title"] + " – " + cat
+    seo_description = g.get("when") or g["title"]
+    if gid == "pdf-merge":
+        seo_title = "Cách ghép nhiều file PDF thành một file bằng Acrobat"
+        seo_description = "Hướng dẫn ghép nhiều file PDF thành một bằng Adobe Acrobat: thêm tệp, sắp xếp thứ tự và lưu kết quả. Lưu ý về phí và bảo mật tài liệu."
     cat_url = cat_slug(cat) + ".html"
     key = e(g.get("key", ""))
     steps = "".join("<li>"+e(t)+"</li>" for t in g["steps"])
@@ -88,7 +93,7 @@ def guide_page(g, guides):
         meta += " · Cập nhật: "+e(g["updated"])
     summary = reading_summary(" ".join(g["steps"][:2]))
     keyrow = '<div class="key-row"><code id="guideKey">'+key+'</code><button id="copyKey" type="button" hidden>Sao chép</button></div>' if key else ""
-    return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} – {e(cat)} | Tra Cứu 365</title><meta name="description" content="{e(g.get('when') or g['title'])}"><link rel="canonical" href="{BASE}{gid}.html">{og(g["title"],g.get("when") or g["title"],gid+".html")}<link rel="icon" href="tracuu360-icon.svg"><link rel="stylesheet" href="huong-dan.css"></head><body>
+    return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(seo_title)} | Tra Cứu 365</title><meta name="description" content="{e(seo_description)}"><link rel="canonical" href="{BASE}{gid}.html">{og(seo_title,seo_description,gid+".html")}<link rel="icon" href="tracuu360-icon.svg"><link rel="stylesheet" href="huong-dan.css"></head><body>
 <header class="article-top"><div class="wrap"><a class="site-brand" href="./">TRA CỨU 365</a><a class="home-action" href="tin-hoc.html">Tìm hướng dẫn khác</a></div></header>
 <main class="article-main"><nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="{cat_url}">{e(cat)}</a> › <span aria-current="page">{title}</span></nav>
 <article class="article-body" data-guide-id="{gid}"><div class="tag tc-article-meta">{meta}</div><h1>{title}</h1><p>{e(g.get('when',''))}</p>{summary}{scope_row}{keyrow}<h2>Các bước thực hiện</h2><ol>{steps}</ol><p class="quality-example"><strong>Ví dụ:</strong> {e(g['example'])}</p><div class="note"><strong>Lưu ý:</strong> {e(g['note'])}</div>{src}
@@ -116,7 +121,11 @@ def sync_office(guides):
         nav = " ".join('<a href="'+cat_slug(k)+'.html"'+(' aria-current="page"' if k==cat else '')+'>'+k+'</a>' for k in categories)
         ai_portal = '<aside class="tc-reading-summary"><strong>Học AI có lộ trình</strong><p>Đây là nhóm hướng dẫn AI ứng dụng trong Tin học thực hành. Muốn học AI từ đầu hoặc tra cứu thư viện 550 mục, hãy đến <a href="ai-hoc.html">cổng học AI chính</a>.</p></aside>' if cat == "AI" else ""
         category_nav = '<details class="category-picker"><summary>Chọn chuyên mục Tin học ('+str(len(categories))+')</summary><nav class="category-links" aria-label="Danh mục">'+nav+'</nav></details>'
-        page = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hướng dẫn {cat} | Tra Cứu 365</title><meta name="description" content="{len(items)} hướng dẫn {cat} bằng tiếng Việt."><link rel="canonical" href="{BASE}{cat_slug(cat)}.html">{og("Hướng dẫn "+cat, str(len(items))+" hướng dẫn từng bước bằng tiếng Việt.", cat_slug(cat)+".html")}<link rel="stylesheet" href="huong-dan.css"><link rel="icon" href="tracuu360-icon.svg"><script src="theme.js" defer></script></head><body><header class="article-top"><div class="wrap"><a class="site-brand" href="./">TRA CỨU 365</a><a class="home-action" href="tin-hoc.html">Tìm hướng dẫn khác</a></div></header><main class="article-main"><nav class="crumbs"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › {cat}</nav><div class="category-body"><h1>Hướng dẫn {cat}</h1><p>{len(items)} hướng dẫn từng bước bằng tiếng Việt.</p>{ai_portal}{category_nav}{''.join(sections)}</div></main></body></html>"""
+        seo_title, seo_description = {
+            "Excel": ("Hướng dẫn Excel từ cơ bản đến nâng cao", "Học Excel qua hướng dẫn từng bước: định dạng bảng tính, công thức và hàm Excel, tra cứu dữ liệu, lọc và sắp xếp, biểu đồ, xử lý lỗi."),
+            "Word": ("Hướng dẫn sử dụng Word: soạn thảo và định dạng văn bản", "Học Microsoft Word bằng tiếng Việt: soạn thảo, căn lề, định dạng văn bản, đánh số trang, tạo bảng, in và xuất PDF theo từng bước."),
+        }.get(cat, ("Hướng dẫn "+cat, str(len(items))+" hướng dẫn "+cat+" bằng tiếng Việt."))
+        page = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(seo_title)} | Tra Cứu 365</title><meta name="description" content="{e(seo_description)}"><link rel="canonical" href="{BASE}{cat_slug(cat)}.html">{og(seo_title, seo_description, cat_slug(cat)+".html")}<link rel="stylesheet" href="huong-dan.css"><link rel="icon" href="tracuu360-icon.svg"><script src="theme.js" defer></script></head><body><header class="article-top"><div class="wrap"><a class="site-brand" href="./">TRA CỨU 365</a><a class="home-action" href="tin-hoc.html">Tìm hướng dẫn khác</a></div></header><main class="article-main"><nav class="crumbs"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › {cat}</nav><div class="category-body"><h1>Hướng dẫn {cat}</h1><p>{len(items)} hướng dẫn từng bước bằng tiếng Việt.</p>{ai_portal}{category_nav}{''.join(sections)}</div></main></body></html>"""
         (ROOT / (cat_slug(cat)+".html")).write_text(page,encoding="utf-8")
     print(f"Synchronized {len(guides)} office pages and {len(categories)} category pages")
 
