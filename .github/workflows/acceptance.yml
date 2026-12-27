@@ -94,20 +94,31 @@ jobs:
               await page.locator('#hits').getByText(/Kinh Dịch/i).first().waitFor();
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.goto(base+'tin-hoc.html');
-              await page.locator('#results .card').first().waitFor();
+              await page.locator('#topTasksList li').first().waitFor();
               assert.equal(await page.locator('.module-grid .module-card').count(),6);
-              assert.equal(await page.locator('#results .card').count(),12);
-              assert.equal(await page.locator('#results [data-open]').first().getAttribute('href'),'excel-tra-cuu-du-lieu-bang-vlookup.html');
+              assert.equal(await page.locator('#topTasksList li').count(),12);
+              assert.equal(await page.locator('#results .card').count(),0);
+              assert.equal(await page.locator('#topTasksList [data-open]').first().getAttribute('href'),'excel-tra-cuu-du-lieu-bang-vlookup.html');
               assert.equal(await page.locator('#cats [data-cat]').count(),36);
               assert.equal(await page.locator('#cats [data-cat]').evaluateAll(es=>new Set(es.map(e=>e.dataset.cat)).size),36);
               assert(await page.locator('#count').textContent().then(t=>t.includes(guides.length+' / '+guides.length)));
               assert(!(await page.locator('#advancedFilters').evaluate(e=>e.open)));
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.locator('#moreResults').click();
-              assert.equal(await page.locator('#results .card').count(),24);
+              assert.equal(await page.locator('#results .card').count(),12);
+              assert.equal(await page.locator('#topTasksList li').count(),12);
+              await page.locator('#q').fill('ham vlookup');
+              await page.locator('#go').click();
+              assert.equal(await page.locator('#results [data-open]').first().getAttribute('href'),'excel-tra-cuu-du-lieu-bang-vlookup.html');
+              assert(!(await page.locator('#topTasksList').isVisible()));
               await page.locator('[data-fav="excel-tra-cuu-du-lieu-bang-vlookup"]').click();
               assert(await page.locator('[data-fav="excel-tra-cuu-du-lieu-bang-vlookup"]').getAttribute('aria-pressed')==='true');
               await page.locator('[data-fav="excel-tra-cuu-du-lieu-bang-vlookup"]').click();
+              for(const [term,id] of [["ham sum","excel-tinh-tong-bang-sum"],["hàm sum","excel-tinh-tong-bang-sum"],["ham if","excel-kiem-tra-dieu-kien-bang-if"],["ham vlookup","excel-tra-cuu-du-lieu-bang-vlookup"]]){
+                await page.locator('#q').fill(term);await page.locator('#go').click();
+                assert.equal(await page.locator('#results [data-open]').first().getAttribute('href'),id+'.html');
+              }
+              await page.goto(base+'tin-hoc.html');
               await page.locator('.module-card[href="word.html"]').click();
               await page.waitForURL(base+'word.html');
               await page.goto(base+'tin-hoc.html');
