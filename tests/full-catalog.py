@@ -66,6 +66,13 @@ for g in guides:
         assert all(x in "".join(p.text) for x in g.get("platform",[])+g.get("versions",[])), path
         internal(p,path)
         continue
+    if g["id"] == "excel-tra-cuu-xlookup":
+        # Still enforce all ordinary source-record parity below.
+        assert "<!-- custom-guide:xlookup-v1 -->" in html, path
+        assert "<table>" in html and "Bảng dữ liệu A1:C4" in html, path
+        assert "SP02" in html and "SP99" in html, path
+        assert '0,-1)' in html and "Tìm sang trái" in html, path
+        assert "excel-tra-cuu-index-match.html" in p.links and "excel-sua-loi-na.html" in p.links, path
     assert "Tóm tắt 30 giây" in html and "Đọc khoảng" in html, path
     if not g.get("updated"): assert "Cập nhật:" not in html, path
     assert p.h1==[g["title"]],path
