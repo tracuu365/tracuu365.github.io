@@ -40,6 +40,16 @@ with tempfile.TemporaryDirectory() as directory:
                 raise AssertionError("Invalid gallery accepted")
     finally:
         builder.ROOT = original_root
+# Actionable note links: local guide or verified Microsoft support route.
+note_sample={"id":"test","noteLinks":[{"label":"Sửa lỗi","href":"fix.html"}]}
+assert 'href="fix.html"' in builder.guide_note_links(note_sample,[{"id":"test"},{"id":"fix"}])
+for href in ("missing.html","test.html","javascript:alert(1)","https://example.com/foo"):
+    try:
+        builder.guide_note_links({"id":"test","noteLinks":[{"label":"Sửa lỗi","href":href}]},[{"id":"test"}])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid note link accepted")
 def slug(s):
     return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFD",s.lower().replace("đ","d")).encode("ascii","ignore").decode()).strip("-")
 class Page(HTMLParser):
@@ -131,6 +141,10 @@ for g in guides:
     else:
         assert 'class="quality-example"' not in html,path
     assert any(g["note"] in t for t in p.text),path
+    note_links=builder.guide_note_links(g,guides)
+    assert (note_links in html if note_links else 'class="note-links"' not in html),path
+    for link in g.get("noteLinks", []):
+        assert link["href"] in p.links and link["label"] in p.text,path
     assert g["source"].startswith("https://"),path
     assert "<p>Nguồn:" not in html,path
     assert p.canon==[BASE+path],path
