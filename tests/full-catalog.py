@@ -66,7 +66,12 @@ for g in guides:
         assert all(x in "".join(p.text) for x in g.get("platform",[])+g.get("versions",[])), path
         internal(p,path)
         continue
-    assert "Tóm tắt 30 giây" in html and "Đọc khoảng" in html, path
+    if g.get("compactPilot"):
+        assert g["cat"] == "Excel" and len(g["steps"]) <= 7, path
+        assert "Tóm tắt 30 giây" not in html, path
+    else:
+        assert "Tóm tắt 30 giây" in html, path
+    assert "Đọc khoảng" in html, path
     if not g.get("updated"): assert "Cập nhật:" not in html, path
     assert p.h1==[g["title"]],path
     assert p.steps==g["steps"],path
@@ -79,6 +84,7 @@ for g in guides:
     assert p.keys==([g["key"]] if g["key"] else []),path
     assert "saveGuide" in p.ids,path
     assert indexed[g["id"]]["title"]==g["title"],path
+    assert indexed[g["id"]]["url"]==path,path
     assert indexed[g["id"]]["category"]==g["cat"],path
     assert all(x in "".join(p.text) for x in g.get("platform",[])+g.get("versions",[])),path
     internal(p,path);steps+=len(g["steps"])
