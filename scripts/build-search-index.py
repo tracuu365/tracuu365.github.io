@@ -106,6 +106,34 @@ def guide_show_example(g):
         for t in [g.get("when", ""), *g["steps"]]
     )
 
+def guide_step_gallery(g):
+    """Render only verified local screenshots, in the original step order."""
+    images = g.get("stepImages", [])
+    if not images:
+        return ""
+    if not isinstance(images, list):
+        raise ValueError("Invalid stepImages: "+g["id"])
+    e = lambda x: escape(str(x), quote=True)
+    figures = []
+    previous = 0
+    seen_paths = set()
+    for image in images:
+        step = image.get("step")
+        path = image.get("src", "")
+        if type(step) is not int or not previous < step <= len(g["steps"]):
+            raise ValueError("Invalid screenshot step order: "+g["id"])
+        if not re.fullmatch(r"assets/steps/[a-z0-9-]+/[a-z0-9-]+\.(?:png|jpg|jpeg|webp)", path) or path in seen_paths or not (ROOT/path).is_file():
+            raise ValueError("Missing or invalid screenshot asset: "+path)
+        if any(not isinstance(image.get(k), str) or not image[k].strip() for k in ("alt", "caption", "version", "rights")):
+            raise ValueError("Missing screenshot description/version/rights: "+path)
+        if image.get("creditRequired") and not image.get("credit", "").strip():
+            raise ValueError("Missing required screenshot credit: "+path)
+        credit = '<small class="step-credit">'+e(image["credit"])+'</small>' if image.get("credit") else ""
+        figures.append('<figure class="step-image" data-step="'+str(step)+'"><figcaption><strong>Bước '+str(step)+'</strong> — '+e(image["caption"])+' <small>('+e(image["version"])+')</small></figcaption><img src="'+e(path)+'" alt="'+e(image["alt"])+'" loading="lazy" decoding="async">'+credit+'</figure>')
+        previous = step
+        seen_paths.add(path)
+    return '<section class="step-gallery" aria-label="Ảnh minh họa theo từng bước"><h2>Hình ảnh minh họa</h2>'+''.join(figures)+'</section>'
+
 def guide_page(g, guides):
     e = lambda x: escape(str(x), quote=True)
     cat = g["cat"]
@@ -137,7 +165,7 @@ def guide_page(g, guides):
     return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(seo_title)} | Tra Cứu 365</title><meta name="description" content="{e(seo_description)}"><link rel="canonical" href="{BASE}{gid}.html">{og(seo_title,seo_description,gid+".html")}<link rel="icon" href="tracuu360-icon.svg"><link rel="stylesheet" href="huong-dan.css"></head><body>
 <header class="article-top"><div class="wrap"><a class="site-brand" href="./">TRA CỨU 365</a><a class="home-action" href="tin-hoc.html">Tìm hướng dẫn khác</a></div></header>
 <main class="article-main"><nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="{cat_url}">{e(cat)}</a> › <span aria-current="page">{title}</span></nav>
-<article class="article-body" data-guide-id="{gid}"><div class="tag tc-article-meta">{meta}</div><h1>{title}</h1><p>{e(g.get('when',''))}</p>{scope_row}{keyrow}<h2>Các bước thực hiện</h2><ol>{steps}</ol>{example}<div class="note"><strong>Lưu ý:</strong> {e(g['note'])}</div>{src}
+<article class="article-body" data-guide-id="{gid}"><div class="tag tc-article-meta">{meta}</div><h1>{title}</h1><p>{e(g.get('when',''))}</p>{scope_row}{keyrow}<h2>Các bước thực hiện</h2><ol>{steps}</ol>{example}<div class="note"><strong>Lưu ý:</strong> {e(g['note'])}</div>{src}{guide_step_gallery(g)}
 <div class="article-actions"><button type="button" id="saveGuide" aria-pressed="false" hidden>♡ Lưu yêu thích</button><a class="article-btn" href="tin-hoc.html">Tra cứu vấn đề khác</a></div><section><h2>Hướng dẫn liên quan</h2><ul class="related-list">{links}</ul></section><p><a href="{cat_url}">Xem tất cả hướng dẫn {e(cat)}</a></p></article><footer class="article-foot"><b>Tra Cứu 365</b><p>Hướng dẫn miễn phí bằng tiếng Việt. Menu và tính năng có thể khác tùy phiên bản phần mềm. Bài yêu thích lưu trên trình duyệt này.</p></footer></main>
 <script src="guide-actions.js" defer></script><script src="site-local.js" defer></script></body></html>"""
 
