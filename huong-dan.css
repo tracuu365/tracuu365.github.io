@@ -210,3 +210,6 @@ body{font:1rem/1.65 var(--tc-font-sans)}h1,h2,h3{font-family:var(--tc-font-serif
 .category-picker{border:1px solid var(--tc-border);border-radius:10px;margin:12px 0 20px;padding:0 12px}.category-picker summary{font-weight:650;cursor:pointer;min-height:44px;padding:10px 0;color:var(--tc-brand)}.category-picker .category-links{margin:0 0 12px}.article-body .tc-reading-summary h2{margin-top:0;font-size:1.15rem}.article-body .tc-reading-summary p{margin-bottom:0}
 
 .tc-reading-summary a{color:var(--tc-brand)}
+
+/* Ordered screenshots after the instructions; labels do not alter source images. */
+.step-gallery{margin:24px 0 16px;min-width:0}.step-gallery .step-image{margin:0 0 18px;padding:10px;border:1px solid var(--tc-border);border-radius:10px;min-width:0}.step-image figcaption{margin:0 0 8px;overflow-wrap:anywhere}.step-image figcaption strong{color:var(--tc-brand)}.step-image img{display:block;max-width:100%;width:auto;height:auto;margin:auto;border-radius:4px}.step-image small{font-size:.85em}.step-credit{display:block;margin-top:6px;overflow-wrap:anywhere}

@@ -11,6 +11,35 @@ assert builder.guide_key_mode({"key":"Ctrl + Z","steps":["Nhấn Ctrl+Z."]})=="n
 assert builder.guide_key_mode({"key":"Ctrl + Z","steps":["Hoàn tác."]})=="text"
 assert builder.guide_key_mode({"key":"=SUM(A1:A3)","steps":["Nhập =SUM(A1:A3)."]})=="copy"
 assert not builder.guide_show_example({"when":"Cộng số.","steps":["Nhập công thức."],"example":"Cộng số."})
+# Exercise the gallery with a temporary local test asset, never a public placeholder.
+import tempfile
+from shutil import copyfile
+with tempfile.TemporaryDirectory() as directory:
+    original_root = builder.ROOT
+    try:
+        builder.ROOT = Path(directory)
+        asset_dir = builder.ROOT / "assets/steps/test"
+        asset_dir.mkdir(parents=True)
+        images = []
+        for step in (1, 2, 3):
+            name = f"step-{step}.png"
+            copyfile(ROOT / "assets/share.png", asset_dir / name)
+            images.append({"step":step,"src":"assets/steps/test/"+name,"alt":f"Ảnh thử {step}","caption":f"Thao tác {step}","version":"Test","rights":"Test fixture only"})
+        sample = {"id":"test","steps":["A","B","C"],"stepImages":images}
+        gallery = builder.guide_step_gallery(sample)
+        assert gallery.count('loading="lazy"') == 3
+        assert re.findall(r'data-step="(\d+)"', gallery) == ["1","2","3"]
+        assert all(f"Bước {step}" in gallery for step in (1,2,3))
+        assert builder.guide_step_gallery({"id":"test","steps":["A"]}) == ""
+        for invalid in ([images[1],images[0]], [{**images[0],"src":"https://example.com/img.png"}], [{**images[0],"rights":""}], [{**images[0],"creditRequired":True}]):
+            try:
+                builder.guide_step_gallery({**sample,"stepImages":invalid})
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Invalid gallery accepted")
+    finally:
+        builder.ROOT = original_root
 def slug(s):
     return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFD",s.lower().replace("đ","d")).encode("ascii","ignore").decode()).strip("-")
 class Page(HTMLParser):
@@ -93,6 +122,9 @@ for g in guides:
     if not g.get("updated"): assert "Cập nhật:" not in html, path
     assert p.h1==[g["title"]],path
     assert p.steps==g["steps"],path
+    gallery=builder.guide_step_gallery(g)
+    assert (gallery in html if gallery else 'class="step-gallery"' not in html),path
+    if gallery: assert html.index(gallery)>html.index("</ol>") and html.index(gallery)<html.index('class="article-actions"'),path
     assert g["when"] in p.text,path
     if builder.guide_show_example(g):
         assert any(g["example"] in t for t in p.text),path

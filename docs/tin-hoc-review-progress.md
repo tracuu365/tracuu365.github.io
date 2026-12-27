@@ -66,3 +66,10 @@ Hồ sơ cũ content-verification-711.json có 711 ID hiện còn, 85 có source
 ## Tiếp nối
 
 Xử lý PR #5 trước khi thay data/office-guides.js; sau khi CI xanh và merge, thực thi nhóm Word đã đối chiếu, dùng mẫu ngắn có nguồn đúng thao tác nhưng không lược cảnh báo; kiểm tra generator, HTML, link và index. Rà tiếp Word/Excel/PowerPoint/Windows/PDF theo nhóm nhỏ có bằng chứng. Chưa nhóm nào đạt nghiệm thu toàn diện trong lượt này. Ghi riêng: đã đọc nguồn, đã sửa, CI đạt, deploy, smoke test HTTP và kiểm thử phần mềm gốc nếu thực hiện được. Chưa nghiệm thu các nhóm chỉ dựa trên danh mục hoặc CI cấu trúc.
+
+## 28/12/2026 — Ảnh cuối bài theo bước
+
+- PR #11 (0d7a004): search regression, Website acceptance và Pages đều success. 791 bài đã qua kiểm thử cấu trúc ở HEAD trước thay đổi này; chưa nghiệm thu nội dung.
+- Sửa 1 bài Word `word-doi-font-chu-va-co-chu`: chỉ rõ vị trí ô tên font và ô số liền kề, gộp ví dụ vào thao tác, đối chiếu Microsoft Support Add and edit text và Change the font size (https://support.microsoft.com/en-us/office/fonts/change-the-font-size). Chưa chạy trên Word desktop.
+- Trình sinh hỗ trợ `stepImages`: mảng theo thứ tự bước, mỗi phần tử có `step`, `src` (ảnh local dưới assets/steps/), `alt`, `caption`, `version`, `rights` (căn cứ nội bộ), `creditRequired` và `credit` nếu bắt buộc. Không render nếu không có ảnh; test fixture chỉ ở thư mục tạm. Nhãn đặt bên ngoài ảnh, không sửa ảnh nếu giấy phép không cho phép.
+- Backlog ưu tiên: Word desktop Windows, cùng một phiên bản: 1) bôi đen đoạn chữ; 2) thẻ Home, nhóm Font, danh sách font; 3) ô Font Size cạnh tên font. Cần ảnh thật, không có dữ liệu cá nhân, căn cứ quyền sử dụng và đánh dấu vị trí nếu được phép. Microsoft https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions yêu cầu không chỉnh sửa ngoài đổi kích thước và không dùng phần cắt của screenshot theo điều kiện thông thường. Chưa xác nhận nguồn ảnh đáp ứng tất cả điều kiện; 0 ảnh công khai mới. Không dùng ảnh giả hoặc hotlink.
