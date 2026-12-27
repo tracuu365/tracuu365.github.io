@@ -86,6 +86,26 @@ def guide_description(g):
     return description
 
 
+def guide_normalize(value):
+    return re.sub(r"[\s.!?…“”‘’]+", "", value.casefold())
+
+def guide_key_mode(g):
+    key = g.get("key", "")
+    if not key:
+        return "none"
+    shortcut = r"(?:(?:Ctrl|Alt|Shift|Windows|Win|Cmd|Command|Option)\s*\+\s*)+(?:[A-Za-z0-9]+|[^\s/])"
+    parts = key.split(" / ")
+    if all(re.fullmatch(shortcut, part.strip(), re.I) for part in parts):
+        steps = guide_normalize(" ".join(g["steps"]))
+        return "none" if all(guide_normalize(part) in steps for part in parts) else "text"
+    return "copy"
+
+def guide_show_example(g):
+    return not g.get("exampleRedundant") and not any(
+        guide_normalize(g["example"]) == guide_normalize(t)
+        for t in [g.get("when", ""), *g["steps"]]
+    )
+
 def guide_page(g, guides):
     e = lambda x: escape(str(x), quote=True)
     cat = g["cat"]
@@ -106,18 +126,18 @@ def guide_page(g, guides):
     if g.get("relatedSource", "").startswith("https://"):
         src += '<p><a href="'+e(g["relatedSource"])+'" target="_blank" rel="noopener noreferrer">Thông báo thay đổi sản phẩm</a></p>'
     scope = " · ".join(g.get("platform", []) + g.get("versions", []))
-    scope_row = "<p><strong>Nền tảng / phiên bản đã nêu:</strong> "+e(scope)+". "+e(g.get("compatibility","Kiểm tra phiên bản thực tế trước khi áp dụng."))+"</p>" if scope else ""
-    if g.get("compactPilot") and scope:
-        scope_row = "<p><strong>Nền tảng:</strong> "+e(scope)+".</p>"
-    meta = e(cat)+" · "+e(g["type"])+" · Đọc khoảng "+str(reading_minutes(g.get("when"), *g["steps"], g["example"], g["note"]))+" phút (ước tính)"
+    scope_row = ""
+    # Show meaningful version/platform information once, without generic disclaimers.
+    meta = e(cat)+" · "+e(g["type"])+(" · "+e(scope) if scope else "")+" · Đọc khoảng "+str(reading_minutes(g.get("when"), *g["steps"], g["example"], g["note"]))+" phút (ước tính)"
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", g.get("updated","")):
         meta += " · Cập nhật: "+e(g["updated"])
-    summary = "" if g.get("compactPilot") else reading_summary(" ".join(g["steps"][:2]))
-    keyrow = '<div class="key-row"><code id="guideKey">'+key+'</code><button id="copyKey" type="button" hidden>Sao chép</button></div>' if key else ""
+    mode = guide_key_mode(g)
+    keyrow = '<div class="key-row"><code id="guideKey">'+key+'</code><button id="copyKey" type="button" hidden>Sao chép</button></div>' if mode == "copy" else ('<p><code id="guideKey">'+key+'</code></p>' if mode == "text" else "")
+    example = '<p class="quality-example"><strong>Ví dụ:</strong> '+e(g["example"])+'</p>' if guide_show_example(g) else ""
     return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(seo_title)} | Tra Cứu 365</title><meta name="description" content="{e(seo_description)}"><link rel="canonical" href="{BASE}{gid}.html">{og(seo_title,seo_description,gid+".html")}<link rel="icon" href="tracuu360-icon.svg"><link rel="stylesheet" href="huong-dan.css"></head><body>
 <header class="article-top"><div class="wrap"><a class="site-brand" href="./">TRA CỨU 365</a><a class="home-action" href="tin-hoc.html">Tìm hướng dẫn khác</a></div></header>
 <main class="article-main"><nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="{cat_url}">{e(cat)}</a> › <span aria-current="page">{title}</span></nav>
-<article class="article-body" data-guide-id="{gid}"><div class="tag tc-article-meta">{meta}</div><h1>{title}</h1><p>{e(g.get('when',''))}</p>{summary}{scope_row}{keyrow}<h2>Các bước thực hiện</h2><ol>{steps}</ol><p class="quality-example"><strong>Ví dụ:</strong> {e(g['example'])}</p><div class="note"><strong>Lưu ý:</strong> {e(g['note'])}</div>{src}
+<article class="article-body" data-guide-id="{gid}"><div class="tag tc-article-meta">{meta}</div><h1>{title}</h1><p>{e(g.get('when',''))}</p>{scope_row}{keyrow}<h2>Các bước thực hiện</h2><ol>{steps}</ol>{example}<div class="note"><strong>Lưu ý:</strong> {e(g['note'])}</div>{src}
 <div class="article-actions"><button type="button" id="saveGuide" aria-pressed="false" hidden>♡ Lưu yêu thích</button><a class="article-btn" href="tin-hoc.html">Tra cứu vấn đề khác</a></div><section><h2>Hướng dẫn liên quan</h2><ul class="related-list">{links}</ul></section><p><a href="{cat_url}">Xem tất cả hướng dẫn {e(cat)}</a></p></article><footer class="article-foot"><b>Tra Cứu 365</b><p>Hướng dẫn miễn phí bằng tiếng Việt. Menu và tính năng có thể khác tùy phiên bản phần mềm. Bài yêu thích lưu trên trình duyệt này.</p></footer></main>
 <script src="guide-actions.js" defer></script><script src="site-local.js" defer></script></body></html>"""
 
