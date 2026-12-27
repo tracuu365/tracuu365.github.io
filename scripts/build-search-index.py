@@ -66,13 +66,33 @@ def update_sitemap(urls):
     tree.write(path, encoding="utf-8", xml_declaration=True)
 
 
+def guide_description(g):
+    # Keep the original use case; enrich short snippets with actual instructions,
+    # not generic keywords or promises absent from the guide.
+    description = " ".join((g.get("when") or g["title"]).split())
+    if len(description) >= 65:
+        return description
+    description = description.rstrip(".") + "."
+    for step in g["steps"]:
+        step = " ".join(step.split()).rstrip(".") + "."
+        if step.casefold() in description.casefold():
+            continue
+        candidate = description + " " + step
+        if len(candidate) > 155:
+            break
+        description = candidate
+        if len(description) >= 100:
+            break
+    return description
+
+
 def guide_page(g, guides):
     e = lambda x: escape(str(x), quote=True)
     cat = g["cat"]
     title = e(g["title"])
     gid = g["id"]
     seo_title = g["title"] + " – " + cat
-    seo_description = g.get("when") or g["title"]
+    seo_description = guide_description(g)
     if gid == "pdf-merge":
         seo_title = "Cách ghép nhiều file PDF thành một file bằng Acrobat"
         seo_description = "Hướng dẫn ghép nhiều file PDF thành một bằng Adobe Acrobat: thêm tệp, sắp xếp thứ tự và lưu kết quả. Lưu ý về phí và bảo mật tài liệu."
