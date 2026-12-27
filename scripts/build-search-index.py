@@ -101,9 +101,8 @@ def guide_page(g, guides):
     steps = "".join("<li>"+e(t)+"</li>" for t in g["steps"])
     related = [x for x in guides if x["cat"] == cat and x["id"] != gid and x.get("group") == g.get("group")][:(3 if g.get("compactPilot") else 4)]
     links = "".join('<li><a href="'+e(x["id"])+'.html">'+e(x["title"])+"</a></li>" for x in related)
-    source = g.get("source", "")
-    label = "Microsoft Support" if g.get("compactPilot") and source.startswith("https://support.microsoft.com/") else ("Tài liệu tổng quan chính thức" if g.get("sourceKind") == "general" else "Tài liệu tham khảo")
-    src = '<p>Nguồn: <a href="'+e(source)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></p>' if isinstance(source,str) and source.startswith("https://") else ""
+    # Ordinary references stay in the source data, not the practical guide UI.
+    src = ""
     if g.get("relatedSource", "").startswith("https://"):
         src += '<p><a href="'+e(g["relatedSource"])+'" target="_blank" rel="noopener noreferrer">Thông báo thay đổi sản phẩm</a></p>'
     scope = " · ".join(g.get("platform", []) + g.get("versions", []))

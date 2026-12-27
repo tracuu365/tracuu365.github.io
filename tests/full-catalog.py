@@ -61,7 +61,7 @@ for g in guides:
         assert {"lookupInput","lookupType","colInput","modeSelect","sepSelect","datasetSelect","colAType","sampleBody","liveValue","copyBtn","copyLiveBtn","resetBtn","saveGuide"}.issubset(p.ids), path
         assert len(re.findall(r'data-preset="[^"]+"', html))==8, path
         assert "downloads/vlookup-thuc-hanh.xlsx" in p.links and (ROOT/"downloads/vlookup-thuc-hanh.xlsx").read_bytes()[:4]==b"PK\x03\x04", path
-        assert g["source"] in p.links and p.canon==[BASE+path] and BASE+path in urls, path
+        assert g["source"].startswith("https://") and "Nguồn tham khảo chính thức" not in html and p.canon==[BASE+path] and BASE+path in urls, path
         assert indexed[g["id"]]["title"]==g["title"] and indexed[g["id"]]["category"]==g["cat"], path
         assert all(x in "".join(p.text) for x in g.get("platform",[])+g.get("versions",[])), path
         internal(p,path)
@@ -78,7 +78,7 @@ for g in guides:
         assert "Tóm tắt 30 giây" not in html, path
         assert "Nền tảng hướng dẫn dự kiến" not in html, path
         assert g["source"].startswith("https://support.microsoft.com/vi-vn/excel/") and g["sourceKind"] == "reference", path
-        assert "Microsoft Support" in p.text, path
+        assert "Nguồn:" not in html, path
         assert len(re.findall(r'<li><a href=', html.split('<ul class="related-list">')[1].split("</ul>")[0])) <= 3, path
     else:
         assert "Tóm tắt 30 giây" in html, path
@@ -89,7 +89,8 @@ for g in guides:
     assert g["when"] in p.text,path
     assert any(g["example"] in t for t in p.text),path
     assert any(g["note"] in t for t in p.text),path
-    assert g["source"] in p.links,path
+    assert g["source"].startswith("https://"),path
+    assert "<p>Nguồn:" not in html,path
     assert p.canon==[BASE+path],path
     assert BASE+path in urls,path
     assert p.keys==([g["key"]] if g["key"] else []),path
@@ -107,4 +108,4 @@ for cat in cats:
     assert BASE+path in urls,path
 for path in ["index.html","tracuu360.html","tin-hoc.html","category.html","article.html"]:
     internal(page(path),path)
-print(json.dumps({"guide_pages":len(guides),"category_pages":len(cats),"steps_compared":steps,"examples_compared":len(guides)-1,"notes_compared":len(guides)-1,"custom_guides_checked":1,"source_links_present":len(guides),"distinct_source_urls":len({g["source"] for g in guides}),"index_records":len(index),"sitemap_urls":len(urls),"result":"PASS"},ensure_ascii=False))
+print(json.dumps({"guide_pages":len(guides),"category_pages":len(cats),"steps_compared":steps,"examples_compared":len(guides)-1,"notes_compared":len(guides)-1,"custom_guides_checked":1,"internal_reference_records":len(guides),"distinct_source_urls":len({g["source"] for g in guides}),"index_records":len(index),"sitemap_urls":len(urls),"result":"PASS"},ensure_ascii=False))
