@@ -43,5 +43,50 @@ const base='http://127.0.0.1:8765/';
  assert.equal(errors.length,0,errors.join('; '));assert.equal(failed.length,0,failed.join('; '));
  console.log('Portal: '+width+'px, 4 pages, internal resources, search and clear passed');await context.close();
  }
+
+ // Analytics consent regression: intercepted production hostname, no real Google requests.
+ const analytics=await browser.newContext();
+ try{
+  const requests=[];
+  await analytics.route('**/*',async route=>{
+   const u=new URL(route.request().url());
+   if(u.hostname==='tracuu365.github.io'){
+    if(u.pathname==='/theme.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync('theme.js','utf8')});
+    return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Consent test</title><script defer src="/theme.js"></script></head><body><main>Test</main><footer></footer></body></html>'});
+   }
+   if(u.hostname==='www.googletagmanager.com')requests.push(u.href);
+   return route.fulfill({status:200,body:''});
+  });
+  const page=await analytics.newPage(), url='https://tracuu365.github.io/test.html?q=private-example#private-fragment';
+  const options=page.getByRole('button',{name:'Tùy chọn thống kê truy cập'});
+  const consent=page.getByRole('region',{name:'Tùy chọn thống kê'});
+  await page.goto(url);await options.waitFor();
+  assert(await consent.isVisible(),'Consent prompt missing');
+  assert.equal(requests.length,0,'Analytics loaded before consent');
+  await page.getByRole('button',{name:'Từ chối',exact:true}).click();
+  await page.reload();await options.waitFor();
+  assert(!(await consent.isVisible()),'Refusal not remembered');
+  assert.equal(requests.length,0,'Analytics loaded after refusal');
+  await options.click();
+  const loaded=page.waitForRequest(r=>r.url().startsWith('https://www.googletagmanager.com/gtag/js?'));
+  await page.getByRole('button',{name:'Đồng ý',exact:true}).click();await loaded;
+  const calls=await page.evaluate(()=>window.dataLayer.map(a=>Array.from(a)));
+  const config=calls.find(a=>a[0]==='config'), views=calls.filter(a=>a[0]==='event'&&a[1]==='page_view');
+  assert.equal(config[1],'G-XY26ETXM55');
+  assert.equal(config[2].send_page_view,false);
+  assert.equal(config[2].allow_google_signals,false);
+  assert.equal(config[2].allow_ad_personalization_signals,false);
+  assert.equal(views.length,1);
+  assert.equal(views[0][2].page_location,'https://tracuu365.github.io/test.html');
+  assert.equal(views[0][2].page_referrer,'');
+  assert(!JSON.stringify(calls).includes('private-example'));
+  assert(!JSON.stringify(calls).includes('private-fragment'));
+  await options.click();
+  const reload=page.waitForEvent('load');
+  await page.getByRole('button',{name:'Từ chối',exact:true}).click();await reload;await options.waitFor();
+  assert.equal(requests.length,1,'Analytics reloaded after withdrawal');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('tc-analytics-consent-v1')),'no');
+  console.log('Analytics consent: default off, refusal, opt-in, sanitized page_view and withdrawal passed (mocked network)');
+ }finally{await analytics.close()}
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
