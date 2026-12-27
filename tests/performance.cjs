@@ -14,7 +14,7 @@ const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
   const url=base+(mode==='before'?'bench-before.html':'tin-hoc.html');
   async function load(){
    await p.goto(url,{waitUntil:'load'});
-   await p.locator('#results [data-open]').first().waitFor();
+   await p.locator('#topTasksList [data-open], #results [data-open]').first().waitFor();
    return p.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0],r=performance.getEntriesByType('resource'),paint=performance.getEntriesByName('first-contentful-paint')[0];return {htmlBytes:n.decodedBodySize,transferBytes:n.transferSize+r.reduce((s,x)=>s+x.transferSize,0),fcpMs:paint?Math.round(paint.startTime):null,loadMs:Math.round(n.loadEventEnd),readyMs:Math.round(performance.now())}});
   }
   const cold=await load();await p.goto('about:blank');const warm=await load();

@@ -551,3 +551,6 @@ let catalogPass=0;const catalogErrors=[];
 for(const g of context.catalog){for(const q of [g.title,g.cat+' '+g.title]){const ids=context.lookup(q);if(ids[0]===g.id)catalogPass++;else catalogErrors.push({id:g.id,q,actual:ids[0]});}}
 console.log({fullCatalogQueries:context.catalog.length*2,passed:catalogPass,failed:catalogErrors.length});
 if(catalogErrors.length){console.error(catalogErrors);process.exitCode=1;}
+
+// Exact short function queries: require top 1, not merely top 3.
+for(const [q,expected] of [["ham sum","excel-tinh-tong-bang-sum"],["hàm sum","excel-tinh-tong-bang-sum"],["ham if","excel-kiem-tra-dieu-kien-bang-if"],["ham vlookup","excel-tra-cuu-du-lieu-bang-vlookup"],["Excel hàm IF","excel-kiem-tra-dieu-kien-bang-if"],["hàm VLOOKUP Excel","excel-tra-cuu-du-lieu-bang-vlookup"]]){const actual=context.lookup(q)[0];if(actual!==expected){console.error("FUNCTION QUERY",q,expected,actual);process.exitCode=1;}}

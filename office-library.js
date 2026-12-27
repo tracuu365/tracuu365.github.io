@@ -128,6 +128,13 @@ function matchesType(g,kind){
 }
 function search(pool,q){
  if(!q)return pool.map(d=>d.g);
+ // Short, explicit Excel function queries must not rank a similar function ahead of the exact one.
+ const functionMatch=q.match(/^(?:excel )?ham (sum|if|vlookup)(?: excel)?$/);
+ if(functionMatch){
+   const id={sum:"excel-tinh-tong-bang-sum",if:"excel-kiem-tra-dieu-kien-bang-if",vlookup:"excel-tra-cuu-du-lieu-bang-vlookup"}[functionMatch[1]];
+   const match=pool.find(d=>d.g.id===id);
+   if(match)return [match.g];
+ }
  const categoryMatches=pool.filter(d=>norm(d.g.cat)===norm(query)||(['Sheets','Docs','Slides','Forms','Drive','Calendar'].includes(d.g.cat)&&norm('Google '+d.g.cat)===norm(query)));if(categoryMatches.length)return categoryMatches.map(d=>d.g);
  const exact=pool.find(d=>norm(d.g.title)===norm(query)||norm(d.g.cat+" "+d.g.title)===norm(query));
  if(exact)return [exact.g,...pool.filter(d=>d!==exact&&norm(d.g.title)===norm(exact.g.title)).map(d=>d.g)];
@@ -228,10 +235,12 @@ function render(){
   $("filterLabel").textContent=[type,group,$("platformFilter").value,$("versionFilter").value,$("troubleshootFilter").checked?"Khắc phục lỗi":""].filter(x=>x&&x!=="Tất cả").length?"Bộ lọc · "+[type,group,$("platformFilter").value,$("versionFilter").value,$("troubleshootFilter").checked?"Khắc phục lỗi":""].filter(x=>x&&x!=="Tất cả").join(" · "):"Bộ lọc hướng dẫn";
   const ranked=q&&prepare(q).keys.length>0;
   $("suggestions").hidden=!idle;
+  $("topTasksList").hidden=!idle;
+  $("topTasksList").innerHTML=idle?shown.slice(0,topTasks.length).map(g=>`<li><a href="${g.id}.html" data-open="${g.id}">${esc(g.title)}</a></li>`).join(""):"";
   const specific=ranked&&!["in","cong thuc","phim tat","thu thuat"].includes(prepare(q).seq.join(" "));
   $("results").classList.toggle("ranked",!!specific);
   $("count").textContent=ranked&&list.length?list.length+" hướng dẫn · Xếp theo mức độ liên quan":list.length+" / "+guides.length+" hướng dẫn";
-  $("results").innerHTML=list.length?shown.map((g,i)=>`<article class="card"><div class="tag">${esc(g.cat)} · ${esc(g.type)}${g.platform?` · ${esc(g.platform.join(", "))}`:""}${g.versions?` · ${esc(g.versions.join(", "))}`:""}</div><h3>${esc(g.title)}</h3>${g.when?`<p class="desc">${esc(g.when)}</p>`:""}${g.key?`<div class="key">${esc(g.key)}</div>`:""}${q?displaySteps(g,false):""}<div class="actions"><a class="primary" data-open="${g.id}" href="${g.id}.html">${g.id==="excel-tra-cuu-du-lieu-bang-vlookup"?"Thử VLOOKUP trực tiếp":"Xem hướng dẫn"}</a><button data-fav="${g.id}" aria-pressed="${favorites.includes(g.id)}">${favorites.includes(g.id)?"♥ Đã lưu":"♡ Lưu"}</button></div></article>`).join(""):`<div class="empty">Chưa tìm thấy hướng dẫn phù hợp. Thử mô tả ngắn hơn, chẳng hạn “mất cột khi in”.<p>${q&&pool.length<guides.length?'<button class="primary" id="widen">Tìm trong tất cả hướng dẫn</button> ':''}<button id="reset">Xóa bộ lọc và tìm kiếm</button></p></div>`
+  $("results").innerHTML=list.length?(idle?shown.slice(topTasks.length):shown).map((g,i)=>`<article class="card"><div class="tag">${esc(g.cat)} · ${esc(g.type)}${g.platform?` · ${esc(g.platform.join(", "))}`:""}${g.versions?` · ${esc(g.versions.join(", "))}`:""}</div><h3>${esc(g.title)}</h3>${g.when?`<p class="desc">${esc(g.when)}</p>`:""}${g.key?`<div class="key">${esc(g.key)}</div>`:""}${q?displaySteps(g,false):""}<div class="actions"><a class="primary" data-open="${g.id}" href="${g.id}.html">${g.id==="excel-tra-cuu-du-lieu-bang-vlookup"?"Thử VLOOKUP trực tiếp":"Xem hướng dẫn"}</a><button data-fav="${g.id}" aria-pressed="${favorites.includes(g.id)}">${favorites.includes(g.id)?"♥ Đã lưu":"♡ Lưu"}</button></div></article>`).join(""):`<div class="empty">Chưa tìm thấy hướng dẫn phù hợp. Thử mô tả ngắn hơn, chẳng hạn “mất cột khi in”.<p>${q&&pool.length<guides.length?'<button class="primary" id="widen">Tìm trong tất cả hướng dẫn</button> ':''}<button id="reset">Xóa bộ lọc và tìm kiếm</button></p></div>`
   updateAutocomplete();
 }
 function toggle(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem("thvp360-favorites-v3",JSON.stringify(favorites))}catch(e){}}
