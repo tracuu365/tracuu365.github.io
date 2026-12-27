@@ -1940,7 +1940,7 @@
     "category": "Excel",
     "title": "Sửa lỗi #N/A khi dò tìm dữ liệu",
     "keywords": "#na #n/a vlookup không tìm thấy dò mã bị lỗi n a  Thao tác Excel",
-    "summary": "Khi VLOOKUP hoặc hàm tra cứu không tìm thấy giá trị.",
+    "summary": "Khắc phục #N/A khi VLOOKUP, XLOOKUP hoặc MATCH không tìm thấy mã cần tra cứu.",
     "url": "excel-sua-loi-na.html"
   },
   {
@@ -2200,8 +2200,8 @@
     "domain": "tin-hoc",
     "category": "Excel",
     "title": "Tra cứu linh hoạt bằng XLOOKUP",
-    "keywords": "xlookup tìm dữ liệu bên trái hàm thay vlookup tra cứu mã mới =XLOOKUP(E2,A2:A10,B2:B10,\"Không thấy\") Công thức Excel",
-    "summary": "Khi cần tìm mã và lấy thông tin ở một cột khác mà không phụ thuộc vị trí cột.",
+    "keywords": "xlookup tìm dữ liệu bên trái hàm thay vlookup tra cứu mã mới hàm xlookup không tìm thấy tìm bản ghi cuối tìm ngược =XLOOKUP(E2,$A$2:$A$4,$B$2:$B$4,\"Không thấy\") Công thức Excel",
+    "summary": "Tìm dữ liệu theo mã bằng XLOOKUP, kể cả khi cột kết quả nằm bên trái.",
     "url": "excel-tra-cuu-xlookup.html"
   },
   {
@@ -2209,8 +2209,8 @@
     "domain": "tin-hoc",
     "category": "Excel",
     "title": "Tra cứu dữ liệu bằng INDEX và MATCH",
-    "keywords": "index match tra cứu dữ liệu bên trái thay vlookup excel 2016 =INDEX(B2:B10,MATCH(E2,A2:A10,0)) Công thức Excel",
-    "summary": "Khi muốn tra cứu chính xác mà không phụ thuộc thứ tự cột như VLOOKUP.",
+    "keywords": "index match tra cứu dữ liệu bên trái thay vlookup excel 2016 =INDEX($B$2:$B$4,MATCH(E2,$A$2:$A$4,0)) Công thức Excel",
+    "summary": "Tra cứu chính xác theo mã bằng INDEX và MATCH, kể cả khi cột kết quả ở bên trái.",
     "url": "excel-tra-cuu-index-match.html"
   },
   {
@@ -2794,8 +2794,8 @@
     "domain": "tin-hoc",
     "category": "Excel",
     "title": "Tìm vị trí bằng XMATCH",
-    "keywords": "xmatch =XMATCH(E2,A2:A100,0) Hàm nâng cao",
-    "summary": "Tìm vị trí tương đối của mã E2 trong danh sách.",
+    "keywords": "xmatch =XMATCH(E2,$A$2:$A$4,0) Hàm nâng cao",
+    "summary": "Tìm vị trí tương đối của một mã trong vùng Excel bằng XMATCH, không phải số dòng trang tính.",
     "url": "excel-xmatch.html"
   },
   {
@@ -3145,8 +3145,8 @@
     "domain": "tin-hoc",
     "category": "Excel",
     "title": "Xử lý riêng lỗi #N/A bằng IFNA",
-    "keywords": "ifna =IFNA(VLOOKUP(E2,A2:B100,2,FALSE),\"Không thấy\") Hàm Excel",
-    "summary": "Hiện Không thấy khi mã không tồn tại.",
+    "keywords": "ifna =IFNA(VLOOKUP(E2,$A$2:$B$4,2,FALSE),\"Không thấy\") Hàm Excel",
+    "summary": "Dùng IFNA để hiển thị thông báo khi không tìm thấy mã, đồng thời giữ các lỗi Excel khác.",
     "url": "excel-ifna.html"
   },
   {
