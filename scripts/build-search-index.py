@@ -134,6 +134,24 @@ def guide_step_gallery(g):
         seen_paths.add(path)
     return '<section class="step-gallery" aria-label="Ảnh minh họa theo từng bước"><h2>Hình ảnh minh họa</h2>'+''.join(figures)+'</section>'
 
+def guide_note_links(g, guides):
+    links = g.get("noteLinks", [])
+    if not links:
+        return ""
+    e = lambda v: escape(str(v), quote=True)
+    known = {x["id"]+".html" for x in guides}
+    result = []
+    seen = set()
+    for link in links:
+        label, href = link["label"], link["href"]
+        internal = href in known and href != g["id"]+".html"
+        external = bool(re.fullmatch(r"https://support\.microsoft\.com/[a-z-]+/[a-z0-9/-]+", href))
+        if not label.strip() or href in seen or not (internal or external):
+            raise ValueError("Invalid note link: "+g["id"]+" "+href)
+        result.append('<a href="'+e(href)+'">'+e(label)+'</a>')
+        seen.add(href)
+    return '<p class="note-links">'+' · '.join(result)+'</p>'
+
 def guide_page(g, guides):
     e = lambda x: escape(str(x), quote=True)
     cat = g["cat"]
@@ -165,7 +183,7 @@ def guide_page(g, guides):
     return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(seo_title)} | Tra Cứu 365</title><meta name="description" content="{e(seo_description)}"><link rel="canonical" href="{BASE}{gid}.html">{og(seo_title,seo_description,gid+".html")}<link rel="icon" href="tracuu360-icon.svg"><link rel="stylesheet" href="huong-dan.css"></head><body>
 <header class="article-top"><div class="wrap"><a class="site-brand" href="./">TRA CỨU 365</a><a class="home-action" href="tin-hoc.html">Tìm hướng dẫn khác</a></div></header>
 <main class="article-main"><nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="{cat_url}">{e(cat)}</a> › <span aria-current="page">{title}</span></nav>
-<article class="article-body" data-guide-id="{gid}"><div class="tag tc-article-meta">{meta}</div><h1>{title}</h1><p>{e(g.get('when',''))}</p>{scope_row}{keyrow}<h2>Các bước thực hiện</h2><ol>{steps}</ol>{example}<div class="note"><strong>Lưu ý:</strong> {e(g['note'])}</div>{src}{guide_step_gallery(g)}
+<article class="article-body" data-guide-id="{gid}"><div class="tag tc-article-meta">{meta}</div><h1>{title}</h1><p>{e(g.get('when',''))}</p>{scope_row}{keyrow}<h2>Các bước thực hiện</h2><ol>{steps}</ol>{example}<div class="note"><strong>Lưu ý:</strong> {e(g['note'])}{guide_note_links(g, guides)}</div>{src}{guide_step_gallery(g)}
 <div class="article-actions"><button type="button" id="saveGuide" aria-pressed="false" hidden>♡ Lưu yêu thích</button><a class="article-btn" href="tin-hoc.html">Tra cứu vấn đề khác</a></div><section><h2>Hướng dẫn liên quan</h2><ul class="related-list">{links}</ul></section><p><a href="{cat_url}">Xem tất cả hướng dẫn {e(cat)}</a></p></article><footer class="article-foot"><b>Tra Cứu 365</b><p>Hướng dẫn miễn phí bằng tiếng Việt. Menu và tính năng có thể khác tùy phiên bản phần mềm. Bài yêu thích lưu trên trình duyệt này.</p></footer></main>
 <script src="guide-actions.js" defer></script><script src="site-local.js" defer></script></body></html>"""
 
