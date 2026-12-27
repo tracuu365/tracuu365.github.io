@@ -69,6 +69,10 @@ for g in guides:
     if g.get("compactPilot"):
         assert g["cat"] == "Excel" and len(g["steps"]) <= 7, path
         assert "Tóm tắt 30 giây" not in html, path
+        assert "Nền tảng hướng dẫn dự kiến" not in html, path
+        assert g["source"].startswith("https://support.microsoft.com/vi-vn/excel/") and g["sourceKind"] == "reference", path
+        assert "Microsoft Support" in p.text, path
+        assert len(re.findall(r'<li><a href=', html.split('<ul class="related-list">')[1].split("</ul>")[0])) <= 3, path
     else:
         assert "Tóm tắt 30 giây" in html, path
     assert "Đọc khoảng" in html, path

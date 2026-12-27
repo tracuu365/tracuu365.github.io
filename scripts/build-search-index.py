@@ -99,15 +99,17 @@ def guide_page(g, guides):
     cat_url = cat_slug(cat) + ".html"
     key = e(g.get("key", ""))
     steps = "".join("<li>"+e(t)+"</li>" for t in g["steps"])
-    related = [x for x in guides if x["cat"] == cat and x["id"] != gid and x.get("group") == g.get("group")][:4]
+    related = [x for x in guides if x["cat"] == cat and x["id"] != gid and x.get("group") == g.get("group")][:(3 if g.get("compactPilot") else 4)]
     links = "".join('<li><a href="'+e(x["id"])+'.html">'+e(x["title"])+"</a></li>" for x in related)
     source = g.get("source", "")
-    label = "Tài liệu tổng quan chính thức" if g.get("sourceKind") == "general" else "Tài liệu tham khảo"
+    label = "Microsoft Support" if g.get("compactPilot") and source.startswith("https://support.microsoft.com/") else ("Tài liệu tổng quan chính thức" if g.get("sourceKind") == "general" else "Tài liệu tham khảo")
     src = '<p>Nguồn: <a href="'+e(source)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></p>' if isinstance(source,str) and source.startswith("https://") else ""
     if g.get("relatedSource", "").startswith("https://"):
         src += '<p><a href="'+e(g["relatedSource"])+'" target="_blank" rel="noopener noreferrer">Thông báo thay đổi sản phẩm</a></p>'
     scope = " · ".join(g.get("platform", []) + g.get("versions", []))
     scope_row = "<p><strong>Nền tảng / phiên bản đã nêu:</strong> "+e(scope)+". "+e(g.get("compatibility","Kiểm tra phiên bản thực tế trước khi áp dụng."))+"</p>" if scope else ""
+    if g.get("compactPilot") and scope:
+        scope_row = "<p><strong>Nền tảng:</strong> "+e(scope)+".</p>"
     meta = e(cat)+" · "+e(g["type"])+" · Đọc khoảng "+str(reading_minutes(g.get("when"), *g["steps"], g["example"], g["note"]))+" phút (ước tính)"
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", g.get("updated","")):
         meta += " · Cập nhật: "+e(g["updated"])
