@@ -1,0 +1,3 @@
+# Tin học: trình bày thực hành
+
+Nguồn tra cứu thường lệ giữ trong data/office-guides.js và hồ sơ kiểm chứng, không hiển thị trong bài hoặc hộp hướng dẫn. Không bỏ liên kết chức năng, tệp tải, bài liên quan, thông báo thay đổi sản phẩm hoặc ghi công bắt buộc. Hai bài custom giữ nguyên mã thực hành; nguồn bổ sung đã lưu trong lịch sử Git (VLOOKUP: Microsoft Support, Google Docs Help; XLOOKUP: Microsoft Support, ExcelJet lookup-left và last-match). Không áp dụng thay đổi cho AI hoặc Văn hóa. Trình sinh trang tự cập nhật HTML trên main; JS loại bỏ dòng nguồn cũ trong giai đoạn chuyển tiếp. Kiểm thử cấu trúc phải xác nhận dữ liệu nguồn nội bộ còn nguyên, không nhầm kiểm tra URL với kiểm chứng nội dung.
