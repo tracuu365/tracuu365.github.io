@@ -125,8 +125,10 @@ def guide_page(g, guides):
 def sync_office(guides):
     for g in guides:
         target = ROOT / (g["id"] + ".html")
-        # Preserve the reviewed interactive VLOOKUP lesson on index rebuilds.
-        if g["id"] == "excel-tra-cuu-du-lieu-bang-vlookup" and target.is_file() and "<!-- custom-guide:vlookup-v4 -->" in target.read_text(encoding="utf-8"):
+        # Preserve reviewed, individually authored lessons on index rebuilds.
+        marker = {"excel-tra-cuu-du-lieu-bang-vlookup": "<!-- custom-guide:vlookup-v4 -->",
+                  "excel-tra-cuu-xlookup": "<!-- custom-guide:xlookup-v1 -->"}.get(g["id"])
+        if marker and target.is_file() and marker in target.read_text(encoding="utf-8"):
             continue
         target.write_text(guide_page(g, guides), encoding="utf-8")
     categories = list(dict.fromkeys(g["cat"] for g in guides))
