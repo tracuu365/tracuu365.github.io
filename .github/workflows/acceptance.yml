@@ -138,7 +138,14 @@ jobs:
               assert(await page.locator('#saveGuide').textContent().then(t=>t.includes('Đã lưu')));
               await page.goto(base+'sheets-query.html');
               assert(await page.locator('h1').textContent().then(t=>t.includes('QUERY')));
-              assert(await page.locator('a[href="https://support.google.com/docs/answer/3093343"]').count());
+              assert.equal(await page.locator('a[href="https://support.google.com/docs/answer/3093343"]').count(),0);
+              assert(guides.find(g=>g.id==='sheets-query').source.includes('3093343'));
+              await page.goto(base+'word-hoan-tac-thao-tac-vua-lam.html');
+              assert.equal(await page.locator('.tc-reading-summary,#copyKey,.quality-example').count(),0);
+              assert.equal(await page.locator('.article-body ol li').count(),2);
+              assert((await page.locator('.article-body ol').textContent()).includes('Ctrl + Z'));
+              assert((await page.locator('.article-body ol').textContent()).includes('Ctrl + Y'));
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.goto(base+'tin-hoc.html');
               await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#cats [data-cat="Sheets"]').click();

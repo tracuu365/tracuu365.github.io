@@ -1,10 +1,16 @@
 """Full catalog acceptance: compare every generated guide to its source record."""
-import json, re, unicodedata, xml.etree.ElementTree as ET
+import json, re, unicodedata, xml.etree.ElementTree as ET, importlib.util
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://tracuu365.github.io/"
+spec=importlib.util.spec_from_file_location("guide_builder",ROOT/"scripts/build-search-index.py")
+builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
+assert builder.guide_key_mode({"key":"Ctrl + Z","steps":["Nhấn Ctrl+Z."]})=="none"
+assert builder.guide_key_mode({"key":"Ctrl + Z","steps":["Hoàn tác."]})=="text"
+assert builder.guide_key_mode({"key":"=SUM(A1:A3)","steps":["Nhập =SUM(A1:A3)."]})=="copy"
+assert not builder.guide_show_example({"when":"Cộng số.","steps":["Nhập công thức."],"example":"Cộng số."})
 def slug(s):
     return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFD",s.lower().replace("đ","d")).encode("ascii","ignore").decode()).strip("-")
 class Page(HTMLParser):
@@ -80,20 +86,26 @@ for g in guides:
         assert g["source"].startswith("https://support.microsoft.com/vi-vn/excel/") and g["sourceKind"] == "reference", path
         assert "Nguồn:" not in html, path
         assert len(re.findall(r'<li><a href=', html.split('<ul class="related-list">')[1].split("</ul>")[0])) <= 3, path
-    else:
-        assert "Tóm tắt 30 giây" in html, path
+    assert "Tóm tắt 30 giây" not in html, path
+    assert "Nền tảng hướng dẫn dự kiến" not in html, path
+    assert "Nền tảng / phiên bản đã nêu:" not in html, path
     assert "Đọc khoảng" in html, path
     if not g.get("updated"): assert "Cập nhật:" not in html, path
     assert p.h1==[g["title"]],path
     assert p.steps==g["steps"],path
     assert g["when"] in p.text,path
-    assert any(g["example"] in t for t in p.text),path
+    if builder.guide_show_example(g):
+        assert any(g["example"] in t for t in p.text),path
+    else:
+        assert 'class="quality-example"' not in html,path
     assert any(g["note"] in t for t in p.text),path
     assert g["source"].startswith("https://"),path
     assert "<p>Nguồn:" not in html,path
     assert p.canon==[BASE+path],path
     assert BASE+path in urls,path
-    assert p.keys==([g["key"]] if g["key"] else []),path
+    key_mode=builder.guide_key_mode(g)
+    assert p.keys==([g["key"]] if key_mode!="none" else []),path
+    assert ("copyKey" in p.ids)==(key_mode=="copy"),path
     assert "saveGuide" in p.ids,path
     assert indexed[g["id"]]["title"]==g["title"],path
     assert indexed[g["id"]]["url"]==path,path
@@ -108,4 +120,4 @@ for cat in cats:
     assert BASE+path in urls,path
 for path in ["index.html","tracuu360.html","tin-hoc.html","category.html","article.html"]:
     internal(page(path),path)
-print(json.dumps({"guide_pages":len(guides),"category_pages":len(cats),"steps_compared":steps,"examples_compared":len(guides)-1,"notes_compared":len(guides)-1,"custom_guides_checked":1,"internal_reference_records":len(guides),"distinct_source_urls":len({g["source"] for g in guides}),"index_records":len(index),"sitemap_urls":len(urls),"result":"PASS"},ensure_ascii=False))
+print(json.dumps({"guide_pages":len(guides),"category_pages":len(cats),"steps_compared":steps,"examples_displayed_and_compared":sum(builder.guide_show_example(g) for g in guides if g["id"]!="excel-tra-cuu-du-lieu-bang-vlookup"),"notes_compared":len(guides)-1,"custom_guides_checked":1,"internal_reference_records":len(guides),"distinct_source_urls":len({g["source"] for g in guides}),"index_records":len(index),"sitemap_urls":len(urls),"result":"PASS"},ensure_ascii=False))
