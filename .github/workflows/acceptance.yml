@@ -84,7 +84,7 @@ jobs:
             const sitemap=fs.readFileSync('sitemap.xml','utf8');
             for(const g of guides){assert(g.steps.length&&g.note&&g.example);assert(fs.existsSync(g.id+'.html'));const html=fs.readFileSync(g.id+'.html','utf8');assert(html.includes('data-guide-id="'+g.id+'"'));assert(html.includes('id="saveGuide"'));assert(sitemap.includes('/'+g.id+'.html'));assert(fs.readFileSync(g.cat.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-')+'.html','utf8').includes('href="'+g.id+'.html"'))}
             for(const x of index){const p=decodeURIComponent(x.url.split('?')[0]);assert(fs.existsSync(p),p)}
-            for(const width of [390,1280]){
+            for(const width of [360,1280]){
               const context=await browser.newContext({viewport:{width,height:844},permissions:['clipboard-read','clipboard-write']});
               const page=await context.newPage();
               const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -94,21 +94,53 @@ jobs:
               await page.locator('#hits').getByText(/Kinh Dịch/i).first().waitFor();
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.goto(base+'tin-hoc.html');
+              await page.locator('#topTasksList li').first().waitFor();
+              assert.equal(await page.locator('.module-grid .module-card').count(),6);
+              assert.equal(await page.locator('#topTasksList li').count(),12);
+              assert.equal(await page.locator('#results .card').count(),0);
+              assert.equal(await page.locator('#topTasksList [data-open]').first().getAttribute('href'),'excel-tra-cuu-du-lieu-bang-vlookup.html');
+              assert.equal(await page.locator('#cats [data-cat]').count(),36);
+              assert.equal(await page.locator('#cats [data-cat]').evaluateAll(es=>new Set(es.map(e=>e.dataset.cat)).size),36);
+              assert(await page.locator('#count').textContent().then(t=>t.includes(guides.length+' / '+guides.length)));
+              assert(!(await page.locator('#advancedFilters').evaluate(e=>e.open)));
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              await page.locator('#moreResults').click();
+              assert.equal(await page.locator('#results .card').count(),12);
+              assert.equal(await page.locator('#topTasksList li').count(),12);
+              await page.locator('#q').fill('ham vlookup');
+              await page.locator('#go').click();
+              assert.equal(await page.locator('#results [data-open]').first().getAttribute('href'),'excel-tra-cuu-du-lieu-bang-vlookup.html');
+              assert(!(await page.locator('#topTasksList').isVisible()));
+              await page.locator('[data-fav="excel-tra-cuu-du-lieu-bang-vlookup"]').click();
+              assert(await page.locator('[data-fav="excel-tra-cuu-du-lieu-bang-vlookup"]').getAttribute('aria-pressed')==='true');
+              await page.locator('[data-fav="excel-tra-cuu-du-lieu-bang-vlookup"]').click();
+              for(const [term,id] of [["ham sum","excel-tinh-tong-bang-sum"],["hàm sum","excel-tinh-tong-bang-sum"],["ham if","excel-kiem-tra-dieu-kien-bang-if"],["ham vlookup","excel-tra-cuu-du-lieu-bang-vlookup"]]){
+                await page.locator('#q').fill(term);await page.locator('#go').click();
+                assert.equal(await page.locator('#results [data-open]').first().getAttribute('href'),id+'.html');
+              }
+              await page.goto(base+'tin-hoc.html');
+              await page.locator('.module-card[href="word.html"]').click();
+              await page.waitForURL(base+'word.html');
+              await page.goto(base+'tin-hoc.html');
+              await page.locator('.module-card[href="excel.html"]').click();
+              await page.waitForURL(base+'excel.html');
+              await page.goto(base+'tin-hoc.html?q=tinh%20tong%20bang%20sum');
+              await page.locator('[data-open="excel-tinh-tong-bang-sum"]').first().waitFor();
               await page.locator('#q').fill('tinh tong bang sum');
               await page.locator('#go').click();
               await page.locator('[data-open="excel-tinh-tong-bang-sum"]').first().click();
-              await page.locator('#detail[open]').waitFor();
-              await page.locator('#copy').click();
-              await page.waitForFunction(()=>document.querySelector('#copy').textContent==='Đã sao chép');
-              await page.locator('#save').click();
+              await page.waitForURL(base+'excel-tinh-tong-bang-sum.html');
+              await page.locator('#copyKey').click();
+              await page.waitForFunction(()=>document.querySelector('#copyKey').textContent==='Đã sao chép');
+              await page.locator('#saveGuide').click();
               assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('thvp360-favorites-v3')).includes('excel-tinh-tong-bang-sum')));
-              await page.locator('#close').click();
               await page.goto(base+'excel-tinh-tong-bang-sum.html');
               assert(await page.locator('#saveGuide').textContent().then(t=>t.includes('Đã lưu')));
               await page.goto(base+'sheets-query.html');
               assert(await page.locator('h1').textContent().then(t=>t.includes('QUERY')));
               assert(await page.locator('a[href="https://support.google.com/docs/answer/3093343"]').count());
               await page.goto(base+'tin-hoc.html');
+              await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#cats [data-cat="Sheets"]').click();
               await page.locator('#q').fill('QUERY');
               await page.locator('#go').click();
@@ -120,6 +152,7 @@ jobs:
               assert(await page.locator('#saveGuide').textContent().then(t=>t.includes('Đã lưu')));
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.goto(base+'tin-hoc.html');
+              await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#cats [data-cat="Excel"]').click();
               await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#types [data-type="Công thức"]').click();

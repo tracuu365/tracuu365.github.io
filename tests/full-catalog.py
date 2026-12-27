@@ -73,7 +73,16 @@ for g in guides:
         assert "SP02" in html and "SP99" in html, path
         assert '0,-1)' in html and "Tìm sang trái" in html, path
         assert "excel-tra-cuu-index-match.html" in p.links and "excel-sua-loi-na.html" in p.links, path
-    assert "Tóm tắt 30 giây" in html and "Đọc khoảng" in html, path
+    if g.get("compactPilot"):
+        assert g["cat"] == "Excel" and len(g["steps"]) <= 7, path
+        assert "Tóm tắt 30 giây" not in html, path
+        assert "Nền tảng hướng dẫn dự kiến" not in html, path
+        assert g["source"].startswith("https://support.microsoft.com/vi-vn/excel/") and g["sourceKind"] == "reference", path
+        assert "Microsoft Support" in p.text, path
+        assert len(re.findall(r'<li><a href=', html.split('<ul class="related-list">')[1].split("</ul>")[0])) <= 3, path
+    else:
+        assert "Tóm tắt 30 giây" in html, path
+    assert "Đọc khoảng" in html, path
     if not g.get("updated"): assert "Cập nhật:" not in html, path
     assert p.h1==[g["title"]],path
     assert p.steps==g["steps"],path
@@ -86,6 +95,7 @@ for g in guides:
     assert p.keys==([g["key"]] if g["key"] else []),path
     assert "saveGuide" in p.ids,path
     assert indexed[g["id"]]["title"]==g["title"],path
+    assert indexed[g["id"]]["url"]==path,path
     assert indexed[g["id"]]["category"]==g["cat"],path
     assert all(x in "".join(p.text) for x in g.get("platform",[])+g.get("versions",[])),path
     internal(p,path);steps+=len(g["steps"])

@@ -99,19 +99,21 @@ def guide_page(g, guides):
     cat_url = cat_slug(cat) + ".html"
     key = e(g.get("key", ""))
     steps = "".join("<li>"+e(t)+"</li>" for t in g["steps"])
-    related = [x for x in guides if x["cat"] == cat and x["id"] != gid and x.get("group") == g.get("group")][:4]
+    related = [x for x in guides if x["cat"] == cat and x["id"] != gid and x.get("group") == g.get("group")][:(3 if g.get("compactPilot") else 4)]
     links = "".join('<li><a href="'+e(x["id"])+'.html">'+e(x["title"])+"</a></li>" for x in related)
     source = g.get("source", "")
-    label = "Tài liệu tổng quan chính thức" if g.get("sourceKind") == "general" else "Tài liệu tham khảo"
+    label = "Microsoft Support" if g.get("compactPilot") and source.startswith("https://support.microsoft.com/") else ("Tài liệu tổng quan chính thức" if g.get("sourceKind") == "general" else "Tài liệu tham khảo")
     src = '<p>Nguồn: <a href="'+e(source)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a></p>' if isinstance(source,str) and source.startswith("https://") else ""
     if g.get("relatedSource", "").startswith("https://"):
         src += '<p><a href="'+e(g["relatedSource"])+'" target="_blank" rel="noopener noreferrer">Thông báo thay đổi sản phẩm</a></p>'
     scope = " · ".join(g.get("platform", []) + g.get("versions", []))
     scope_row = "<p><strong>Nền tảng / phiên bản đã nêu:</strong> "+e(scope)+". "+e(g.get("compatibility","Kiểm tra phiên bản thực tế trước khi áp dụng."))+"</p>" if scope else ""
+    if g.get("compactPilot") and scope:
+        scope_row = "<p><strong>Nền tảng:</strong> "+e(scope)+".</p>"
     meta = e(cat)+" · "+e(g["type"])+" · Đọc khoảng "+str(reading_minutes(g.get("when"), *g["steps"], g["example"], g["note"]))+" phút (ước tính)"
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", g.get("updated","")):
         meta += " · Cập nhật: "+e(g["updated"])
-    summary = reading_summary(" ".join(g["steps"][:2]))
+    summary = "" if g.get("compactPilot") else reading_summary(" ".join(g["steps"][:2]))
     keyrow = '<div class="key-row"><code id="guideKey">'+key+'</code><button id="copyKey" type="button" hidden>Sao chép</button></div>' if key else ""
     return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(seo_title)} | Tra Cứu 365</title><meta name="description" content="{e(seo_description)}"><link rel="canonical" href="{BASE}{gid}.html">{og(seo_title,seo_description,gid+".html")}<link rel="icon" href="tracuu360-icon.svg"><link rel="stylesheet" href="huong-dan.css"></head><body>
 <header class="article-top"><div class="wrap"><a class="site-brand" href="./">TRA CỨU 365</a><a class="home-action" href="tin-hoc.html">Tìm hướng dẫn khác</a></div></header>
@@ -278,7 +280,7 @@ def build():
     sync_office(guides)
     rows = [{"id": g["id"], "domain": "tin-hoc", "category": g["cat"],
              "title": g["title"], "keywords": " ".join(str(g.get(k, "")) for k in ("aliases", "key", "group")),
-             "summary": g.get("when", ""), "url": (g["id"] + ".html" if g["id"] == "excel-tra-cuu-du-lieu-bang-vlookup" else "tin-hoc.html?q=" + quote(g["title"], safe=""))} for g in guides]
+             "summary": g.get("when", ""), "url": g["id"] + ".html"} for g in guides]
     urls = ["", "tin-hoc.html", "van-hoa.html", "gioi-thieu.html", "du-lieu-ca-nhan.html", "le-tet.html", "lich-phap.html", "ngay-gio-tuoi.html", "hoi-dap-phong-thuy.html"] + [g["id"]+".html" for g in guides] + [cat_slug(cat)+".html" for cat in {g["cat"] for g in guides}]
     for path in sorted((ROOT / "data/articles").glob("*.json")):
         a = json.loads(path.read_text(encoding="utf-8"))
