@@ -10,9 +10,15 @@ const base='http://127.0.0.1:8765/';
  const context=await browser.newContext({viewport:{width,height:width===360?800:900},reducedMotion:'reduce'});
  const page=await context.newPage();const errors=[],failed=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failed.push(r.url()+' '+r.status())});
- for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html']){
+ for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html','word-bai-02.html','word-bai-03.html']){
  const response=await page.goto(base+path);assert(response.ok(),path);
  await page.locator('h1').waitFor();
+ if(path==='word-bai-02.html'||path==='word-bai-03.html'){
+  const imgs=page.locator('.wl-screenshot img');assert.equal(await imgs.count(),path==='word-bai-02.html'?6:7);
+  for(const img of await imgs.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());assert(await img.evaluate(e=>e.naturalWidth>0&&e.naturalHeight>0));}
+  await page.locator('.wl-solution summary').click();assert(await page.locator('.wl-solution ol').isVisible());await page.locator('.wl-solution summary').click();
+  await page.evaluate(()=>scrollTo(0,0));
+ }
  if(path==='word-bai-01.html'){
   const images=page.locator('.wl-screenshot img');assert.equal(await images.count(),6,'Six annotated images');
   for(const img of await images.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());assert(await img.evaluate(e=>e.naturalWidth>0&&e.naturalHeight>0),'Image did not load');}
