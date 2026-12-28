@@ -14,8 +14,21 @@ const base='http://127.0.0.1:8765/';
  const response=await page.goto(base+path);assert(response.ok(),path);
  await page.locator('h1').waitFor();
  if(path==='word-bai-02.html'||path==='word-bai-03.html'){
-  const imgs=page.locator('.wl-screenshot img');assert.equal(await imgs.count(),path==='word-bai-02.html'?6:7);
-  for(const img of await imgs.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());assert(await img.evaluate(e=>e.naturalWidth>0&&e.naturalHeight>0));}
+  const figures=page.locator('figure.wl-screenshot');
+  const assetDir='assets/word/bai-'+path.slice(9,11)+'/';
+  assert(await figures.count(),'Lesson has screenshot figures: '+path);
+  for(const figure of await figures.all()){
+   const image=figure.locator('img');
+   const source=await image.getAttribute('src');
+   assert(source.startsWith(assetDir)&&source.endsWith('.webp'),'Local WebP: '+source);
+   assert((await image.getAttribute('alt')).trim(),'Image description: '+source);
+   assert.equal(await image.getAttribute('loading'),'lazy');
+   assert.equal(await figure.locator('.wl-image-link').getAttribute('href'),source);
+   assert.equal(await figure.locator('figcaption .wl-image-enlarge').getAttribute('href'),source);
+   await image.scrollIntoViewIfNeeded();
+   await image.evaluate(element=>element.decode());
+   assert(await image.evaluate(element=>element.naturalWidth===+element.getAttribute('width')&&element.naturalHeight===+element.getAttribute('height')),'Intrinsic dimensions: '+source);
+  }
   await page.locator('.wl-solution summary').click();assert(await page.locator('.wl-solution ol').isVisible());await page.locator('.wl-solution summary').click();
   await page.evaluate(()=>scrollTo(0,0));
  }
