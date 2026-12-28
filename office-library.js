@@ -224,6 +224,9 @@ function render(){
   const pool=docs.filter(({g})=>(!$("platformFilter").value||g.platform?.includes($("platformFilter").value))&&(!$("versionFilter").value||g.versions?.includes($("versionFilter").value))&&(!$("troubleshootFilter").checked||g.troubleshoot)&&(category==="Tất cả"||g.cat===category)&&(!["Word","PowerPoint","Windows"].includes(category)||group==="Tất cả"||g.group===group)&&(type==="Tất cả"||(type==="Đã lưu"?favorites.includes(g.id):matchesType(g,norm(type)))));
   let list=search(pool,q);
   const idle=!q&&category==="Tất cả"&&type==="Tất cả"&&group==="Tất cả"&&!$("platformFilter").value&&!$("versionFilter").value&&!$("troubleshootFilter").checked;
+  // Keep the complete search library; hide its interface until a query or explicit filter is active.
+  const courses=$("officeCourses"),panel=$("officeSearchPanel");
+  if(courses&&panel){courses.hidden=!idle;panel.hidden=idle;if(idle)$("advancedFilters").open=false;}
   if(idle){const order=new Map(topTasks.map((id,i)=>[id,i]));list=list.slice().sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));}
   lastResults=list;
   const stateKey=JSON.stringify([q,category,type,group,$("platformFilter").value,$("versionFilter").value,$("troubleshootFilter").checked]);
@@ -263,7 +266,7 @@ input.oncompositionend=()=>{composing=false;query=input.value;allowSuggestions=t
 input.onfocus=()=>{allowSuggestions=true;updateAutocomplete()};
 input.onblur=()=>{allowSuggestions=false;hideAutocomplete()};
 $("go").onclick=submitSearch;
-$("clearQuery").onclick=()=>{input.value=query="";allowSuggestions=false;hideAutocomplete();render();input.focus?.()};
+$("clearQuery").onclick=()=>{resetAll();input.focus?.()};
 $("moreResults").onclick=()=>{visibleLimit+=12;render()};
 function applyScreen(){
   if(!smallScreen)return;
@@ -287,6 +290,7 @@ input.onkeydown=e=>{
 $("autocomplete").onpointerdown=e=>{if(e.target.closest("[data-suggest]"))e.preventDefault()};
 $("autocomplete").onmousedown=e=>e.preventDefault();
 $("autocomplete").onclick=e=>{const opt=e.target.closest("[data-suggest]");if(opt){selectSuggestion(Number(opt.dataset.suggest));input.blur?.()}};
-$("otherTopics").onclick=()=>{$("advancedFilters").open=true;};
+const otherTopics=$("otherTopics");if(otherTopics)otherTopics.onclick=()=>{$("advancedFilters").open=true;};
+const officeBack=$("officeBack");if(officeBack)officeBack.onclick=()=>{resetAll();window.scrollTo(0,0);};
 const initialParams=new URLSearchParams(location.search);if(initialParams.get("fix")==="1"){$("troubleshootFilter").checked=true;$("advancedFilters").open=true;}const initialQuery=initialParams.get("q");if(initialQuery){input.value=query=initialQuery.slice(0,240);}
 setFilter("cats","cat",category);setFilter("types","type",type);applyScreen();render();

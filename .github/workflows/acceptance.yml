@@ -94,8 +94,12 @@ jobs:
               await page.locator('#hits').getByText(/Kinh Dịch/i).first().waitFor();
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.goto(base+'tin-hoc.html');
-              await page.locator('#topTasksList li').first().waitFor();
-              assert.equal(await page.locator('.module-grid .module-card').count(),6);
+              await page.locator('#topTasksList li').first().waitFor({state:'attached'});
+              assert.equal(await page.locator('.module-grid .module-card').count(),7);
+              assert(await page.locator('#officeCourses').isVisible());
+              assert(!(await page.locator('#officeSearchPanel').isVisible()));
+              assert(!(await page.locator('#topTasksList').isVisible()));
+              assert(!(await page.locator('#count').isVisible()));
               assert.equal(await page.locator('#topTasksList li').count(),12);
               assert.equal(await page.locator('#results .card').count(),0);
               assert.equal(await page.locator('#topTasksList [data-open]').first().getAttribute('href'),'excel-tra-cuu-du-lieu-bang-vlookup.html');
@@ -104,8 +108,15 @@ jobs:
               assert(await page.locator('#count').textContent().then(t=>t.includes(guides.length+' / '+guides.length)));
               assert(!(await page.locator('#advancedFilters').evaluate(e=>e.open)));
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-              await page.locator('#moreResults').click();
+              await page.locator('#q').fill('Excel');
+              assert(await page.locator('#officeSearchPanel').isVisible());
+              assert(!(await page.locator('#officeCourses').isVisible()));
               assert.equal(await page.locator('#results .card').count(),12);
+              await page.locator('#moreResults').click();
+              assert.equal(await page.locator('#results .card').count(),24);
+              await page.locator('#clearQuery').click();
+              assert(await page.locator('#officeCourses').isVisible());
+              assert(!(await page.locator('#officeSearchPanel').isVisible()));
               assert.equal(await page.locator('#topTasksList li').count(),12);
               await page.locator('#q').fill('ham vlookup');
               await page.locator('#go').click();
@@ -147,6 +158,7 @@ jobs:
               assert((await page.locator('.article-body ol').textContent()).includes('Ctrl + Y'));
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.goto(base+'tin-hoc.html');
+              await page.locator('#q').fill('Sheets');
               await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#cats [data-cat="Sheets"]').click();
               await page.locator('#q').fill('QUERY');
@@ -159,6 +171,7 @@ jobs:
               assert(await page.locator('#saveGuide').textContent().then(t=>t.includes('Đã lưu')));
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.goto(base+'tin-hoc.html');
+              await page.locator('#q').fill('Excel');
               await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#cats [data-cat="Excel"]').click();
               await page.locator('#advancedFilters').evaluate(e=>e.open=true);
@@ -168,6 +181,7 @@ jobs:
               await page.locator('#go').click();
               await page.locator('[data-open="excel-filter"]').first().waitFor();
               await page.goto(base+'tin-hoc.html');
+              await page.locator('#q').fill('time machine');
               await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#platformFilter').selectOption('macOS');
               await page.locator('#q').fill('time machine');
@@ -180,6 +194,7 @@ jobs:
               await page.locator('#go').click();
               await page.locator('[data-open="excel-evaluate-formula"]').first().waitFor();
               await page.goto(base+'tin-hoc.html');
+              await page.locator('#q').fill('FILTER');
               await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#versionFilter').selectOption('2021');
               await page.locator('#q').fill('FILTER');
@@ -188,6 +203,7 @@ jobs:
               await page.goto(base+'zotero-word-citation.html');
               assert(await page.locator('h1').textContent().then(t=>t.includes('Zotero')));
               await page.goto(base+'tin-hoc.html');
+              await page.locator('#q').fill('iPhone');
               await page.locator('#advancedFilters').evaluate(e=>e.open=true);
               await page.locator('#platformFilter').selectOption('iOS');
               await page.locator('#q').fill('Quét nhiều trang giấy thành một PDF bằng iPhone');
