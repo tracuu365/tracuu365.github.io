@@ -157,7 +157,7 @@ jobs:
               await page.locator('.wl-solution summary').click();
               assert(await page.locator('.wl-solution ol').isVisible());
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-              await page.locator('.wl-bottom a').click();
+              await page.locator('.wl-bottom a[href="word-course.html#word-basic"]').click();
               await page.waitForURL(base+'word-course.html#word-basic');
               await page.goto(base+'tin-hoc.html');
               await page.locator('.module-card[href="excel.html"]').click();
