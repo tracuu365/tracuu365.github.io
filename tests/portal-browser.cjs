@@ -10,7 +10,7 @@ const base='http://127.0.0.1:8765/';
  const context=await browser.newContext({viewport:{width,height:width===360?800:900},reducedMotion:'reduce'});
  const page=await context.newPage();const errors=[],failed=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failed.push(r.url()+' '+r.status())});
- for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html']){
+ for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html']){
  const response=await page.goto(base+path);assert(response.ok(),path);
  await page.locator('h1').waitFor();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+path+' '+width);

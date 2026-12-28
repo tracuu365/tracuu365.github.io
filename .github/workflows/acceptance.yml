@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'tin-hoc.html'
+      - 'word-course.html'
       - 'data/office-guides.js'
       - 'office-library.js'
       - 'ai-hoc.html'
@@ -130,8 +131,21 @@ jobs:
                 assert.equal(await page.locator('#results [data-open]').first().getAttribute('href'),id+'.html');
               }
               await page.goto(base+'tin-hoc.html');
-              await page.locator('.module-card[href="word.html"]').click();
-              await page.waitForURL(base+'word.html');
+              await page.locator('.module-card[href="word-course.html"]').click();
+              await page.waitForURL(base+'word-course.html');
+              assert.equal(await page.locator('#word-basic [data-lesson]').count(),16);
+              assert.equal(await page.locator('#word-advanced [data-lesson]').count(),14);
+              assert(await page.locator('#word-basic').isVisible());
+              assert(!(await page.locator('#word-advanced').isVisible()));
+              await page.locator('#tab-advanced').click();
+              assert(await page.locator('#word-advanced').isVisible());
+              assert(!(await page.locator('#word-basic').isVisible()));
+              await page.locator('[data-lesson="30"] summary').click();
+              assert(await page.locator('[data-lesson="30"] .lesson-outline').isVisible());
+              assert.equal(await page.locator('input[type="search"], #officeSearchPanel, #topTasksList').count(),0);
+              await page.locator('#tab-basic').click();
+              assert(await page.locator('#word-basic').isVisible());
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.goto(base+'tin-hoc.html');
               await page.locator('.module-card[href="excel.html"]').click();
               await page.waitForURL(base+'excel.html');
