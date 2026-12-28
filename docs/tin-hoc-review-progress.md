@@ -77,3 +77,17 @@ Xử lý PR #5 trước khi thay data/office-guides.js; sau khi CI xanh và merg
 - 28/12: PR #12 CI search/acceptance và Pages đã đạt; chưa có ảnh đủ căn cứ quyền dùng, không coi tính năng ảnh là đã có ảnh thực tế. Cải thiện 1 bài Word: lưu ý nêu cách xử lý trực tiếp, thêm 2 liên kết Microsoft tiếng Việt đã tìm đúng hướng dẫn cài font, sửa header/footer và 1 liên kết nội bộ Style. Trình sinh `noteLinks` kiểm tra URL và đích nội bộ; không hiển thị nguồn tham khảo thông thường. Đã tìm ảnh Word, các bản PDF công khai không tự động có quyền sao chép ảnh; vẫn cần 3 ảnh hợp lệ. 
 
 - 28/12 08:52: PR #7 đã merge; PR #13 search/acceptance/index và Pages success tại 987f6a9. Đối chiếu trực tiếp hai trang Microsoft về Replace và Show/Hide, sửa 2 bài Word tương ứng: bổ sung đường menu, điều kiện thay toàn bộ, Match case, xử lý dấu vẫn hiện trong Display. Chưa kiểm thử Word desktop. Web mở URL live bài font trả lỗi truy cập; chưa xác nhận smoke live. Ảnh Word vẫn thiếu nguồn đủ quyền; tiếp tục cụm độc lập. Không thay đổi custom.
+
+## 28/12/2026 17:00 — Word: 9 bài biên tập thực tế
+
+HEAD 2283868, PR #14 đã qua search/acceptance và deploy; không PR mở. Đọc 40 bản ghi Word, sửa 9 ID dưới đây; 782 bản ghi giữ nguyên. 9 bài đối chiếu Microsoft Support theo các URL bên dưới; chưa chạy Word thật. Bỏ ví dụ lặp, thêm đường sửa lỗi cụ thể và liên kết nội bộ cho 7 bài. Bảo toàn custom VLOOKUP/XLOOKUP và dữ liệu AI/Văn hóa. Không coi 40 bài đã nghiệm thu. Chưa có ảnh Word hợp lệ; HTTP công khai bị công cụ từ chối.
+
+- word-gian-dong-va-khoang-cach-giua-cac-doan: https://support.microsoft.com/en-us/word/change-the-line-spacing-in-word
+- word-thut-dau-dong-van-ban: https://support.microsoft.com/en-us/word/training/indent-the-first-line-of-a-paragraph
+- word-can-deu-hai-le: https://support.microsoft.com/en-us/word/align-or-justify-text-in-word
+- word-can-chu-sang-trai-giua-hoac-phai: https://support.microsoft.com/en-us/word/align-or-justify-text-in-word
+- word-ap-dung-mot-kieu-tieu-de-heading: https://support.microsoft.com/en-gb/word/add-a-heading-in-a-word-document
+- word-tao-muc-luc-tu-dong: https://support.microsoft.com/en-gb/word/training/insert-a-table-of-contents
+- word-ngat-trang-moi: https://support.microsoft.com/en-us/word/insert-a-page-break-in-word
+- word-dan-chu-khong-bi-mang-theo-dinh-dang-cu: https://support.microsoft.com/en-gb/word/control-the-formatting-when-you-paste-text
+- word-dem-so-tu-va-so-ky-tu-trong-word: https://support.microsoft.com/en-us/word/training/show-word-count
