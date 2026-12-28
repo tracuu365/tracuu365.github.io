@@ -220,7 +220,7 @@ body{font:1rem/1.65 var(--tc-font-sans)}h1,h2,h3{font-family:var(--tc-font-serif
 .office-portal .office-intro .tc-crumbs{max-width:none;margin:0 0 7px}
 .office-hero{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:10px;position:relative;isolation:isolate;padding:10px 16px;border:1px solid #cddfe0;border-radius:17px;background:linear-gradient(115deg,#fff 8%,#eff6f4 67%,#e4f0ee)}
 .office-hero-copy{min-width:0}.office-hero h1{font-size:clamp(1.5rem,3vw,1.95rem);margin:0 0 4px;letter-spacing:-.025em}.office-hero p{margin:0!important;line-height:1.4}
-.office-hero p label{display:inline-block;font-size:1rem;margin-bottom:1px}.office-search-help{font-size:.88rem}
+.office-hero p label{display:inline-block;font-size:1rem;margin-bottom:1px;white-space:nowrap}.office-search-help{font-size:.88rem}
 .office-hero-art{display:block;width:100%;height:auto;max-height:80px;justify-self:end;pointer-events:none}
 .office-lens{animation:office-lens-glide 1.8s ease-in-out 2;transform-box:fill-box;transform-origin:center}
 @keyframes office-lens-glide{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-5px)}}
@@ -240,13 +240,16 @@ body{font:1rem/1.65 var(--tc-font-sans)}h1,h2,h3{font-family:var(--tc-font-serif
 .office-portal .course-links{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 16px;padding:8px 0 14px;gap:4px 12px}
 .course-links a{text-underline-offset:3px}
 @media(max-width:750px){.office-hero{grid-template-columns:minmax(0,1fr) 84px;padding:9px 12px;gap:6px}.office-hero-art{max-height:60px}.office-portal .course-card{min-height:134px;grid-template-columns:minmax(0,1fr) 68px;gap:5px;padding:13px 10px}.office-portal .course-group{padding:0}.office-portal .course-group summary{grid-template-columns:minmax(0,1fr) 68px 13px;padding:11px 12px;gap:8px}.office-portal .course-copy span{font-size:.84rem}}
-@media(max-width:480px){.office-hero{display:block;padding:8px 11px}.office-hero h1{font-size:1.35rem;padding-right:48px;min-height:31px;margin-bottom:3px}.office-hero p label{font-size:.95rem}.office-search-help{font-size:.81rem}.office-hero-art{position:absolute;right:9px;top:4px;width:45px;height:32px;max-height:none}.office-portal .course-grid{gap:9px}.office-portal .course-card{min-height:92px;grid-template-columns:minmax(0,1fr) 78px;gap:8px;padding:11px 12px}.office-portal .course-group{padding:0}.office-portal .course-group summary{grid-template-columns:minmax(0,1fr) 68px 10px;gap:7px}.office-portal .course-copy strong{font-size:.95rem}.office-portal .course-copy span{font-size:.84rem}.office-portal .course-links{grid-template-columns:repeat(2,minmax(0,1fr))}.office-portal #go{min-width:58px}}
+@media(max-width:480px){.office-hero{display:block;padding:8px 11px}.office-hero h1{font-size:1.35rem;padding-right:48px;min-height:31px;margin-bottom:3px}.office-hero p label{font-size:clamp(.75rem,3.7vw,1rem)}.office-search-help{font-size:.81rem}.office-hero-art{position:absolute;right:9px;top:4px;width:45px;height:32px;max-height:none}.office-portal .course-grid{gap:9px}.office-portal .course-card{min-height:92px;grid-template-columns:minmax(0,1fr) 78px;gap:8px;padding:11px 12px}.office-portal .course-group{padding:0}.office-portal .course-group summary{grid-template-columns:minmax(0,1fr) 68px 10px;gap:7px}.office-portal .course-copy strong{font-size:.95rem}.office-portal .course-copy span{font-size:.84rem}.office-portal .course-links{grid-template-columns:repeat(2,minmax(0,1fr))}.office-portal #go{min-width:58px}}
 @media(max-width:330px){.office-hero h1{font-size:1.22rem;padding-right:42px}.office-hero-art{width:39px;height:28px}.office-portal .course-card{grid-template-columns:minmax(0,1fr) 61px}.office-portal .course-group summary{grid-template-columns:minmax(0,1fr) 51px 10px}}
 @media(prefers-reduced-motion:reduce){.office-lens{animation:none!important}.office-portal .course-card,.course-art{transition:none!important;transform:none!important}}
 /* Avoid the sticky search / suggestions covering expanded filters. */
 .office-portal:has(#advancedFilters[open]) .search-shell{position:relative;top:auto}
 .office-portal:has(#advancedFilters[open]) #autocomplete{position:static;margin-top:4px}
 
+/* Preserve accessibility when text is enlarged or the viewport is exceptionally narrow. */
+html[data-font="lg"] .office-hero p label,html[data-font="xl"] .office-hero p label{white-space:normal}
+@media(max-width:300px){.office-hero p label{white-space:normal}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
