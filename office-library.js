@@ -291,6 +291,7 @@ $("autocomplete").onpointerdown=e=>{if(e.target.closest("[data-suggest]"))e.prev
 $("autocomplete").onmousedown=e=>e.preventDefault();
 $("autocomplete").onclick=e=>{const opt=e.target.closest("[data-suggest]");if(opt){selectSuggestion(Number(opt.dataset.suggest));input.blur?.()}};
 const otherTopics=$("otherTopics");if(otherTopics)otherTopics.onclick=()=>{$("advancedFilters").open=true;};
+$("advancedFilters").addEventListener("toggle",()=>{if($("advancedFilters").open){allowSuggestions=false;hideAutocomplete();}});
 const officeBack=$("officeBack");if(officeBack)officeBack.onclick=()=>{resetAll();window.scrollTo(0,0);};
 const initialParams=new URLSearchParams(location.search);if(initialParams.get("fix")==="1"){$("troubleshootFilter").checked=true;$("advancedFilters").open=true;}const initialQuery=initialParams.get("q");if(initialQuery){input.value=query=initialQuery.slice(0,240);}
 setFilter("cats","cat",category);setFilter("types","type",type);applyScreen();render();
