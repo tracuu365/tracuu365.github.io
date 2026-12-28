@@ -8,6 +8,8 @@ on:
     paths:
       - 'tin-hoc.html'
       - 'word-course.html'
+      - 'word-bai-*.html'
+      - 'word-lesson.css'
       - 'data/office-guides.js'
       - 'office-library.js'
       - 'ai-hoc.html'
@@ -146,6 +148,16 @@ jobs:
               await page.locator('#tab-basic').click();
               assert(await page.locator('#word-basic').isVisible());
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              await page.locator('[data-lesson="1"] a[href="word-bai-01.html"]').click();
+              await page.waitForURL(base+'word-bai-01.html');
+              assert.equal(await page.locator('h1').innerText(),'Bài 1. Làm quen với Word');
+              assert.equal(await page.locator('input[type="search"]').count(),0);
+              assert(await page.locator('#objectives').isVisible());
+              await page.locator('.wl-solution summary').click();
+              assert(await page.locator('.wl-solution ol').isVisible());
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              await page.locator('.wl-bottom a').click();
+              await page.waitForURL(base+'word-course.html#word-basic');
               await page.goto(base+'tin-hoc.html');
               await page.locator('.module-card[href="excel.html"]').click();
               await page.waitForURL(base+'excel.html');

@@ -10,7 +10,7 @@ const base='http://127.0.0.1:8765/';
  const context=await browser.newContext({viewport:{width,height:width===360?800:900},reducedMotion:'reduce'});
  const page=await context.newPage();const errors=[],failed=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failed.push(r.url()+' '+r.status())});
- for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html']){
+ for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html']){
  const response=await page.goto(base+path);assert(response.ok(),path);
  await page.locator('h1').waitFor();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+path+' '+width);
@@ -41,7 +41,7 @@ const base='http://127.0.0.1:8765/';
  await page.locator('#resetBtn').click();assert(await page.locator('#liveValue').textContent().then(t=>t.replace(/[^0-9]/g,'').includes('195000')));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'VLOOKUP overflow');
  assert.equal(errors.length,0,errors.join('; '));assert.equal(failed.length,0,failed.join('; '));
- console.log('Portal: '+width+'px, 4 pages, internal resources, search and clear passed');await context.close();
+ console.log('Portal: '+width+'px, 6 pages, internal resources, search and clear passed');await context.close();
  }
 
  // Analytics consent regression: intercepted production hostname, no real Google requests.
