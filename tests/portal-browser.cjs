@@ -13,6 +13,12 @@ const base='http://127.0.0.1:8765/';
  for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html']){
  const response=await page.goto(base+path);assert(response.ok(),path);
  await page.locator('h1').waitFor();
+ if(path==='word-bai-01.html'){
+  const images=page.locator('.wl-screenshot img');assert.equal(await images.count(),6,'Six annotated images');
+  for(const img of await images.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());assert(await img.evaluate(e=>e.naturalWidth>0&&e.naturalHeight>0),'Image did not load');}
+  await page.evaluate(()=>scrollTo(0,0));
+  assert(await page.locator('.wl-interface-list > li').count()===10,'Interface numbering');
+ }
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+path+' '+width);
  assert(await page.locator('header a[href="./"]').count(),'Home link '+path);
  const hrefs=await page.locator('a[href],link[href],script[src],img[src]').evaluateAll(es=>[...new Set(es.map(e=>e.getAttribute('href')||e.getAttribute('src')).filter(Boolean))]);
