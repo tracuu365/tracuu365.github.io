@@ -1,0 +1,8 @@
+KẾ HOẠCH TẬP HUẤN
+Buổi tập huấn gồm hai phần. Phần đầu hướng dẫn chuẩn bị phòng và tài liệu. Phần sau dành cho thao tác thực hành và trao đổi.
+
+Lịch thiết bị
+Sáu tên cột: Thiết bị, Số lượng, Phòng, Thời gian, Người phụ trách, Ghi chú.
+
+Ghi chú cuối
+Kiểm tra thiết bị trước giờ bắt đầu. Báo lại nếu cần thay đổi địa điểm.
