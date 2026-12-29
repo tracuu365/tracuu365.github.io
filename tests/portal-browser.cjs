@@ -10,10 +10,10 @@ const base='http://127.0.0.1:8765/';
  const context=await browser.newContext({viewport:{width,height:width===360?800:900},reducedMotion:'reduce'});
  const page=await context.newPage();const errors=[],failed=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failed.push(r.url()+' '+r.status())});
- for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html','word-bai-02.html','word-bai-03.html','word-bai-04.html','word-bai-05.html','word-bai-06.html','word-bai-07.html','word-bai-08.html','word-bai-09.html','word-bai-10.html']){
+ for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html','word-bai-02.html','word-bai-03.html','word-bai-04.html','word-bai-05.html','word-bai-06.html','word-bai-07.html','word-bai-08.html','word-bai-09.html','word-bai-10.html','word-bai-11.html','word-bai-12.html']){
  const response=await page.goto(base+path);assert(response.ok(),path);
  await page.locator('h1').waitFor();
- if(/^word-bai-(?:0[1-8]|10)\.html$/.test(path)){
+ if(/^word-bai-(?:0[1-8]|1[02])\.html$/.test(path)){
   const figures=page.locator('figure.wl-screenshot');
   const assetDir='assets/word/bai-'+path.slice(9,11)+'/';
   assert(await figures.count(),'Lesson has screenshot figures: '+path);
@@ -41,7 +41,7 @@ const base='http://127.0.0.1:8765/';
    assert(await image.evaluate(element=>element.naturalWidth===+element.getAttribute('width')&&element.naturalHeight===+element.getAttribute('height')),'Intrinsic dimensions: '+source);
   }
  }
- if(/^word-bai-(?:0[1-9]|10)\.html$/.test(path)){
+ if(/^word-bai-(?:0[1-9]|1[0-2])\.html$/.test(path)){
   await page.locator('.wl-solution summary').click();assert(await page.locator('.wl-solution ol').isVisible());await page.locator('.wl-solution summary').click();
   await page.evaluate(()=>scrollTo(0,0));
  }

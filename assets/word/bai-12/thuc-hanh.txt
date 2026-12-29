@@ -1,0 +1,8 @@
+THÔNG BÁO TẬP HUẤN
+Buổi tâp huấn giới thiệu các thao tác cơ bản để soạn tài liệu.
+
+Lịch hoạt động
+Phần đầu hướng dẫn kiểm tra nội dung. Phần sau luyện in và xuất PDF.
+
+Ghi chú
+Mang máy tính đã cài Word. Đặt tên tệp theo nhóm và kiểm tra lại trước khi gửi.
