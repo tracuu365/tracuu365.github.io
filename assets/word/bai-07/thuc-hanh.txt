@@ -1,0 +1,6 @@
+THỰC HÀNH THỤT LỀ VÀ TAB
+Đây là đoạn văn thực hành thụt dòng đầu. Hãy nhập nội dung đủ dài để văn bản tự xuống dòng, sau đó quan sát sự khác nhau giữa dòng đầu và các dòng tiếp theo trong cùng đoạn văn.
+Tài liệu tham khảo minh họa: Hướng dẫn soạn thảo văn bản và trình bày báo cáo công việc. Dùng đoạn này để thử thụt treo khi văn bản tự xuống nhiều dòng.
+Giới thiệu	1
+Kết quả	3
+Kết luận	8
