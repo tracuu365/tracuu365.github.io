@@ -143,8 +143,12 @@ jobs:
               await page.locator('#tab-advanced').click();
               assert(await page.locator('#word-advanced').isVisible());
               assert(!(await page.locator('#word-basic').isVisible()));
-              await page.locator('[data-lesson="30"] summary').click();
               assert(await page.locator('[data-lesson="30"] .lesson-outline').isVisible());
+              await page.locator('[data-lesson="30"] a[href="word-bai-30.html"]').click();
+              await page.waitForURL(base+'word-bai-30.html');
+              assert.match(await page.locator('h1').innerText(),/^Bài 30\./);
+              await page.goBack();
+              await page.waitForURL(base+'word-course.html');
               assert.equal(await page.locator('input[type="search"], #officeSearchPanel, #topTasksList').count(),0);
               await page.locator('#tab-basic').click();
               assert(await page.locator('#word-basic').isVisible());
