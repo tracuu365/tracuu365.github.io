@@ -10,10 +10,10 @@ const base='http://127.0.0.1:8765/';
  const context=await browser.newContext({viewport:{width,height:width===360?800:900},reducedMotion:'reduce'});
  const page=await context.newPage();const errors=[],failed=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failed.push(r.url()+' '+r.status())});
- for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html','word-bai-02.html','word-bai-03.html','word-bai-04.html','word-bai-05.html']){
+ for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html','word-bai-02.html','word-bai-03.html','word-bai-04.html','word-bai-05.html','word-bai-06.html']){
  const response=await page.goto(base+path);assert(response.ok(),path);
  await page.locator('h1').waitFor();
- if(/^word-bai-0[2-5]\.html$/.test(path)){
+ if(/^word-bai-0[1-6]\.html$/.test(path)){
   const figures=page.locator('figure.wl-screenshot');
   const assetDir='assets/word/bai-'+path.slice(9,11)+'/';
   assert(await figures.count(),'Lesson has screenshot figures: '+path);
@@ -44,9 +44,7 @@ const base='http://127.0.0.1:8765/';
   await page.evaluate(()=>scrollTo(0,0));
  }
  if(path==='word-bai-01.html'){
-  const images=page.locator('.wl-screenshot img');assert.equal(await images.count(),6,'Six annotated images');
-  for(const img of await images.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());assert(await img.evaluate(e=>e.naturalWidth>0&&e.naturalHeight>0),'Image did not load');}
-  await page.evaluate(()=>scrollTo(0,0));
+  assert.equal(await page.locator('.wl-screenshot img').count(),2,'Word window and Save As screenshots');
   assert(await page.locator('.wl-interface-list > li').count()===10,'Interface numbering');
  }
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+path+' '+width);
