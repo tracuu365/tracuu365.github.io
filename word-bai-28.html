@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 28. Thiết kế biểu mẫu điện tử – Tra Cứu 365</title>
+<meta name="description" content="Tự tạo phiếu Word có ô nhập chữ, ô đánh dấu, danh sách chọn và giới hạn chỉnh sửa.">
+<link rel="canonical" href="https://tracuu365.github.io/word-bai-28.html">
+<meta property="og:title" content="Bài 28. Thiết kế biểu mẫu điện tử">
+<meta property="og:description" content="Tự tạo phiếu Word có ô nhập chữ, ô đánh dấu, danh sách chọn và giới hạn chỉnh sửa.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tracuu365.github.io/word-bai-28.html">
+<meta property="og:image" content="https://tracuu365.github.io/assets/share.png">
+<link rel="icon" href="tracuu360-icon.svg">
+<link rel="stylesheet" href="word-lesson.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="wl-header"><div class="wl-wrap">
+<a class="wl-brand" href="./"><img src="tracuu360-icon.svg" width="32" height="32" alt="">Tra Cứu 365</a>
+<nav aria-label="Điều hướng"><a href="word-course.html#word-advanced">‹ Khóa học Word</a></nav>
+</div></header>
+<main class="wl-wrap wl-main">
+<nav class="tc-crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="word-course.html">Word</a> › <span aria-current="page">Bài 28</span></nav>
+<div class="wl-layout">
+<article class="wl-article">
+<p class="wl-kicker">WORD NÂNG CAO · HỌC PHẦN 7 · BÀI 28/30</p>
+<h1>Bài 28. Thiết kế biểu mẫu điện tử</h1>
+<section id="objectives" class="wl-goal" aria-labelledby="goals-title"><h2 id="goals-title">Mục tiêu bài học</h2><p>Tạo biểu mẫu có ô nhập chữ, ô đánh dấu, danh sách lựa chọn và giới hạn chỉnh sửa để người dùng chỉ điền phần cần thiết.</p></section>
+<details class="wl-mobile-toc"><summary>Nội dung bài học</summary><ul>
+<li><a href="#prepare">1.1. Chuẩn bị phiếu và bật thẻ Developer</a></li>
+<li><a href="#text">1.2. Tạo ô nhập tên và ô ghi chú</a></li>
+<li><a href="#choices">1.3. Tạo danh sách và ô xác nhận</a></li>
+<li><a href="#protect">1.4. Giới hạn chỉnh sửa và thử như người nhận</a></li>
+<li><a href="#repair">1.5. Sửa lỗi trước khi phát hành</a></li>
+<li><a href="#example">2. Ví dụ thực hành</a></li>
+<li><a href="#exercise">3. Bài tập thực hành</a></li>
+</ul></details>
+<p class="wl-note">Bài đã xuất bản nội dung và bài tập. Các vị trí cần bổ sung ảnh được ghi bên cạnh thao tác. Bài chưa đạt nghiệm thu hình ảnh.</p>
+<section aria-labelledby="content"><h2 id="content">1. Nội dung bài học</h2>
+<h3 id="prepare">1.1. Chuẩn bị phiếu và bật thẻ Developer</h3>
+<p>Bạn cần gửi một phiếu mượn thiết bị cho nhiều đồng nghiệp. Người nhận điền tên, chọn thiết bị và xác nhận đã đọc hướng dẫn ngay trong tệp Word. Bạn giữ được nhãn và bố cục của phiếu. Hãy thực hành trước bằng dữ liệu giả lập trên Microsoft Word dành cho Windows.</p>
+<ol><li>Tạo tài liệu trống. Gõ các dòng dưới đây, mỗi dòng trên một đoạn. Lưu thành <em>Phieu-muon-thiet-bi.docx</em>.</li><li>Chọn <strong>File (Tệp) → Options (Tùy chọn) → Customize Ribbon (Tùy chỉnh dải lệnh)</strong>.</li><li>Trong cột bên phải, ở <strong>Main Tabs (Thẻ chính)</strong>, đánh dấu <strong>Developer (Nhà phát triển)</strong>. Bấm OK. Kiểm tra thẻ Developer xuất hiện trên dải lệnh. Việc bật thẻ này thay đổi giao diện Word của bạn. Người nhận thường không cần bật Developer để điền phiếu đã tạo.</li></ol>
+<div class="wl-example"><p>PHIẾU MƯỢN THIẾT BỊ<br>Người mượn:<br>Thiết bị:<br>Đã đọc hướng dẫn bàn giao:<br>Ghi chú:</p></div>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Word Options với Developer được chọn.</p>
+<h3 id="text">1.2. Tạo ô nhập tên và ô ghi chú</h3>
+<p><strong>Content control (Điều khiển nội dung)</strong> là vùng tương tác được chèn vào tài liệu. Người điền bấm vào vùng đó để nhập hoặc chọn giá trị. Nhãn ngoài vùng, chẳng hạn “Người mượn”, giúp họ nhận ra mục đang điền.</p>
+<ol><li>Đặt con trỏ sau “Người mượn:”. Thêm một dấu cách. Vào <strong>Developer → Controls (Điều khiển) → Plain Text Content Control (Ô nhập văn bản thuần)</strong>.</li><li>Bấm vào ô vừa tạo. Chọn <strong>Developer → Properties (Thuộc tính)</strong>. Đặt <strong>Title (Tiêu đề ô)</strong> là “Người mượn”. Nếu cần nhận biết các ô khi bảo trì mẫu, đặt <strong>Tag (Nhãn kỹ thuật)</strong> là <code>NguoiMuon</code>.</li><li>Trong phần <strong>Locking (Khóa)</strong>, có thể chọn <strong>Content control cannot be deleted (Không thể xóa điều khiển)</strong> để giữ lại ô. Để trống <strong>Contents cannot be edited (Không thể sửa nội dung)</strong> để người dùng vẫn gõ được. Bấm OK.</li><li>Đặt con trỏ sau “Ghi chú:” và chèn <strong>Rich Text Content Control (Ô nhập văn bản có định dạng)</strong> nếu người mượn có thể cần nhiều đoạn hoặc định dạng chữ. Nếu ghi chú chỉ cần một dòng ngắn, dùng lại Plain Text.</li></ol>
+<p>Bấm thử vào ô tên và nhập “Nguyễn Minh An” trong bản sao. Nếu cần thay lời gợi ý mặc định, bật <strong>Design Mode (Chế độ thiết kế)</strong>, sửa chữ gợi ý trong ô rồi tắt chế độ này trước khi thử điền.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> nhóm Controls và hộp thoại Properties của ô nhập chữ.</p>
+<h3 id="choices">1.3. Tạo danh sách và ô xác nhận</h3>
+<ol><li>Đặt con trỏ sau “Thiết bị:”. Chọn <strong>Developer → Controls → Drop-Down List Content Control (Danh sách thả xuống)</strong>. Dùng kiểu này khi người điền chỉ được chọn thiết bị đã có trong danh sách. Nếu muốn họ được gõ lựa chọn khác, dùng <strong>Combo Box Content Control (Ô kết hợp)</strong>.</li><li>Chọn điều khiển. Mở <strong>Properties</strong>. Trong phần thuộc tính danh sách, bấm <strong>Add (Thêm)</strong> cho từng mục: “Máy chiếu”, “Micro” và “Loa di động”. Nhập tên vào <strong>Display Name (Tên hiển thị)</strong>. Có thể giữ giá trị tương ứng mặc định cho bài tập này. Bấm OK để lưu.</li><li>Sau nhãn “Đã đọc hướng dẫn bàn giao:”, chèn <strong>Check Box Content Control (Ô đánh dấu)</strong>. Tắt Design Mode nếu đang bật rồi thử bấm hai lần. Ô phải đổi trạng thái từ bỏ chọn sang đánh dấu và ngược lại.</li></ol>
+<p>Sau khi thêm hoặc xóa một lựa chọn trong Properties, mở lại danh sách trên bản dùng thử. Kiểm tra thứ tự và nội dung còn đúng. Các bản phiếu đã gửi trước đó không tự nhận danh sách mới.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> Properties của danh sách thả xuống và ô xác nhận trong phiếu.</p>
+<h3 id="protect">1.4. Giới hạn chỉnh sửa và thử như người nhận</h3>
+<ol><li>Lưu một bản mẫu trống để bảo trì. Tạo bản sao thử điền. Trên bản sao, mở <strong>Developer → Restrict Editing (Giới hạn chỉnh sửa)</strong>. Một số bản Word đặt lệnh ở <strong>Review (Xem lại) → Restrict Editing</strong>.</li><li>Trong <strong>Editing restrictions (Giới hạn chỉnh sửa)</strong>, chọn <strong>Allow only this type of editing in the document (Chỉ cho phép kiểu chỉnh sửa này)</strong>. Chọn <strong>Filling in forms (Điền biểu mẫu)</strong>.</li><li>Chọn <strong>Yes, Start Enforcing Protection (Có, bắt đầu áp dụng bảo vệ)</strong>. Nếu đặt mật khẩu để mở khóa mẫu, lưu mật khẩu theo quy trình của đơn vị. Kiểu bảo vệ này dùng để giữ bố cục. Để quản lý ai được mở tệp, dùng quyền chia sẻ hoặc mã hóa phù hợp.</li><li>Lưu, đóng rồi mở lại bản thử. Bấm trực tiếp vào từng trường, nhập tên, chọn thiết bị, đánh dấu xác nhận và ghi chú. Thử gõ vào nhan đề. Word phải cho điền ô nhưng chặn việc sửa nhan đề. Lưu và mở lại một lần nữa để xác nhận dữ liệu còn.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> ngăn Restrict Editing có Filling in forms và lệnh bắt đầu áp dụng.</p>
+<h3 id="repair">1.5. Sửa lỗi trước khi phát hành</h3>
+<ul><li><strong>Không gõ được vào ô:</strong> kiểm tra Design Mode đã tắt và Contents cannot be edited chưa được chọn. Mở khóa bản mẫu nếu cần, sửa thuộc tính và thử lại trên bản sao đã bảo vệ.</li><li><strong>Danh sách chỉ hiện chữ gợi ý:</strong> kiểm tra từng mục đã được Add trong Properties của đúng điều khiển. Tắt Design Mode và bấm mũi tên để kiểm tra.</li><li><strong>Người nhận sửa được cả nhan đề:</strong> kiểm tra đã bấm Start Enforcing Protection và đã lưu tệp sau đó. Mở lại bản gửi rồi thử cả một ô điền lẫn một vùng cố định.</li><li><strong>Cần gỡ giới hạn để sửa mẫu:</strong> chọn <strong>Stop Protection (Dừng bảo vệ)</strong> trong Restrict Editing, nhập mật khẩu nếu đã đặt. Sau khi sửa, áp dụng lại giới hạn và kiểm tra trên bản sao mới.</li></ul>
+</section>
+<section id="example"><h2>2. Ví dụ thực hành</h2><p>Trên bản thử, nhập “Nguyễn Minh An”, chọn “Máy chiếu”, đánh dấu đã đọc hướng dẫn và ghi “Nhận thiết bị trước 08:00”. Sau khi lưu và mở lại, bốn giá trị còn nguyên. Nhan đề và nhãn vẫn cố định. Dùng bản mẫu trống để thử lần hai với “Micro” và bỏ đánh dấu để xác nhận hai lựa chọn được lưu độc lập.</p></section>
+<section id="exercise"><h2>3. Bài tập thực hành</h2><p>Tạo phiếu đăng ký phòng họp có tên nhóm, phòng A hoặc B, ô xác nhận cần máy chiếu và ô yêu cầu thêm. Người điền phải nhập được hai dòng trong ô yêu cầu nhưng không sửa được nhan đề. Lưu một bản mẫu và một bản đã điền.</p>
+<details class="wl-solution"><summary>Hướng dẫn giải và tự chấm</summary><ol><li>Chèn Plain Text cho tên nhóm, Drop-Down List với Phòng A và Phòng B, Check Box cho máy chiếu và Rich Text cho yêu cầu thêm.</li><li>Bật Filling in forms và lưu bản sao. Nhập “Tổ Điều phối”, chọn “Phòng B”, đánh dấu máy chiếu, rồi nhập hai dòng ghi chú.</li><li>Thử thay nhan đề và mở lại tài liệu. Nhan đề vẫn giữ nguyên, dữ liệu trong cả bốn trường còn đầy đủ.</li></ol><p><strong>Tự chấm (4 điểm).</strong> Mỗi kết quả đúng được một điểm: ô chữ, danh sách, ô đánh dấu, giới hạn chỉnh sửa và lưu lại dữ liệu.</p></details></section>
+<div class="wl-bottom" role="navigation" aria-label="Điều hướng bài học">
+<a class="wl-btn" href="word-bai-27.html">‹ Bài 27</a>
+<a class="wl-btn" href="word-course.html#word-advanced">Mục lục khóa học</a>
+<a class="wl-btn" href="word-bai-29.html">Bài 29 ›</a>
+</div>
+<details id="references" class="wl-sources"><summary>Phiên bản Word và tài liệu tham khảo</summary>
+<p>Thực hành trên Microsoft Word dành cho Microsoft 365 hoặc Word 2024 trên Windows. Nhiều thao tác cơ bản cũng có trong các bản Word 2021, 2019 và 2016. Kiểm tra mục Applies To của từng tài liệu; các chế độ chia sẻ, rà soát và nhận xét có thể khác theo phiên bản và tài khoản.</p>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/word/create-a-form-in-word-that-users-can-complete-or-print" target="_blank" rel="noopener noreferrer">Microsoft Support – Tạo biểu mẫu có thể điền hoặc in</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/edit-templates" target="_blank" rel="noopener noreferrer">Microsoft Support – Tùy chỉnh điều khiển nội dung trong mẫu</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/about-content-controls" target="_blank" rel="noopener noreferrer">Microsoft Support – Các loại điều khiển nội dung</a></li>
+</ul></details>
+</article>
+<aside class="wl-sidebar"><nav aria-label="Mục lục bài học"><h2>Nội dung bài học</h2>
+<a href="#prepare">1.1. Chuẩn bị phiếu và bật thẻ Developer</a>
+<a href="#text">1.2. Tạo ô nhập tên và ô ghi chú</a>
+<a href="#choices">1.3. Tạo danh sách và ô xác nhận</a>
+<a href="#protect">1.4. Giới hạn chỉnh sửa và thử như người nhận</a>
+<a href="#repair">1.5. Sửa lỗi trước khi phát hành</a>
+<a href="#example">2. Ví dụ thực hành</a>
+<a href="#exercise">3. Bài tập thực hành</a>
+<a class="wl-toc-home" href="word-course.html#word-advanced">‹ Mục lục khóa học</a>
+</nav></aside>
+</div></main>
+<footer class="wl-footer"><div class="wl-wrap">Tra Cứu 365 · Tin học thực hành</div></footer>
+</body>
+</html>
