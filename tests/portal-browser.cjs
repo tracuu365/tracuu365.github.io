@@ -10,10 +10,10 @@ const base='http://127.0.0.1:8765/';
  const context=await browser.newContext({viewport:{width,height:width===360?800:900},reducedMotion:'reduce'});
  const page=await context.newPage();const errors=[],failed=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failed.push(r.url()+' '+r.status())});
- for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html','word-bai-02.html','word-bai-03.html']){
+ for(const path of ['','tin-hoc.html','ai-hoc.html','van-hoa.html','word-course.html','word-bai-01.html','word-bai-02.html','word-bai-03.html','word-bai-04.html','word-bai-05.html']){
  const response=await page.goto(base+path);assert(response.ok(),path);
  await page.locator('h1').waitFor();
- if(path==='word-bai-02.html'||path==='word-bai-03.html'){
+ if(/^word-bai-0[2-5]\.html$/.test(path)){
   const figures=page.locator('figure.wl-screenshot');
   const assetDir='assets/word/bai-'+path.slice(9,11)+'/';
   assert(await figures.count(),'Lesson has screenshot figures: '+path);
