@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 25. Tạo văn bản hàng loạt bằng trộn thư (Mail Merge) – Tra Cứu 365</title>
+<meta name="description" content="Kết nối mẫu Microsoft Word với danh sách Excel để tạo thư mời, giấy chứng nhận, hợp đồng, phong bì và nhãn.">
+<link rel="canonical" href="https://tracuu365.github.io/word-bai-25.html">
+<meta property="og:title" content="Bài 25. Tạo văn bản hàng loạt bằng trộn thư (Mail Merge)">
+<meta property="og:description" content="Kết nối mẫu Microsoft Word với danh sách Excel để tạo thư mời, giấy chứng nhận, hợp đồng, phong bì và nhãn.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tracuu365.github.io/word-bai-25.html">
+<meta property="og:image" content="https://tracuu365.github.io/assets/share.png">
+<link rel="icon" href="tracuu360-icon.svg">
+<link rel="stylesheet" href="word-lesson.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="wl-header"><div class="wl-wrap">
+<a class="wl-brand" href="./"><img src="tracuu360-icon.svg" width="32" height="32" alt="">Tra Cứu 365</a>
+<nav aria-label="Điều hướng"><a href="word-course.html#word-advanced">‹ Khóa học Word</a></nav>
+</div></header>
+<main class="wl-wrap wl-main">
+<nav class="tc-crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="word-course.html">Word</a> › <span aria-current="page">Bài 25</span></nav>
+<div class="wl-layout">
+<article class="wl-article">
+<p class="wl-kicker">WORD NÂNG CAO · HỌC PHẦN 7 · BÀI 25/30</p>
+<h1>Bài 25. Tạo văn bản hàng loạt bằng trộn thư (Mail Merge)</h1>
+<section id="objectives" class="wl-goal" aria-labelledby="goals-title"><h2 id="goals-title">Mục tiêu bài học</h2><p>Kết hợp mẫu Word với dữ liệu Excel để tạo hàng loạt thư mời, giấy chứng nhận, hợp đồng, phong bì hoặc nhãn.</p></section>
+<details class="wl-mobile-toc"><summary>Nội dung bài học</summary><ul>
+<li><a href="#model">1.1. Hiểu ba thành phần của một lượt trộn</a></li>
+<li><a href="#prepare">1.2. Tạo bảng Excel có thể kiểm tra</a></li>
+<li><a href="#connect">1.3. Kết nối Excel và chọn đúng người nhận</a></li>
+<li><a href="#fields">1.4. Chèn trường, xem trước và xuất bản kiểm tra</a></li>
+<li><a href="#outputs">1.5. Áp dụng cho giấy chứng nhận, hợp đồng, phong bì và nhãn</a></li>
+<li><a href="#repair">1.6. Tìm lỗi từ nguồn dữ liệu đến bản đã trộn</a></li>
+<li><a href="#example">2. Ví dụ thực hành</a></li>
+<li><a href="#exercise">3. Bài tập thực hành</a></li>
+</ul></details>
+<p class="wl-note">Bài đã xuất bản nội dung và bài tập. Những vị trí cần ảnh chụp Microsoft Word trên Windows được ghi cạnh thao tác. Bài chưa đạt nghiệm thu hình ảnh.</p>
+<section aria-labelledby="content"><h2 id="content">1. Nội dung bài học</h2>
+<h3 id="model">1.1. Hiểu ba thành phần của một lượt trộn</h3>
+<p><strong>Mail Merge (Trộn thư)</strong> dùng một mẫu Word và một bảng dữ liệu. Mỗi hàng dữ liệu là một bản ghi, mỗi tên cột trở thành một <strong>Merge Field (Trường trộn)</strong>. Word lặp mẫu theo người nhận đã chọn và điền dữ liệu vào từng trường. Dùng <strong>Letters (Thư)</strong> khi mỗi người nhận cần một văn bản riêng về nội dung, như thư mời, giấy chứng nhận hoặc hợp đồng đã có mẫu duyệt. Dùng <strong>Envelopes (Phong bì)</strong> hoặc <strong>Labels (Nhãn)</strong> khi mục tiêu là in địa chỉ lên vật liệu có kích thước xác định.</p><p>Tệp Word đã kết nối Excel dùng lại được cho đợt sau. Bản kết quả đã trộn là ảnh chụp dữ liệu của lần tạo đó. Khi Excel thay đổi, hãy lưu nguồn, mở lại mẫu hoặc kết nối lại nếu cần, xem trước và tạo bản kết quả mới. Việc sửa bản kết quả không cập nhật bảng Excel hay mẫu trộn.</p>
+<h3 id="prepare">1.2. Tạo bảng Excel có thể kiểm tra</h3>
+<p>Mở Excel và đặt tên trang tính là <strong>DanhSach</strong>. Trong một bảng bắt đầu từ ô A1, tạo đúng bốn cột <strong>HoTen</strong>, <strong>DonVi</strong>, <strong>MaMoi</strong> và <strong>DiaChi</strong>. Định dạng cột MaMoi là <strong>Text (Văn bản)</strong> trước khi nhập để giữ số 0 đầu. Có thể sao chép từng dòng bảng mẫu nếu muốn nhập nhanh.</p>
+<div style="overflow-x:auto"><table class="wl-table"><caption>Dữ liệu giả lập cho thư mời tập huấn</caption><thead><tr><th scope="col">HoTen</th><th scope="col">DonVi</th><th scope="col">MaMoi</th><th scope="col">DiaChi</th></tr></thead><tbody>
+<tr><td>Nguyễn Minh An</td><td>Tổ Hồ sơ</td><td>0017</td><td>Số 1, đường Mẫu A</td></tr>
+<tr><td>Trần Thu Giang</td><td>Tổ Tiếp nhận</td><td>0018</td><td>Số 2, đường Mẫu B</td></tr>
+<tr><td>Lê Hoàng Bình</td><td>Tổ Hồ sơ</td><td>0019</td><td>Số 3, đường Mẫu C</td></tr></tbody></table></div>
+<ul><li>Giữ một hàng tiêu đề, tên cột duy nhất và một dòng cho mỗi người. Nếu ô đã mất số 0, đổi sang Text rồi nhập lại giá trị đầy đủ. Việc đổi định dạng sau khi Excel đã bỏ số 0 không tự khôi phục mã.</li><li>Lưu thành <em>Danh-sach-tap-huan.xlsx</em> và đóng Excel trước khi kết nối. Dùng dữ liệu giả lập để luyện tập. Khi làm việc thật, kiểm tra mã trùng, tên người nhận và các ô bắt buộc trước khi trộn.</li></ul>
+<h3 id="connect">1.3. Kết nối Excel và chọn đúng người nhận</h3>
+<ol><li>Tạo Word trống và gõ mẫu có các vị trí “Kính gửi: [họ tên]”, “Đơn vị: [đơn vị]” và “Mã thư mời: [mã]”. Dưới đó gõ một câu mời dự buổi tập huấn quy trình bàn giao hồ sơ, thời gian 08:30 và địa điểm Phòng họp A. Lưu với tên <em>Mau-thu-moi.docx</em>.</li><li>Chọn <strong>Mailings (Gửi thư) → Start Mail Merge (Bắt đầu trộn thư) → Letters (Thư)</strong>. Chọn <strong>Select Recipients (Chọn người nhận) → Use an Existing List (Dùng danh sách có sẵn)</strong>. Mở tệp Excel và chọn trang tính DanhSach trong <strong>Select Table (Chọn bảng)</strong>. Xác nhận hàng đầu được đọc là tiêu đề cột nếu hộp thoại có tùy chọn đó.</li><li>Mở <strong>Edit Recipient List (Sửa danh sách người nhận)</strong>. Trong <strong>Mail Merge Recipients (Người nhận trộn thư)</strong>, xem các dòng. Để thử gửi cho riêng Tổ Hồ sơ, bỏ chọn Trần Thu Giang. Nếu danh sách dài, dùng <strong>Filter (Lọc)</strong> với trường DonVi và giá trị “Tổ Hồ sơ”. Đích kiểm tra là An và Bình, tương ứng 0017 và 0019.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại chọn bảng Excel và danh sách người nhận đã lọc.</p>
+<h3 id="fields">1.4. Chèn trường, xem trước và xuất bản kiểm tra</h3>
+<ol><li>Trong mẫu, chọn riêng chữ giữ chỗ và thay bằng trường tương ứng qua <strong>Mailings → Write &amp; Insert Fields (Viết và chèn trường) → Insert Merge Field (Chèn trường trộn)</strong>. Chèn HoTen sau “Kính gửi:”, DonVi sau “Đơn vị:” và MaMoi sau “Mã thư mời:”. Dấu <code>«HoTen»</code> xuất hiện khi chưa xem trước. Gõ dấu ngoặc và tên trường bằng tay chỉ tạo văn bản.</li><li>Chọn <strong>Preview Results (Xem trước kết quả)</strong>. Dùng nút bản ghi trước và sau để kiểm tra hai người đã chọn. Xem đủ họ tên tiếng Việt, đúng đơn vị, mã 0017 và 0019 còn đủ bốn chữ số, và mỗi thư nằm gọn đúng bố cục.</li><li>Chọn <strong>Finish &amp; Merge (Hoàn tất và trộn) → Edit Individual Documents (Sửa từng tài liệu) → All (Tất cả)</strong> để tạo một tệp Word mới chứa các thư của danh sách đã lọc. Kiểm tra hai thư trong tệp kết quả, rồi lưu thành <em>Thu-moi-To-Ho-so.docx</em>. Muốn in sau khi duyệt, in tệp kết quả hoặc dùng <strong>Print Documents (In tài liệu)</strong> khi đã chắc chắn danh sách đúng.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> Insert Merge Field, Preview Results và menu Finish &amp; Merge.</p>
+<h3 id="outputs">1.5. Áp dụng cho giấy chứng nhận, hợp đồng, phong bì và nhãn</h3>
+<ul><li><strong>Giấy chứng nhận hoặc hợp đồng:</strong> giữ loại Letters, thay văn bản mẫu và tạo các cột tương ứng với trường cần điền. Với hợp đồng thật, dùng mẫu được duyệt, xem trước vai trò, thông tin bên ký và các trường dễ tràn dòng. Đối chiếu kết quả trước khi chia sẻ.</li><li><strong>Phong bì:</strong> khi bắt đầu trộn, chọn Envelopes, đặt đúng kích thước và kiểm tra hướng nạp giấy trong <strong>Envelope Options (Tùy chọn phong bì)</strong>. Chèn HoTen và DiaChi ở vùng địa chỉ người nhận. In thử một bản trước khi in cả lô.</li><li><strong>Nhãn:</strong> chọn Labels, kiểm tra <strong>Label Options (Tùy chọn nhãn)</strong> với loại máy in, hãng và mã nhãn. Chèn các trường vào ô nhãn đầu tiên rồi bấm <strong>Update Labels (Cập nhật nhãn)</strong> để các ô sau có bố cục tương tự và chuyển sang bản ghi kế tiếp. Trong Preview Results, kiểm tra nhiều ô nhãn để tránh lặp một người hoặc tràn khung.</li></ul>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> cửa sổ thiết lập phong bì, tùy chọn nhãn và thao tác Update Labels.</p>
+<h3 id="repair">1.6. Tìm lỗi từ nguồn dữ liệu đến bản đã trộn</h3>
+<ul><li><strong>Không thấy cột hoặc tên trường sai:</strong> xác nhận đã chọn đúng trang tính và tiêu đề ở hàng đầu, kiểm tra cột có đổi tên sau lần kết nối trước hay không. Lưu lại Excel, kết nối lại và chèn lại trường tương ứng. Mở Preview Results để xác nhận dữ liệu hiện đúng.</li><li><strong>Mã 0017 thành 17:</strong> xem giá trị thật trong Excel. Định dạng cột là Text và nhập lại giá trị đủ số, lưu nguồn rồi mở lại mẫu. Kiểm tra mã trong Preview Results và bản đã trộn.</li><li><strong>Thiếu thư hoặc có thư ngoài phạm vi:</strong> mở Edit Recipient List, kiểm tra bộ lọc, dấu tích và hàng trống. Đối chiếu số bản ghi được chọn với số thư kết quả. Khi dùng nhãn, kiểm tra <strong>Next Record (Bản ghi tiếp theo)</strong> ở các ô sau nhãn đầu và dùng lại Update Labels nếu bố cục chưa được nhân đúng.</li></ul>
+</section>
+<section id="example"><h2>2. Ví dụ thực hành</h2><p>Với bảng mẫu, đầu ra là hai thư cho Nguyễn Minh An và Lê Hoàng Bình, cùng thuộc Tổ Hồ sơ. Bản ghi Trần Thu Giang không có trong tệp kết quả. Để thử thay dữ liệu, đổi mã của Bình trong Excel thành 0021, lưu nguồn rồi mở lại mẫu và xuất lượt mới. Thư cũ vẫn hiện 0019. Thư lượt mới phải hiện 0021, còn thư của An giữ 0017.</p></section>
+<section id="exercise"><h2>3. Bài tập thực hành</h2><p>Tạo giấy chứng nhận cho ba người có mã văn bản 0041, 0042 và 0043. Đặt tên cột HoTen, Lop, MaChungNhan. Nhập hai người đầu thuộc lớp A, người cuối thuộc lớp B. Mẫu phải có đủ họ tên, lớp, mã. Chỉ tạo kết quả cho lớp A. Sau đó thử sửa tên một người trong Excel và xuất bản mới để đối chiếu.</p>
+<details class="wl-solution"><summary>Hướng dẫn giải và tự chấm</summary><ol><li>Tạo bảng Excel, đặt MaChungNhan là Text trước khi nhập và lưu nguồn. Trong Word, chọn kiểu Letters, kết nối Excel và chỉ chọn lớp A.</li><li>Chèn ba trường qua Insert Merge Field, xem trước hai mẫu. Kiểm tra 0041 và 0042 không mất số 0 và lớp B không xuất hiện.</li><li>Dùng Edit Individual Documents để tạo bản kết quả. Sau khi đổi tên tại nguồn, lưu nguồn, kiểm tra mẫu kết nối lại và tạo một bản kết quả mang tên khác. Kiểm tra chỉ bản lượt sau có tên mới.</li></ol><p><strong>Tự chấm (4 điểm).</strong> Mỗi mục đúng được một điểm: dữ liệu Excel đúng kiểu, chọn đúng hai người, đủ trường và mã, và hai bản kết quả phản ánh đúng từng lượt.</p></details></section>
+<div class="wl-bottom" role="navigation" aria-label="Điều hướng bài học">
+<a class="wl-btn" href="word-bai-24.html">‹ Bài 24</a>
+<a class="wl-btn" href="word-course.html#word-advanced">Mục lục khóa học</a>
+
+</div>
+<details id="references" class="wl-sources"><summary>Phiên bản Word và tài liệu tham khảo</summary>
+<p>Bài dùng giao diện tiếng Anh của Microsoft Word dành cho Microsoft 365 và Word 2024 trên Windows. Microsoft Support cũng liệt kê Word 2021, 2019 và 2016 cho các thao tác chính. Vị trí các nhóm có thể đổi theo bản Word và độ rộng thanh công cụ. Dùng ứng dụng Word trên máy tính để thực hành đầy đủ.</p>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/word/mail-merge-using-an-excel-spreadsheet" target="_blank" rel="noopener noreferrer">Microsoft Support – Chuẩn bị Excel và kết nối dữ liệu trộn thư</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/use-mail-merge-to-personalize-letters" target="_blank" rel="noopener noreferrer">Microsoft Support – Cá nhân hóa thư</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/mail-merge-edit-recipients" target="_blank" rel="noopener noreferrer">Microsoft Support – Chọn, lọc người nhận</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/use-mail-merge-for-bulk-email-letters-labels-and-envelopes" target="_blank" rel="noopener noreferrer">Microsoft Support – Các loại kết quả trộn thư</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/training/print-labels-for-your-mailing-list" target="_blank" rel="noopener noreferrer">Microsoft Support – In nhãn từ danh sách</a></li>
+</ul></details>
+</article>
+<aside class="wl-sidebar"><nav aria-label="Mục lục bài học"><h2>Nội dung bài học</h2>
+<a href="#model">1.1. Hiểu ba thành phần của một lượt trộn</a>
+<a href="#prepare">1.2. Tạo bảng Excel có thể kiểm tra</a>
+<a href="#connect">1.3. Kết nối Excel và chọn đúng người nhận</a>
+<a href="#fields">1.4. Chèn trường, xem trước và xuất bản kiểm tra</a>
+<a href="#outputs">1.5. Áp dụng cho giấy chứng nhận, hợp đồng, phong bì và nhãn</a>
+<a href="#repair">1.6. Tìm lỗi từ nguồn dữ liệu đến bản đã trộn</a>
+<a href="#example">2. Ví dụ thực hành</a>
+<a href="#exercise">3. Bài tập thực hành</a>
+<a class="wl-toc-home" href="word-course.html#word-advanced">‹ Mục lục khóa học</a>
+</nav></aside>
+</div></main>
+<footer class="wl-footer"><div class="wl-wrap">Tra Cứu 365 · Tin học thực hành</div></footer>
+</body>
+</html>
