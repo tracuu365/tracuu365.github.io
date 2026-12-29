@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 27. Tạo và xử lý bảng biểu nâng cao – Tra Cứu 365</title>
+<meta name="description" content="Chuyển dữ liệu văn bản thành bảng, lặp tiêu đề qua trang, sắp xếp và tính tổng trong Microsoft Word.">
+<link rel="canonical" href="https://tracuu365.github.io/word-bai-27.html">
+<meta property="og:title" content="Bài 27. Tạo và xử lý bảng biểu nâng cao">
+<meta property="og:description" content="Chuyển dữ liệu văn bản thành bảng, lặp tiêu đề qua trang, sắp xếp và tính tổng trong Microsoft Word.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tracuu365.github.io/word-bai-27.html">
+<meta property="og:image" content="https://tracuu365.github.io/assets/share.png">
+<link rel="icon" href="tracuu360-icon.svg">
+<link rel="stylesheet" href="word-lesson.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="wl-header"><div class="wl-wrap">
+<a class="wl-brand" href="./"><img src="tracuu360-icon.svg" width="32" height="32" alt="">Tra Cứu 365</a>
+<nav aria-label="Điều hướng"><a href="word-course.html#word-advanced">‹ Khóa học Word</a></nav>
+</div></header>
+<main class="wl-wrap wl-main">
+<nav class="tc-crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="word-course.html">Word</a> › <span aria-current="page">Bài 27</span></nav>
+<div class="wl-layout">
+<article class="wl-article">
+<p class="wl-kicker">WORD NÂNG CAO · HỌC PHẦN 7 · BÀI 27/30</p>
+<h1>Bài 27. Tạo và xử lý bảng biểu nâng cao</h1>
+<section id="objectives" class="wl-goal" aria-labelledby="goals-title"><h2 id="goals-title">Mục tiêu bài học</h2><p>Thiết kế bảng nhiều trang, lặp hàng tiêu đề, chuyển đổi văn bản và bảng, sắp xếp dữ liệu và sử dụng công thức tính trong bảng.</p></section>
+<details class="wl-mobile-toc"><summary>Nội dung bài học</summary><ul>
+<li><a href="#convert">1.1. Chuyển danh sách kiểm kê thành bảng</a></li>
+<li><a href="#sort">1.2. Sắp cả hàng theo số lượng</a></li>
+<li><a href="#repeat">1.3. Lặp hàng tiêu đề khi bảng qua trang</a></li>
+<li><a href="#formula">1.4. Tạo tổng và cập nhật khi số lượng đổi</a></li>
+<li><a href="#reverse">1.5. Chuyển bảng về văn bản và soát lỗi</a></li>
+<li><a href="#example">2. Ví dụ thực hành</a></li>
+<li><a href="#exercise">3. Bài tập thực hành</a></li>
+</ul></details>
+<p class="wl-note">Bài đã xuất bản nội dung và bài tập. Các vị trí cần bổ sung ảnh được ghi bên cạnh thao tác. Bài chưa đạt nghiệm thu hình ảnh.</p>
+<section aria-labelledby="content"><h2 id="content">1. Nội dung bài học</h2>
+<h3 id="convert">1.1. Chuyển danh sách kiểm kê thành bảng</h3>
+<p>Bạn nhận một danh sách vật tư dạng văn bản và cần đưa vào báo cáo. Sau bài này, bạn sẽ có bảng nhiều trang với hàng tiêu đề tự lặp, dữ liệu được sắp theo số lượng và một hàng tổng có thể cập nhật.</p>
+<p>Tạo tài liệu <em>Bang-kiem-ke.docx</em>. Gõ bốn dòng mẫu bên dưới. Dùng phím <strong>Tab</strong> giữa các cột và <strong>Enter</strong> sau mỗi dòng. Ký hiệu “[Tab]” trong mẫu chỉ vị trí cần nhấn phím. Nếu sao chép nguyên mẫu, dùng Bài 24 để thay chuỗi <code>[Tab]</code> bằng ký tự Tab (<code>^t</code>) trong vùng thử.</p>
+<div class="wl-example"><p>Mã[Tab]Vật tư[Tab]Số lượng<br>VT01[Tab]Bìa hồ sơ[Tab]12<br>VT02[Tab]Kẹp tài liệu[Tab]7<br>VT03[Tab]Nhãn giấy[Tab]20</p></div>
+<ol><li>Bật <strong>Home (Trang đầu) → Paragraph (Đoạn văn) → Show/Hide ¶ (Hiện/ẩn dấu định dạng)</strong>. Kiểm tra mỗi dòng có đúng hai dấu Tab. Để số lượng là chữ số thuần, chưa kèm đơn vị.</li><li>Chọn cả bốn dòng, từ Mã đến số 20. Mở <strong>Insert (Chèn) → Table (Bảng) → Convert Text to Table (Chuyển văn bản thành bảng)</strong>.</li><li>Trong hộp thoại, kiểm tra <strong>Number of columns (Số cột)</strong> là 3 và <strong>Number of rows (Số hàng)</strong> là 4. Ở <strong>Separate text at (Tách văn bản tại)</strong>, chọn <strong>Tabs (Dấu tab)</strong>. Ở <strong>AutoFit behavior (Tự điều chỉnh độ rộng)</strong>, chọn <strong>AutoFit to window (Vừa vùng hiển thị)</strong> nếu muốn bảng tận dụng bề rộng. Bấm OK. Mỗi mã, tên và số lượng phải nằm ở ô riêng.</li></ol>
+<p>Dấu Tab phù hợp khi tên hàng có dấu phẩy. Với nguồn dùng một dấu phân cách khác, chọn đúng dấu trong hộp thoại và kiểm tra số cột trước khi chấp nhận. Dấu phân cách xuất hiện bên trong nội dung có thể sinh thêm ô ngoài ý muốn.</p>
+<figure class="wl-figure wl-screenshot wl-screenshot-full">
+<a class="wl-image-link" href="assets/word/bai-27/01-convert-text-to-table.webp" target="_blank" rel="noopener" aria-label="Mở ảnh hộp thoại Convert Text to Table ở kích thước đầy đủ"><img src="assets/word/bai-27/01-convert-text-to-table.webp" width="254" height="319" loading="lazy" decoding="async" alt="Hộp thoại Convert Text to Table của Microsoft Word trên Windows, với Tabs được chọn để tách cột."></a>
+<figcaption>Hình 27.1. Chọn Tabs để chia cột theo dấu Tab và kiểm tra số cột trước khi bấm OK.</figcaption>
+<p class="wl-image-actions"><a class="wl-image-enlarge" href="assets/word/bai-27/01-convert-text-to-table.webp" target="_blank" rel="noopener">Xem ảnh lớn</a></p>
+<details class="wl-image-credit"><summary>Nguồn ảnh</summary><p>Microsoft, ảnh Microsoft Word dành cho Microsoft 365 trên Windows. <a href="https://support.microsoft.com/en-us/word/convert-text-to-a-table-or-a-table-to-text" target="_blank" rel="noopener noreferrer">Bài hướng dẫn</a> · <a href="https://support.microsoft.com/en-us/word/media/m365-pc-converttext-dialog-001.png" target="_blank" rel="noopener noreferrer">Ảnh PNG gốc</a> · <a href="https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions" target="_blank" rel="noopener noreferrer">Điều kiện sử dụng</a>. Chuyển sang WebP không mất dữ liệu, giữ nguyên 254 × 319 điểm ảnh. Used with permission from Microsoft.</p></details>
+</figure>
+<h3 id="sort">1.2. Sắp cả hàng theo số lượng</h3>
+<ol><li>Chọn toàn bộ bảng bằng nút di chuyển hình bốn mũi tên ở góc trên trái. Trên thẻ ngữ cảnh <strong>Table Layout (Bố trí bảng)</strong>, có thể hiện tên <strong>Layout (Bố trí)</strong> cạnh Table Design, vào <strong>Data (Dữ liệu) → Sort (Sắp xếp)</strong>.</li><li>Trong hộp thoại <strong>Sort</strong>, chọn <strong>Header row (Có hàng tiêu đề)</strong>. Tại <strong>Sort by (Sắp theo)</strong>, chọn cột Số lượng. Đặt <strong>Type (Kiểu)</strong> là <strong>Number (Số)</strong> và chọn <strong>Descending (Giảm dần)</strong>. Nhấn OK.</li><li>Kiểm tra thứ tự 20, 12, 7 và đối chiếu từng mã với tên: VT03 vẫn đi cùng Nhãn giấy. Nếu có hai số bằng nhau, có thể dùng <strong>Then by (Sau đó theo)</strong> với cột Mã, kiểu <strong>Text (Văn bản)</strong> và <strong>Ascending (Tăng dần)</strong>.</li></ol>
+<p>Sắp xếp trước khi thêm hàng tổng. Khi đã có hàng tổng, giữ hàng đó ngoài vùng sắp xếp. Số lượng mới sẽ không tự làm các hàng đổi chỗ sau khi sửa. Hãy chạy lại lệnh Sort trên vùng dữ liệu nếu cần giữ thứ tự.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Sort khi sắp cột số lượng và giữ hàng tiêu đề.</p>
+<h3 id="repeat">1.3. Lặp hàng tiêu đề khi bảng qua trang</h3>
+<ol><li>Đặt con trỏ trong hàng tiêu đề đầu tiên. Chọn hàng và bấm <strong>Table Layout → Data → Repeat Header Rows (Lặp hàng tiêu đề)</strong>. Nếu có nhiều dòng tiêu đề liền nhau, vùng chọn phải bắt đầu từ hàng đầu tiên.</li><li>Lưu một bản sao để thử dàn trang. Chèn thêm hàng bằng <strong>Table Layout → Rows &amp; Columns (Hàng và cột) → Insert Below (Chèn bên dưới)</strong>. Có thể sao chép ba hàng dữ liệu theo khối, dán thành các hàng mới trong cùng bảng và lặp đến khi bảng tự chạy sang trang kế tiếp. Nếu Word tạo bảng thứ hai, hoàn tác rồi dùng Insert Below để thêm hàng vào bảng hiện có.</li><li>Mở <strong>View (Xem) → Print Layout (Bố trí in)</strong> hoặc <strong>File (Tệp) → Print (In)</strong>. Kiểm tra trang 2 có tiêu đề “Mã | Vật tư | Số lượng”. Sửa tên cột ở hàng gốc rồi xem lại trang 2. Tiêu đề lặp phản ánh thay đổi ở hàng gốc.</li></ol>
+<p>Word lặp tiêu đề khi bảng tự ngắt qua trang. Ngắt trang thủ công bên trong bảng không cho kết quả tương tự. Nếu một hàng nội dung bị cắt khó đọc, mở <strong>Table Properties (Thuộc tính bảng) → Row (Hàng)</strong> và thử bỏ <strong>Allow row to break across pages (Cho phép chia hàng qua trang)</strong> cho hàng phù hợp. Kiểm tra lại để tránh tạo khoảng trắng lớn.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> Repeat Header Rows và tiêu đề hiển thị ở đầu trang tiếp theo.</p>
+<h3 id="formula">1.4. Tạo tổng và cập nhật khi số lượng đổi</h3>
+<ol><li>Trở lại bản ba dòng vật tư. Chèn một hàng cuối bằng <strong>Table Layout → Insert Below</strong>. Gõ “Tổng” ở cột Vật tư. Đặt con trỏ vào ô Số lượng của hàng Tổng.</li><li>Mở <strong>Table Layout → Data → Formula (Công thức)</strong>. Tại ô <strong>Formula</strong>, nhập <code>=SUM(ABOVE)</code>. Chọn OK. <code>ABOVE</code> nghĩa là các giá trị phía trên. Kết quả của ba số mẫu là <strong>39</strong>.</li><li>Đổi số lượng VT02 từ 7 thành 8. Chọn kết quả tổng rồi nhấn <strong>F9</strong>, hoặc bấm phải và chọn <strong>Update Field (Cập nhật trường)</strong>. Kết quả phải đổi thành <strong>40</strong>. Nếu chèn một hàng có số 3 ngay trước hàng Tổng, cập nhật lại và kiểm tra kết quả là 43.</li></ol>
+<p>Công thức bảng Word là một trường. Sau khi sửa hoặc chèn dữ liệu, cập nhật trường trước khi dùng số tổng. Tránh để ô trống ở giữa dãy cần tính, hoặc nhập 0 nếu 0 đúng với dữ liệu. Nếu phải giới hạn vùng có nhiều nhóm số, có thể dùng địa chỉ ô như <code>=SUM(C2:C4)</code>. Khi chèn hàng làm đổi vùng, kiểm tra địa chỉ trong công thức. Dùng Excel cho bảng có nhiều phép tính phụ thuộc hoặc cần liên tục tính lại.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Formula với SUM(ABOVE) và kết quả trước, sau cập nhật.</p>
+<h3 id="reverse">1.5. Chuyển bảng về văn bản và soát lỗi</h3>
+<ol><li>Tạo một bản sao của bảng nếu cần gửi dưới dạng văn bản. Chọn cả bảng sao chép rồi vào <strong>Table Layout → Data → Convert to Text (Chuyển thành văn bản)</strong>.</li><li>Chọn <strong>Tabs</strong> để dễ dán vào bảng tính. Mỗi hàng trở thành một đoạn, các ô trong hàng được ngăn bằng Tab. Kiểm tra văn bản vẫn đủ các hàng và các cột. Giữ bản Word gốc nếu sau này cần sửa công thức hay bố cục.</li></ol>
+<ul><li><strong>Tất cả dữ liệu rơi vào một cột:</strong> chọn sai dấu phân cách hoặc đã gõ nhiều dấu cách. Hoàn tác, bật ¶, sửa dấu phân cách và xem lại thông số trong hộp thoại Convert Text to Table.</li><li><strong>Tiêu đề xen vào dữ liệu sau khi sắp:</strong> hoàn tác, chọn cả bảng dữ liệu, xác nhận Header row và kiểu Number rồi sắp lại. Kiểm tra mã và tên vẫn cùng hàng.</li><li><strong>Tiêu đề không lặp hoặc tổng sai:</strong> kiểm tra hàng lặp có phải hàng đầu, bảng có tự ngắt trang, và các ô phía trên tổng có chứa số đúng. Cập nhật trường và cộng lại ba dòng mẫu để xác nhận.</li></ul>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Convert Table to Text với lựa chọn Tabs.</p>
+</section>
+<section id="example"><h2>2. Ví dụ thực hành</h2><p>Bản báo cáo ngắn có ba hàng dữ liệu được sắp 20, 12, 7. Tổng là 39 và đổi thành 40 sau khi sửa VT02 thành 8 rồi nhấn F9. Bản sao nhiều trang vẫn là một bảng, với ba tên cột lặp ở trang sau. Khi xuất một bản sao thành văn bản, kiểm tra đủ bốn đoạn đầu, gồm tiêu đề và ba hàng vật tư, trước khi chuyển tiếp.</p></section>
+<section id="exercise"><h2>3. Bài tập thực hành</h2><p>Tạo bảng bàn giao với các cột Mã, Hồ sơ và Số bản. Nhập HS01 – Sổ giao nhận – 9, HS02 – Biên bản – 15, HS03 – Danh sách – 4 bằng Tab. Sắp giảm dần, tính tổng, sau đó đổi HS01 từ 9 thành 11. Tạo bản sao nhiều trang để thử lặp tiêu đề. Chuyển phần dữ liệu của một bản sao khác về văn bản phân cách bằng Tab.</p>
+<details class="wl-solution"><summary>Hướng dẫn giải và tự chấm</summary><ol><li>Chuyển văn bản bằng Tabs, kiểm tra ba cột và sắp số lượng kiểu Number. Thứ tự đầu tiên là 15, 9, 4.</li><li>Thêm hàng Tổng và dùng SUM(ABOVE). Kết quả đầu là 28. Sau khi sửa HS01 và cập nhật trường, tổng là 30.</li><li>Trong bản thử dài, bật Repeat Header Rows cho hàng đầu và kiểm tra Print Layout ở trang 2. Trong bản thử còn lại, chọn bảng và dùng Convert to Text với Tabs.</li></ol><p><strong>Tự chấm (4 điểm).</strong> Mỗi mục đúng được một điểm: bảng và thứ tự, tổng trước và sau khi sửa, tiêu đề lặp, văn bản Tab còn đủ dữ liệu.</p></details></section>
+<div class="wl-bottom" role="navigation" aria-label="Điều hướng bài học">
+<a class="wl-btn" href="word-bai-26.html">‹ Bài 26</a>
+<a class="wl-btn" href="word-course.html#word-advanced">Mục lục khóa học</a>
+
+</div>
+<details id="references" class="wl-sources"><summary>Phiên bản Word và tài liệu tham khảo</summary>
+<p>Thực hành trên Microsoft Word dành cho Microsoft 365 hoặc Word 2024 trên Windows. Microsoft Support cũng mô tả các thao tác chính cho nhiều bản Word 2021, 2019 và 2016. Tên nhóm có thể khác theo bản Word và độ rộng cửa sổ. Dùng bản Word trên máy tính để có đủ tùy chọn trong bài.</p>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/word/convert-text-to-a-table-or-a-table-to-text" target="_blank" rel="noopener noreferrer">Microsoft Support – Chuyển văn bản và bảng qua lại</a></li>
+<li><a href="https://support.microsoft.com/en-gb/word/repeat-table-header-on-subsequent-pages" target="_blank" rel="noopener noreferrer">Microsoft Support – Lặp tiêu đề ở các trang sau</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/sort-the-contents-of-a-table" target="_blank" rel="noopener noreferrer">Microsoft Support – Sắp xếp bảng</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/sum-a-column-or-row-of-numbers-in-a-table-in-word" target="_blank" rel="noopener noreferrer">Microsoft Support – Tính tổng trong bảng</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/update-fields" target="_blank" rel="noopener noreferrer">Microsoft Support – Cập nhật trường</a></li>
+</ul></details>
+</article>
+<aside class="wl-sidebar"><nav aria-label="Mục lục bài học"><h2>Nội dung bài học</h2>
+<a href="#convert">1.1. Chuyển danh sách kiểm kê thành bảng</a>
+<a href="#sort">1.2. Sắp cả hàng theo số lượng</a>
+<a href="#repeat">1.3. Lặp hàng tiêu đề khi bảng qua trang</a>
+<a href="#formula">1.4. Tạo tổng và cập nhật khi số lượng đổi</a>
+<a href="#reverse">1.5. Chuyển bảng về văn bản và soát lỗi</a>
+<a href="#example">2. Ví dụ thực hành</a>
+<a href="#exercise">3. Bài tập thực hành</a>
+<a class="wl-toc-home" href="word-course.html#word-advanced">‹ Mục lục khóa học</a>
+</nav></aside>
+</div></main>
+<footer class="wl-footer"><div class="wl-wrap">Tra Cứu 365 · Tin học thực hành</div></footer>
+</body>
+</html>

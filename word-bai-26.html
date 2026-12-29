@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 26. Trộn thư nâng cao và tự động hóa nội dung – Tra Cứu 365</title>
+<meta name="description" content="Dùng quy tắc If…Then…Else và mã trường để cá nhân hóa nội dung, ngày và số tiền khi trộn thư trong Microsoft Word.">
+<link rel="canonical" href="https://tracuu365.github.io/word-bai-26.html">
+<meta property="og:title" content="Bài 26. Trộn thư nâng cao và tự động hóa nội dung">
+<meta property="og:description" content="Dùng quy tắc If…Then…Else và mã trường để cá nhân hóa nội dung, ngày và số tiền khi trộn thư trong Microsoft Word.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tracuu365.github.io/word-bai-26.html">
+<meta property="og:image" content="https://tracuu365.github.io/assets/share.png">
+<link rel="icon" href="tracuu360-icon.svg">
+<link rel="stylesheet" href="word-lesson.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="wl-header"><div class="wl-wrap">
+<a class="wl-brand" href="./"><img src="tracuu360-icon.svg" width="32" height="32" alt="">Tra Cứu 365</a>
+<nav aria-label="Điều hướng"><a href="word-course.html#word-advanced">‹ Khóa học Word</a></nav>
+</div></header>
+<main class="wl-wrap wl-main">
+<nav class="tc-crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="word-course.html">Word</a> › <span aria-current="page">Bài 26</span></nav>
+<div class="wl-layout">
+<article class="wl-article">
+<p class="wl-kicker">WORD NÂNG CAO · HỌC PHẦN 7 · BÀI 26/30</p>
+<h1>Bài 26. Trộn thư nâng cao và tự động hóa nội dung</h1>
+<section id="objectives" class="wl-goal" aria-labelledby="goals-title"><h2 id="goals-title">Mục tiêu bài học</h2><p>Tạo nội dung theo điều kiện, sử dụng các trường thông tin, định dạng ngày tháng, số tiền và kiểm tra kết quả trước khi xuất hàng loạt.</p></section>
+<details class="wl-mobile-toc"><summary>Nội dung bài học</summary><ul>
+<li><a href="#prepare">1.1. Chuẩn bị một mẫu và ba bản ghi</a></li>
+<li><a href="#rule">1.2. Đặt câu thông báo theo trạng thái</a></li>
+<li><a href="#format">1.3. Định dạng ngày và số ngay tại trường trộn</a></li>
+<li><a href="#review">1.4. Kiểm tra từng nhánh trước khi xuất</a></li>
+<li><a href="#repair">1.5. Xác định lỗi từ trạng thái, dữ liệu hoặc mã trường</a></li>
+<li><a href="#example">2. Ví dụ thực hành</a></li>
+<li><a href="#exercise">3. Bài tập thực hành</a></li>
+</ul></details>
+<p class="wl-note">Bài đã xuất bản nội dung và bài tập. Các vị trí cần bổ sung ảnh được ghi bên cạnh thao tác. Bài chưa đạt nghiệm thu hình ảnh.</p>
+<section aria-labelledby="content"><h2 id="content">1. Nội dung bài học</h2>
+<h3 id="prepare">1.1. Chuẩn bị một mẫu và ba bản ghi</h3>
+<p>Bạn cần gửi thông báo tập huấn cho cả người đã nộp và người chưa nộp phí. Sau bài này, bạn sẽ tạo được một mẫu Word tự chọn câu nhắc cho từng người, in ngày theo cùng một kiểu và giữ số tiền dưới dạng dễ đối chiếu.</p>
+<p>Mở Excel, tạo trang <strong>ThongBao</strong> và nhập bảng sau từ ô A1. Nhập NgayHen dưới dạng ngày thật theo thiết lập vùng trong Excel, rồi kiểm tra ngày và tháng bằng định dạng hiển thị. Nhập Phi bằng số, không gõ thêm chữ “đồng”. Chọn các giá trị trạng thái từ hai mã mẫu để tránh sai chính tả.</p>
+<div style="overflow-x:auto"><table class="wl-table"><caption>Dữ liệu giả lập để thử trộn</caption><thead><tr><th scope="col">HoTen</th><th scope="col">TrangThai</th><th scope="col">NgayHen</th><th scope="col">Phi</th></tr></thead><tbody>
+<tr><td>Nguyễn Minh An</td><td>DA_NOP</td><td>14/01/2027</td><td>350000</td></tr>
+<tr><td>Trần Thu Giang</td><td>CHUA_NOP</td><td>17/01/2027</td><td>450000</td></tr>
+<tr><td>Lê Hoàng Bình</td><td>DA_NOP</td><td>20/01/2027</td><td>350000</td></tr></tbody></table></div>
+<p>Lưu thành <em>Thong-bao-tap-huan.xlsx</em> và đóng Excel. Tạo tài liệu Word trống, gõ ba dòng “Kính gửi:”, “Ngày hẹn:” và “Mức phí:”. Qua <strong>Mailings (Gửi thư) → Start Mail Merge (Bắt đầu trộn thư) → Letters (Thư)</strong>, chọn kiểu thư. Dùng <strong>Select Recipients (Chọn người nhận) → Use an Existing List (Dùng danh sách có sẵn)</strong> để mở tệp Excel và chọn trang ThongBao.</p>
+<p>Đặt con trỏ sau từng nhãn, thêm một dấu cách rồi chọn <strong>Mailings → Write &amp; Insert Fields (Viết và chèn trường) → Insert Merge Field (Chèn trường trộn)</strong>. Chèn HoTen, NgayHen và Phi vào ba dòng tương ứng. <strong>Merge field (Trường trộn)</strong> là vị trí Word lấy giá trị từ một cột của bản ghi hiện tại. Lưu mẫu thành <em>Mau-thong-bao.docx</em>.</p>
+<h3 id="rule">1.2. Đặt câu thông báo theo trạng thái</h3>
+<p><strong>Rule (Quy tắc)</strong> giúp cùng một mẫu cho ra nội dung khác nhau. Chọn <strong>If…Then…Else (Nếu… thì… nếu không…)</strong> khi mọi người đều cần nhận thông báo, chỉ khác một đoạn. Nếu chỉ muốn tạo thư cho một nhóm, lọc danh sách người nhận thay vì thêm quy tắc vào câu.</p>
+<ol><li>Đặt con trỏ ở đoạn trống dưới dòng mức phí. Chọn <strong>Mailings → Rules (Quy tắc) → If…Then…Else</strong>.</li><li>Trong hộp thoại, tại <strong>Field name (Tên trường)</strong>, chọn TrangThai. Đặt <strong>Comparison (So sánh)</strong> là <strong>Equal to (Bằng)</strong>. Nhập <code>DA_NOP</code> vào <strong>Compare to (So với)</strong>.</li><li>Nhập “Chúng tôi đã ghi nhận khoản phí.” vào <strong>Insert this text (Chèn nội dung này)</strong>. Nhập “Vui lòng hoàn tất khoản phí trước buổi tập huấn.” vào <strong>Otherwise insert this text (Nếu không, chèn nội dung này)</strong>. Chọn OK.</li><li>Bật <strong>Preview Results (Xem trước kết quả)</strong>. Dùng nút chuyển bản ghi trong cùng nhóm. An và Bình phải hiện câu đã ghi nhận. Giang phải hiện câu nhắc. Nhánh “nếu không” nhận mọi giá trị khác DA_NOP, kể cả ô trống. Trước khi xuất bản thật, kiểm tra cột TrangThai chỉ có hai mã đã quy ước.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Insert Word Field: IF với trường và hai nhánh nội dung.</p>
+<h3 id="format">1.3. Định dạng ngày và số ngay tại trường trộn</h3>
+<p>Định dạng ở Excel có thể không đi theo nguồn khi Word kết nối dữ liệu. <strong>Field code (Mã trường)</strong> là chỉ dẫn Word dùng để lấy và trình bày giá trị. Có thể thêm chỉ dẫn định dạng ngay tại trường NgayHen và Phi để chỉ thay cách hiển thị trong mẫu.</p>
+<ol><li>Tắt xem trước và nhấn <strong>Alt + F9</strong> để hiện mã trường của tài liệu. Tìm mã bên cạnh “Ngày hẹn”. Chỉnh nội dung trong cặp dấu ngoặc trường đã có cho giống ví dụ dưới đây. Giữ nguyên dấu ngoặc Word tạo. Phần <code>\@</code> chọn mẫu ngày và <code>MM</code> biểu thị tháng.</li><li>Tại trường Phi, thêm chỉ dẫn <code>\# "0"</code> để hiện số nguyên. Gõ chữ “đồng” <em>bên ngoài</em> trường, sau một dấu cách. Mẫu này chủ ý dùng số không có dấu phân nhóm để kết quả thử dễ đối chiếu trên các máy có thiết lập vùng khác nhau.</li><li>Nhấn Alt + F9 lần nữa để trở lại kết quả. Bật Preview Results và chuyển bản ghi. Đối chiếu <strong>14/01/2027</strong> và <strong>350000 đồng</strong> ở An, <strong>17/01/2027</strong> và <strong>450000 đồng</strong> ở Giang. Nếu cần tính toán, hãy sửa số gốc ở Excel. Việc đổi mẫu hiển thị không sửa dữ liệu nguồn.</li></ol>
+<pre><code>{ MERGEFIELD NgayHen \@ "dd/MM/yyyy" }
+{ MERGEFIELD Phi \# "0" }</code></pre>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hai mã MERGEFIELD trong tài liệu Word và kết quả sau khi đổi chế độ hiển thị.</p>
+<h3 id="review">1.4. Kiểm tra từng nhánh trước khi xuất</h3>
+<ol><li>Trong <strong>Mailings → Edit Recipient List (Sửa danh sách người nhận)</strong>, xác nhận cả ba người thử được chọn. Dò một bản ghi mỗi nhánh, rồi kiểm tra từng bản ghi trong danh sách nhỏ này. So khớp tên, câu thông báo, ngày và tiền với nguồn Excel.</li><li>Chọn <strong>Finish &amp; Merge (Hoàn tất và trộn) → Edit Individual Documents (Sửa từng tài liệu) → All (Tất cả)</strong>. Đọc tệp Word mới và đếm đủ ba thông báo. Lưu tệp kết quả với tên riêng để giữ mẫu dùng lại được.</li><li>Khi thay dữ liệu, lưu và đóng Excel. Mở lại mẫu và kết nối lại nếu Word vẫn đọc bản cũ. Xem trước rồi xuất tệp mới. Nội dung đã xuất trước đó giữ nguyên.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> Preview Results ở hai nhánh và hộp thoại Merge to New Document.</p>
+<h3 id="repair">1.5. Xác định lỗi từ trạng thái, dữ liệu hoặc mã trường</h3>
+<ul><li><strong>Ai cũng nhận câu nhắc:</strong> kiểm tra cột được chọn, kiểu so sánh và mã DA_NOP. Loại dấu cách thừa ở nguồn. Chuyển qua hai bản ghi có trạng thái khác nhau để kiểm tra lại.</li><li><strong>Ngày vẫn sai tháng hoặc số tiền thành văn bản:</strong> kiểm tra ô Excel lưu ngày hay chuỗi, số hay chữ. Kiểm tra <code>\@</code>, <code>\#</code> và dấu nháy thẳng trong mã trường. Nếu nguồn đang là chữ và chưa thể sửa kiểu dữ liệu, tạo cột hiển thị chuẩn trong Excel rồi trộn từ cột đó.</li><li><strong>Trang in hiện mã trong ngoặc:</strong> thoát chế độ mã bằng Alt + F9. Nếu văn bản trong ngoặc được gõ trực tiếp, xóa đoạn gõ tay, chèn trường qua Insert Merge Field rồi sửa mã thật. Kiểm tra lại trong Preview Results và tệp kết quả.</li></ul>
+</section>
+<section id="example"><h2>2. Ví dụ thực hành</h2><p>Bản thử có ba thông báo: An và Bình được xác nhận đã nộp, Giang nhận câu nhắc. Đổi trạng thái Giang thành DA_NOP ở nguồn, lưu rồi tải lại nguồn và trộn lại. Câu của Giang phải đổi sang xác nhận. Ngày 17/01/2027 và mức 450000 đồng vẫn giữ nguyên.</p></section>
+<section id="exercise"><h2>3. Bài tập thực hành</h2><p>Tạo mẫu nhắc bàn giao tài liệu cho hai bộ phận. Dùng cột BoPhan, TrangThai, HanTra và SoTien. Tạo hai dòng “Kho A, DA_TRA, 21/01/2027, 120000” và “Kho B, CHUA_TRA, 25/01/2027, 80000”. Thông báo một bên đã hoàn tất, bên còn lại cần trả trước hạn. Xuất hai thông báo với ngày dd/MM/yyyy và số nguyên kèm chữ “đồng”.</p>
+<details class="wl-solution"><summary>Hướng dẫn giải và tự chấm</summary><ol><li>Lưu hai dòng mẫu dưới dạng bảng Excel, với HanTra là ngày và SoTien là số. Kết nối mẫu Word rồi chèn ba trường BoPhan, HanTra, SoTien.</li><li>Đặt quy tắc TrangThai bằng DA_TRA và nhập hai câu. Chèn các mã định dạng giống ví dụ, đổi đúng tên trường.</li><li>Xem trước hai bản ghi, xuất tệp mới và kiểm tra đủ hai thông báo, đúng câu, ngày và số tiền theo từng bộ phận.</li></ol><p><strong>Tự chấm (4 điểm).</strong> Mỗi mục đúng được một điểm: hai nhánh, ngày, số tiền, hai thông báo có dữ liệu khớp Excel.</p></details></section>
+<div class="wl-bottom" role="navigation" aria-label="Điều hướng bài học">
+<a class="wl-btn" href="word-bai-25.html">‹ Bài 25</a>
+<a class="wl-btn" href="word-course.html#word-advanced">Mục lục khóa học</a>
+<a class="wl-btn" href="word-bai-27.html">Bài 27 ›</a>
+</div>
+<details id="references" class="wl-sources"><summary>Phiên bản Word và tài liệu tham khảo</summary>
+<p>Thực hành trên Microsoft Word dành cho Microsoft 365 hoặc Word 2024 trên Windows. Microsoft Support cũng mô tả các thao tác chính cho nhiều bản Word 2021, 2019 và 2016. Tên nhóm có thể khác theo bản Word và độ rộng cửa sổ. Dùng bản Word trên máy tính để có đủ tùy chọn trong bài.</p>
+<ul>
+<li><a href="https://support.microsoft.com/en-gb/word/set-the-rules-for-a-mail-merge" target="_blank" rel="noopener noreferrer">Microsoft Support – Thiết lập quy tắc trộn thư</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/date-phone-number-and-currency-fields-are-merged-incorrectly-when-you-use-an-access-or-excel-data-so" target="_blank" rel="noopener noreferrer">Microsoft Support – Sửa định dạng ngày và tiền khi trộn</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/use-mail-merge-to-personalize-letters" target="_blank" rel="noopener noreferrer">Microsoft Support – Cá nhân hóa thư và kiểm tra kết quả</a></li>
+<li><a href="https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word" target="_blank" rel="noopener noreferrer">Microsoft Support – Phím tắt Word trên Windows</a></li>
+</ul></details>
+</article>
+<aside class="wl-sidebar"><nav aria-label="Mục lục bài học"><h2>Nội dung bài học</h2>
+<a href="#prepare">1.1. Chuẩn bị một mẫu và ba bản ghi</a>
+<a href="#rule">1.2. Đặt câu thông báo theo trạng thái</a>
+<a href="#format">1.3. Định dạng ngày và số ngay tại trường trộn</a>
+<a href="#review">1.4. Kiểm tra từng nhánh trước khi xuất</a>
+<a href="#repair">1.5. Xác định lỗi từ trạng thái, dữ liệu hoặc mã trường</a>
+<a href="#example">2. Ví dụ thực hành</a>
+<a href="#exercise">3. Bài tập thực hành</a>
+<a class="wl-toc-home" href="word-course.html#word-advanced">‹ Mục lục khóa học</a>
+</nav></aside>
+</div></main>
+<footer class="wl-footer"><div class="wl-wrap">Tra Cứu 365 · Tin học thực hành</div></footer>
+</body>
+</html>
