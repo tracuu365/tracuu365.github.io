@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 21. Tạo và quản lý mục lục tự động – Tra Cứu 365</title>
+<meta name="description" content="Tạo mục lục Word từ Heading, tùy chỉnh cấp hiển thị và cập nhật tên mục, số trang sau khi sửa báo cáo.">
+<link rel="canonical" href="https://tracuu365.github.io/word-bai-21.html">
+<meta property="og:title" content="Bài 21. Tạo và quản lý mục lục tự động">
+<meta property="og:description" content="Tạo mục lục Word từ Heading, tùy chỉnh cấp hiển thị và cập nhật tên mục, số trang sau khi sửa báo cáo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tracuu365.github.io/word-bai-21.html">
+<meta property="og:image" content="https://tracuu365.github.io/assets/share.png">
+<link rel="icon" href="tracuu360-icon.svg">
+<link rel="stylesheet" href="word-lesson.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="wl-header"><div class="wl-wrap">
+<a class="wl-brand" href="./"><img src="tracuu360-icon.svg" width="32" height="32" alt="">Tra Cứu 365</a>
+<nav aria-label="Điều hướng"><a href="word-course.html#word-advanced">‹ Khóa học Word</a></nav>
+</div></header>
+<main class="wl-wrap wl-main">
+<nav class="tc-crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="word-course.html">Word</a> › <span aria-current="page">Bài 21</span></nav>
+<div class="wl-layout">
+<article class="wl-article">
+<p class="wl-kicker">WORD NÂNG CAO · HỌC PHẦN 5 · BÀI 21/30</p>
+<h1>Bài 21. Tạo và quản lý mục lục tự động</h1>
+<section id="objectives" class="wl-goal" aria-labelledby="goals-title"><h2 id="goals-title">Mục tiêu bài học</h2><p>Tạo, tùy chỉnh và cập nhật mục lục từ hệ thống tiêu đề; kiểm soát cấp mục và số trang trong tài liệu dài.</p></section>
+<details class="wl-mobile-toc"><summary>Nội dung bài học</summary><ul>
+<li><a href="#heading">1.1. Xây cây tiêu đề trước khi chèn mục lục</a></li>
+<li><a href="#insert">1.2. Chèn mục lục tự động và kiểm tra liên kết</a></li>
+<li><a href="#customize">1.3. Chọn độ sâu và định dạng mục lục</a></li>
+<li><a href="#update">1.4. Cập nhật theo loại thay đổi</a></li>
+<li><a href="#repair">1.5. Tìm nguyên nhân khi thiếu mục hoặc sai số trang</a></li>
+<li><a href="#example">2. Ví dụ thực hành</a></li>
+<li><a href="#exercise">3. Bài tập thực hành</a></li>
+</ul></details>
+<p class="wl-note">Bài đã xuất bản nội dung và bài tập. Các vị trí cần ảnh chụp thực tế được ghi trong hướng dẫn. Bài chưa đạt nghiệm thu hình ảnh.</p>
+<section aria-labelledby="content"><h2 id="content">1. Nội dung bài học</h2>
+<h3 id="heading">1.1. Xây cây tiêu đề trước khi chèn mục lục</h3>
+<p>Word đọc cấu trúc của các đoạn tiêu đề để tạo mục lục. Chữ to hoặc đậm vẫn có thể là đoạn <strong>Normal (Thông thường)</strong> và không được đưa vào danh sách. <strong>Heading 1 (Tiêu đề 1)</strong> dành cho phần lớn, <strong>Heading 2</strong> dành cho mục bên trong và <strong>Heading 3</strong> dành cho tiểu mục.</p>
+<ol><li>Tạo tài liệu Word trống, lưu dưới tên <em>Bao-cao-khao-sat.docx</em>. Gõ “BÁO CÁO KHẢO SÁT” ở trang 1 rồi chèn ngắt trang bằng <strong>Ctrl + Enter</strong>.</li><li>Ở trang 2, gõ ba đoạn riêng “Phạm vi khảo sát”, “Đối tượng khảo sát”, “Tiêu chí chọn mẫu”. Nhập một câu mô tả ngắn dưới mỗi tiêu đề. Ở trang 3, gõ “Kết quả khảo sát” và “Tổng hợp phản hồi”, cũng có một câu dưới mỗi tiêu đề. Dùng Ctrl + Enter trước khi nhập trang 3.</li><li>Đặt con trỏ lần lượt trong từng đoạn tiêu đề và vào <strong>Home (Trang đầu) → Styles (Kiểu)</strong>. Gán Heading 1 cho “Phạm vi khảo sát” và “Kết quả khảo sát”, Heading 2 cho “Đối tượng khảo sát” và “Tổng hợp phản hồi”, Heading 3 cho “Tiêu chí chọn mẫu”. Giữ các câu mô tả ở Normal và dùng <strong>Title (Tên tài liệu)</strong> cho tên báo cáo.</li><li>Mở <strong>View (Xem) → Navigation Pane (Ngăn dẫn hướng) → Headings (Tiêu đề)</strong>. Kiểm tra hai nhánh chính và vị trí thụt cấp của từng mục trước khi chèn mục lục.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> bộ Heading 1–3 trong Styles và cây tiêu đề của báo cáo trong Navigation Pane.</p>
+<h3 id="insert">1.2. Chèn mục lục tự động và kiểm tra liên kết</h3>
+<ol><li>Đặt con trỏ trên dòng trống sau tên báo cáo và trước dấu ngắt trang thứ nhất. Mở <strong>References (Tham chiếu) → Table of Contents (Mục lục) → Automatic Table 1 (Mục lục tự động 1)</strong>.</li><li>Đối chiếu các dòng trong bảng với cây tiêu đề. Kiểm tra “Tiêu chí chọn mẫu” nằm dưới “Đối tượng khảo sát” và “Kết quả khảo sát” hiện số trang 3 nếu tài liệu mẫu vẫn giữ bố cục ba trang, đếm liên tục từ 1. Nếu mục lục chiếm thêm trang, đối chiếu số với vị trí mới của tiêu đề trong tài liệu.</li><li>Để kiểm tra liên kết, giữ <strong>Ctrl</strong> rồi bấm một mục nếu Word hiện gợi ý Ctrl + Click. Word phải đưa con trỏ đến đoạn tiêu đề tương ứng.</li></ol>
+<p>Mục lục tự động có thể được tạo lại từ nội dung tài liệu. Kiểu <strong>Manual Table (Mục lục thủ công)</strong> chỉ tạo chỗ để gõ. Bài này dùng kiểu tự động vì báo cáo còn thay đổi tên đề mục, thứ tự và số trang.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> menu Table of Contents với mẫu tự động và kết quả chèn vào báo cáo.</p>
+<h3 id="customize">1.3. Chọn độ sâu và định dạng mục lục</h3>
+<p>Giữ ba cấp khi người đọc cần tìm đến từng tiểu mục. Báo cáo gửi lãnh đạo có thể chỉ hiện hai cấp để đọc nhanh. Việc giới hạn số cấp trong mục lục không thay đổi cây tiêu đề trong phần nội dung.</p>
+<ol><li>Bấm trong mục lục, vào <strong>References → Table of Contents → Custom Table of Contents (Mục lục tùy chỉnh)</strong>. Tại <strong>Show levels (Số cấp hiển thị)</strong>, đặt 2 và bật <strong>Show page numbers (Hiện số trang)</strong>. Bật <strong>Right align page numbers (Căn phải số trang)</strong> và chọn dấu chấm tại <strong>Tab leader (Dấu dẫn tab)</strong>.</li><li>Bấm <strong>OK</strong> và đồng ý thay thế mục lục cũ nếu Word hỏi. “Tiêu chí chọn mẫu” phải biến mất khỏi bảng nhưng vẫn còn trong Navigation Pane. Đổi Show levels về 3 để đưa mục này trở lại.</li><li>Muốn đổi cỡ chữ hoặc khoảng cách cho cả cấp mục, chỉnh kiểu <strong>TOC 1, TOC 2 hoặc TOC 3</strong> bằng <strong>Modify (Sửa đổi)</strong> trong hộp thoại tùy chỉnh. Nếu Modify bị mờ, chọn <strong>Formats (Định dạng) → From template (Từ mẫu)</strong>. Dùng Heading 1–3 để định dạng tiêu đề trong nội dung và TOC 1–3 để định dạng từng cấp trong bảng.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Table of Contents với Show levels, số trang và Tab leader.</p>
+<h3 id="update">1.4. Cập nhật theo loại thay đổi</h3>
+<ol><li>Đổi “Tổng hợp phản hồi” thành “Kết quả phản hồi” ngay trong phần nội dung và giữ nguyên Heading 2. Bấm vào mục lục, chọn <strong>References → Update Table (Cập nhật mục lục)</strong>, rồi chọn <strong>Update entire table (Cập nhật toàn bộ)</strong>. Tên mới phải thay thế tên cũ.</li><li>Đặt con trỏ ngay trước “Kết quả khảo sát”, sau ngắt trang sẵn có. Chèn một đoạn “Ghi chú bổ sung” với kiểu Normal, rồi thêm ngắt trang trước “Kết quả khảo sát”. Khi tên và cấp mục không đổi, chọn <strong>Update page numbers only (Chỉ cập nhật số trang)</strong>. Nếu mục lục vẫn nằm gọn trên trang 1, “Kết quả khảo sát” dời từ trang 3 sang 4.</li><li>Dùng Update entire table sau khi thêm, xóa, đổi tên, di chuyển hoặc đổi cấp tiêu đề. Trước khi phát hành, mở <strong>File (Tệp) → Print (In)</strong> để đối chiếu mục đầu, mục vừa sửa và mục gần cuối với số hiển thị trên tài liệu.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Update Table of Contents và hai tùy chọn cập nhật.</p>
+<h3 id="repair">1.5. Tìm nguyên nhân khi thiếu mục hoặc sai số trang</h3>
+<ul><li><strong>Thiếu một dòng:</strong> tìm đoạn trong Navigation Pane. Nếu chưa thấy, bấm vào đoạn và áp dụng Heading phù hợp. Nếu đã thấy nhưng mục vẫn thiếu, kiểm tra giới hạn Show levels. Chọn Update entire table rồi đối chiếu lại tên và cấp của mục.</li><li><strong>Tên mục đúng nhưng số trang cũ:</strong> cập nhật số trang sau khi dàn trang. Nếu vẫn thấy chênh lệch, so sánh số tại chân trang đích và xem phần đó có dùng số La Mã hoặc bắt đầu lại ở 1 hay không. Chỉnh thiết lập số trang theo yêu cầu trước khi cập nhật lại mục lục.</li><li><strong>Tên báo cáo hoặc chữ “Mục lục” tự xuất hiện trong bảng:</strong> kiểm tra xem dòng đó có bị đặt Heading 1–3 hay không. Đổi sang Title hoặc kiểu riêng phù hợp, sau đó cập nhật toàn bộ. Bản thân tiêu đề của bảng mục lục không cần xuất hiện như một mục.</li><li><strong>Tên mới biến mất sau khi cập nhật:</strong> nếu trước đó chỉ sửa chữ trong bảng, sửa lại tại tiêu đề gốc. Chạy Update entire table và dùng liên kết trong bảng để kiểm tra đúng đoạn đích.</li></ul>
+</section>
+<section id="example"><h2>2. Ví dụ thực hành</h2><p>Với báo cáo khảo sát, bảng cuối cùng hiển thị năm mục ở ba cấp. “Kết quả phản hồi” thay tên cũ, “Tiêu chí chọn mẫu” hiện khi chọn ba cấp và tiêu đề “Kết quả khảo sát” chuyển sang trang 4 theo bố cục thử. Kiểm tra lần lượt bằng Navigation Pane, bảng mục lục và số trang tại vị trí tiêu đề. Có thể bật số ở chân trang theo Bài 20 nếu muốn đối chiếu bằng số in.</p></section>
+<section id="exercise"><h2>3. Bài tập thực hành</h2><p>Tạo sổ tay bàn giao có hai phần “Bàn giao hồ sơ” và “Bàn giao thiết bị”. Thêm “Hồ sơ đang xử lý” cấp 2 và “Danh sách cần xác minh” cấp 3 trong phần đầu. Đặt mục lục chỉ hiện hai cấp, có dấu dẫn chấm và số trang căn phải. Đổi tên mục cấp 2 thành “Hồ sơ chờ xử lý”, rồi chèn một trang trước phần thiết bị. Tự chuẩn bị tài liệu bằng cách gõ các tên mục trên, mỗi tiêu đề kèm một câu mô tả.</p>
+<details class="wl-solution"><summary>Hướng dẫn giải và tự chấm</summary><ol><li>Gán Heading 1 cho hai phần lớn, Heading 2 cho mục hồ sơ và Heading 3 cho danh sách cần xác minh. Để mục cấp 3 nằm dưới mục cấp 2 trong Navigation Pane.</li><li>Chèn mục lục tự động, đặt Show levels bằng 2, chọn dấu dẫn chấm và bật Right align page numbers. Bảng phải có hai dòng cấp 1 và một dòng cấp 2.</li><li>Đổi tên ở nội dung gốc và chèn trang. Chọn Update entire table để cập nhật cả tên và số trang. Đối chiếu hai dòng vừa thay đổi với tiêu đề đích.</li></ol><p><strong>Tự chấm (4 điểm):</strong> một điểm cho cây tiêu đề, một điểm cho bảng đúng hai cấp, một điểm cho tên mới và một điểm cho số trang đúng sau khi chèn.</p></details></section>
+<div class="wl-bottom" role="navigation" aria-label="Điều hướng bài học">
+<a class="wl-btn" href="word-bai-20.html">‹ Bài 20</a>
+<a class="wl-btn" href="word-course.html#word-advanced">Mục lục khóa học</a>
+
+</div>
+<details id="references" class="wl-sources"><summary>Phiên bản Word và tài liệu tham khảo</summary>
+<p>Hướng dẫn dùng giao diện tiếng Anh của Word dành cho Microsoft 365 và Word 2024 trên Windows. Microsoft Support cũng liệt kê Word 2021, 2019 và 2016 cho các thao tác chính. Tên nhóm hoặc cách bố trí nút có thể khác theo phiên bản. Thực hành bằng Word máy tính để có đầy đủ các tùy chọn trong bài.</p>
+<ul><li><a href="https://support.microsoft.com/en-gb/word/training/insert-a-table-of-contents" target="_blank" rel="noopener noreferrer">Microsoft Support – Chèn mục lục và xử lý mục bị thiếu</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/update-a-table-of-contents" target="_blank" rel="noopener noreferrer">Microsoft Support – Cập nhật mục lục</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/format-or-customize-a-table-of-contents-in-word" target="_blank" rel="noopener noreferrer">Microsoft Support – Tùy chỉnh mục lục</a></li>
+<li><a href="https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word" target="_blank" rel="noopener noreferrer">Microsoft Support – Phím tắt Word trên Windows</a></li></ul>
+</details>
+</article>
+<aside class="wl-sidebar"><nav aria-label="Mục lục bài học"><h2>Nội dung bài học</h2>
+<a href="#heading">1.1. Xây cây tiêu đề trước khi chèn mục lục</a>
+<a href="#insert">1.2. Chèn mục lục tự động và kiểm tra liên kết</a>
+<a href="#customize">1.3. Chọn độ sâu và định dạng mục lục</a>
+<a href="#update">1.4. Cập nhật theo loại thay đổi</a>
+<a href="#repair">1.5. Tìm nguyên nhân khi thiếu mục hoặc sai số trang</a>
+<a href="#example">2. Ví dụ thực hành</a>
+<a href="#exercise">3. Bài tập thực hành</a>
+<a class="wl-toc-home" href="word-course.html#word-advanced">‹ Mục lục khóa học</a>
+</nav></aside>
+</div></main>
+<footer class="wl-footer"><div class="wl-wrap">Tra Cứu 365 · Tin học thực hành</div></footer>
+</body>
+</html>

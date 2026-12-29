@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 20. Đánh số trang nâng cao – Tra Cứu 365</title>
+<meta name="description" content="Đánh số trang báo cáo Word theo từng phần: bìa không hiện số, phần đầu i, ii và chính văn bắt đầu từ 1.">
+<link rel="canonical" href="https://tracuu365.github.io/word-bai-20.html">
+<meta property="og:title" content="Bài 20. Đánh số trang nâng cao">
+<meta property="og:description" content="Đánh số trang báo cáo Word theo từng phần: bìa không hiện số, phần đầu i, ii và chính văn bắt đầu từ 1.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tracuu365.github.io/word-bai-20.html">
+<meta property="og:image" content="https://tracuu365.github.io/assets/share.png">
+<link rel="icon" href="tracuu360-icon.svg">
+<link rel="stylesheet" href="word-lesson.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="wl-header"><div class="wl-wrap">
+<a class="wl-brand" href="./"><img src="tracuu360-icon.svg" width="32" height="32" alt="">Tra Cứu 365</a>
+<nav aria-label="Điều hướng"><a href="word-course.html#word-advanced">‹ Khóa học Word</a></nav>
+</div></header>
+<main class="wl-wrap wl-main">
+<nav class="tc-crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="word-course.html">Word</a> › <span aria-current="page">Bài 20</span></nav>
+<div class="wl-layout">
+<article class="wl-article">
+<p class="wl-kicker">WORD NÂNG CAO · HỌC PHẦN 5 · BÀI 20/30</p>
+<h1>Bài 20. Đánh số trang nâng cao</h1>
+<section id="objectives" class="wl-goal" aria-labelledby="goals-title"><h2 id="goals-title">Mục tiêu bài học</h2><p>Tổ chức hệ thống số trang cho tài liệu nhiều phần, bỏ số ở bìa, dùng số La Mã và bắt đầu lại số trang theo yêu cầu.</p></section>
+<details class="wl-mobile-toc"><summary>Nội dung bài học</summary><ul>
+<li><a href="#mechanism">1.1. Phân biệt số trang, vị trí hiển thị và ngắt phần</a></li>
+<li><a href="#breaks">1.2. Dựng ba phần từ tài liệu mẫu</a></li>
+<li><a href="#unlink">1.3. Tách chân trang trước khi chèn số</a></li>
+<li><a href="#formats">1.4. Đặt số La Mã và bắt đầu lại chính văn</a></li>
+<li><a href="#repair">1.5. Kiểm chứng và xử lý lỗi</a></li>
+<li><a href="#example">2. Ví dụ thực hành</a></li>
+<li><a href="#exercise">3. Bài tập thực hành</a></li>
+</ul></details>
+<p class="wl-note">Bài đã xuất bản nội dung và bài tập. Các vị trí cần ảnh chụp thực tế được ghi trong hướng dẫn. Bài chưa đạt nghiệm thu hình ảnh.</p>
+<section aria-labelledby="content"><h2 id="content">1. Nội dung bài học</h2>
+<h3 id="mechanism">1.1. Phân biệt số trang, vị trí hiển thị và ngắt phần</h3>
+<p>Số trang Word chèn tự động là một trường <strong>PAGE</strong>. Trường này lấy số của trang hiện tại theo thiết lập của phần (section). Khi thêm trang vào một phần, Word tính lại số cho các trang bị dời. Gõ số trực tiếp trong <strong>Footer (Chân trang)</strong> sẽ lặp đúng chữ số ấy trên các trang dùng chung chân trang.</p>
+<p>Có ba thiết lập cần kiểm tra riêng. <strong>Section Break (Ngắt phần)</strong> xác định phạm vi định dạng và điểm bắt đầu đếm. <strong>Link to Previous (Liên kết với phần trước)</strong> quyết định chân trang có dùng chung nội dung với phần trước hay không. <strong>Format Page Numbers (Định dạng số trang)</strong> đặt kiểu số và giá trị bắt đầu cho phần đang đứng.</p>
+<ul><li>Nếu chỉ cần ẩn số ở trang đầu và giữ cách đếm hiện tại, dùng <strong>Different First Page (Trang đầu khác)</strong>. Ví dụ, bìa ẩn số và trang sau vẫn là 2.</li><li>Nếu cần đổi kiểu số hoặc bắt đầu lại ở một mốc, tạo phần riêng. Tình huống trong bài cần ba phần vì bìa, phần đầu và chính văn có ba quy tắc khác nhau.</li></ul>
+<h3 id="breaks">1.2. Dựng ba phần từ tài liệu mẫu</h3>
+<p>Tạo tài liệu trống và lưu bản luyện tập dưới tên <em>Bao-cao-tiep-nhan.docx</em>. Gõ năm dòng sau, mỗi dòng trên một đoạn. Giữ các đoạn ngắn để kết quả dễ đối chiếu.</p>
+<div class="wl-example"><p>BÁO CÁO TIẾP NHẬN HỒ SƠ<br>Lời mở đầu<br>Danh mục chữ viết tắt<br>Phạm vi và phương pháp<br>Kết quả tiếp nhận</p></div>
+<ol><li>Đặt con trỏ ngay trước chữ “Lời”. Vào <strong>Layout (Bố trí) → Breaks (Ngắt)</strong>, dưới <strong>Section Breaks (Ngắt phần)</strong> chọn <strong>Next Page (Trang tiếp theo)</strong>.</li><li>Làm tương tự ngay trước chữ “Phạm” để tách chính văn. Nhấn <strong>Ctrl + Enter</strong> ngay trước “Danh mục chữ viết tắt” và trước “Kết quả tiếp nhận”. Hai lần này dùng ngắt trang thông thường vì cả hai trang trong mỗi cặp dùng chung quy tắc.</li><li>Bật <strong>Home (Trang đầu) → Paragraph (Đoạn văn) → Show/Hide ¶ (Hiện/ẩn dấu định dạng)</strong>. Kiểm tra hai ngắt phần kiểu Next Page và hai ngắt trang. Nếu đã có Page Break ở nơi cần tách phần, thay nó bằng Section Break để tránh tạo thêm trang.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> menu Breaks và dấu Section Break (Next Page) trong tài liệu mẫu.</p>
+<h3 id="unlink">1.3. Tách chân trang trước khi chèn số</h3>
+<ol><li>Bấm đúp vào chân trang “Lời mở đầu”. Kiểm tra nhãn <strong>Footer – Section 2</strong> (Chân trang – Phần 2). Trên thẻ <strong>Header &amp; Footer (Đầu và chân trang) → Navigation (Điều hướng)</strong>, tắt <strong>Link to Previous</strong> nếu đang bật. Nhãn <strong>Same as Previous (Giống phần trước)</strong> biến mất.</li><li>Đến chân trang “Phạm vi và phương pháp”, kiểm tra đang ở Phần 3 và tắt liên kết tương tự. Giữ chân trang bìa trống. Với tài liệu sẵn có, hãy tách liên kết ở các phần sau trước khi xóa số riêng ở bìa.</li><li>Trong bản mẫu này, để <strong>Different First Page</strong> và <strong>Different Odd &amp; Even Pages (Trang lẻ và chẵn khác nhau)</strong> tắt để mỗi phần có một loại chân trang. Với tài liệu đã dùng các tùy chọn này, kiểm tra liên kết ở đúng loại chân trang đang chứa số. Liên kết của đầu trang và chân trang được điều khiển riêng.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> thẻ Header &amp; Footer với Link to Previous và nhãn chân trang theo phần.</p>
+<h3 id="formats">1.4. Đặt số La Mã và bắt đầu lại chính văn</h3>
+<ol><li>Ở chân trang Phần 2, chọn <strong>Insert (Chèn) → Page Number (Số trang) → Bottom of Page (Cuối trang)</strong>, chọn mẫu số đơn giản. Nếu chân trang đã có chữ cần giữ, đặt con trỏ đúng vị trí rồi dùng <strong>Current Position (Vị trí hiện tại)</strong>.</li><li>Đứng trong Phần 2, chọn <strong>Page Number → Format Page Numbers</strong>. Tại <strong>Number format (Kiểu số)</strong>, chọn <strong>i, ii, iii, …</strong>. Dưới <strong>Page numbering (Đánh số trang)</strong>, chọn <strong>Start at (Bắt đầu từ)</strong> và đặt giá trị đầu tiên tương ứng với 1. Chân trang “Lời mở đầu” phải hiện <strong>i</strong>.</li><li>Ở Phần 3, chèn số chân trang nếu chưa có. Qua <strong>Format Page Numbers</strong>, chọn <strong>1, 2, 3, …</strong> và <strong>Start at</strong> bằng 1. Nếu quy định yêu cầu phụ lục nối tiếp chính văn, dùng <strong>Continue from previous section (Tiếp tục từ phần trước)</strong> ở phụ lục.</li><li>Chọn <strong>Close Header and Footer (Đóng đầu và chân trang)</strong>. Mở <strong>File (Tệp) → Print (In)</strong> để xem bản in theo thứ tự trang giấy.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Page Number Format với kiểu số và lựa chọn Start at.</p>
+<h3 id="repair">1.5. Kiểm chứng và xử lý lỗi</h3>
+<ul><li><strong>Bìa xuất hiện số sau khi đánh số phần đầu:</strong> chân trang Phần 2 có thể còn liên kết. Tắt liên kết ở đúng chân trang Phần 2, rồi xóa riêng trường số ở bìa. Xem lại cả bìa và trang i để xác nhận.</li><li><strong>Trang đầu chính văn vẫn hiện iii hoặc 3:</strong> kiểm tra nhãn Section 3, kiểu số và lựa chọn Start at. Nếu vẫn là Section 2, bật ¶ để tìm Page Break đặt nhầm và thay bằng Section Break. Kiểm tra trang đầu và trang kế là 1, 2.</li><li><strong>Trang đầu của một phần mất số còn trang sau có số:</strong> kiểm tra Different First Page. Bỏ chọn nếu cả phần dùng chung chân trang, hoặc chèn trường số ở đúng chân trang đầu nếu cần thiết kế riêng. Nếu Link to Previous bị mờ tại nơi dự kiến là Phần 2, kiểm tra ngắt phần trước khi chỉnh chân trang.</li></ul>
+</section>
+<section id="example"><h2>2. Ví dụ thực hành</h2><p>Sau khi làm mẫu, xem trước khi in. Kết quả theo thứ tự năm trang giấy là <strong>bìa trống số → i → ii → 1 → 2</strong>. Số thứ tự trang giấy dùng để đối chiếu vị trí và có thể khác số in ở chân trang.</p><p>Để thử sau chỉnh sửa, đặt con trỏ ngay trước “Danh mục chữ viết tắt”, ở sau dấu ngắt trang đã có. Gõ “Lời cảm ơn” trên một đoạn, rồi chèn Page Break ngay trước “Danh mục chữ viết tắt”. Phần đầu sẽ có <strong>i, ii, iii</strong>. Trang “Phạm vi và phương pháp” vẫn phải bắt đầu ở <strong>1</strong>. Nếu chính văn nhảy sang 4, kiểm tra lại Start at của Phần 3.</p></section>
+<section id="exercise"><h2>3. Bài tập thực hành</h2><p>Soạn hồ sơ bàn giao gồm Bìa, Lời giới thiệu, Danh sách tài liệu, Nội dung bàn giao, Biên bản xác nhận và Phụ lục. Mỗi nhãn chiếm một trang. Bìa không hiện số, hai trang tiếp có số i và ii, chính văn có số 1 và 2, phụ lục hiện số 3 nhưng có chữ “PHỤ LỤC” bên cạnh số. Tự tạo bản Word mới từ các nhãn trên.</p>
+<details class="wl-solution"><summary>Hướng dẫn giải và tự chấm</summary><ol><li>Tách Bìa, phần giới thiệu, chính văn và Phụ lục bằng ba ngắt phần Next Page. Dùng Page Break bên trong phần giới thiệu và bên trong chính văn.</li><li>Tắt liên kết chân trang ở Phần 2, 3 và 4. Để bìa trống, định dạng Phần 2 là La Mã bắt đầu từ i, Phần 3 là số Ả Rập bắt đầu từ 1. Ở Phần 4 dùng cùng kiểu số Ả Rập và chọn Continue from previous section. Gõ “PHỤ LỤC” cạnh trường số của Phần 4.</li><li>Chèn một trang vào giữa hai trang chính văn. Kiểm tra số của Phụ lục tự đổi từ 3 sang 4 mà chữ “PHỤ LỤC” vẫn chỉ xuất hiện ở phần đó.</li></ol><p><strong>Tự chấm (4 điểm):</strong> một điểm cho bìa, một điểm cho i–ii, một điểm cho chính văn bắt đầu từ 1 và một điểm nếu phụ lục nối số đúng sau khi chèn trang.</p></details></section>
+<div class="wl-bottom" role="navigation" aria-label="Điều hướng bài học">
+<a class="wl-btn" href="word-bai-19.html">‹ Bài 19</a>
+<a class="wl-btn" href="word-course.html#word-advanced">Mục lục khóa học</a>
+<a class="wl-btn" href="word-bai-21.html">Bài 21 ›</a>
+</div>
+<details id="references" class="wl-sources"><summary>Phiên bản Word và tài liệu tham khảo</summary>
+<p>Hướng dẫn dùng giao diện tiếng Anh của Word dành cho Microsoft 365 và Word 2024 trên Windows. Microsoft Support cũng liệt kê Word 2021, 2019 và 2016 cho các thao tác chính. Tên nhóm hoặc cách bố trí nút có thể khác theo phiên bản. Thực hành bằng Word máy tính để có đầy đủ các tùy chọn trong bài.</p>
+<ul><li><a href="https://support.microsoft.com/en-us/word/customize-page-numbers-and-their-formats-in-different-word-document-sections" target="_blank" rel="noopener noreferrer">Microsoft Support – Định dạng số trang cho từng phần</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/start-page-numbering-later-in-your-document" target="_blank" rel="noopener noreferrer">Microsoft Support – Bắt đầu đánh số từ trang sau</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/insert-a-section-break" target="_blank" rel="noopener noreferrer">Microsoft Support – Chèn ngắt phần</a></li>
+<li><a href="https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word" target="_blank" rel="noopener noreferrer">Microsoft Support – Phím tắt Word trên Windows</a></li></ul>
+</details>
+</article>
+<aside class="wl-sidebar"><nav aria-label="Mục lục bài học"><h2>Nội dung bài học</h2>
+<a href="#mechanism">1.1. Phân biệt số trang, vị trí hiển thị và ngắt phần</a>
+<a href="#breaks">1.2. Dựng ba phần từ tài liệu mẫu</a>
+<a href="#unlink">1.3. Tách chân trang trước khi chèn số</a>
+<a href="#formats">1.4. Đặt số La Mã và bắt đầu lại chính văn</a>
+<a href="#repair">1.5. Kiểm chứng và xử lý lỗi</a>
+<a href="#example">2. Ví dụ thực hành</a>
+<a href="#exercise">3. Bài tập thực hành</a>
+<a class="wl-toc-home" href="word-course.html#word-advanced">‹ Mục lục khóa học</a>
+</nav></aside>
+</div></main>
+<footer class="wl-footer"><div class="wl-wrap">Tra Cứu 365 · Tin học thực hành</div></footer>
+</body>
+</html>
