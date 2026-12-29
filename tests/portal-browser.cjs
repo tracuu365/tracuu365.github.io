@@ -30,6 +30,10 @@ const base='http://127.0.0.1:8765/';
    assert(!(await creditText.isVisible()),'Credits start collapsed: '+source);
    await credit.locator('summary').click();
    assert(await creditText.getByRole('link').first().isVisible(),'Credits open: '+source);
+   const microsoftTerms=creditText.locator('a[href="https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions"]');
+   if(await microsoftTerms.count()){
+    assert((await creditText.innerText()).includes('Used with permission from Microsoft.'),'Microsoft permission notice: '+source);
+   }
    await credit.locator('summary').click();
    assert(!(await creditText.isVisible()),'Credits close: '+source);
    await image.scrollIntoViewIfNeeded();
