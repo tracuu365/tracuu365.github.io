@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 30. Mẫu văn bản, tự động hóa và thực hành tổng hợp – Tra Cứu 365</title>
+<meta name="description" content="Tạo mẫu Word dùng lại, lưu nội dung với Quick Parts, ghi macro định dạng an toàn và hoàn thiện báo cáo tổng hợp.">
+<link rel="canonical" href="https://tracuu365.github.io/word-bai-30.html">
+<meta property="og:title" content="Bài 30. Mẫu văn bản, tự động hóa và thực hành tổng hợp">
+<meta property="og:description" content="Tạo mẫu Word dùng lại, lưu nội dung với Quick Parts, ghi macro định dạng an toàn và hoàn thiện báo cáo tổng hợp.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tracuu365.github.io/word-bai-30.html">
+<meta property="og:image" content="https://tracuu365.github.io/assets/share.png">
+<link rel="icon" href="tracuu360-icon.svg">
+<link rel="stylesheet" href="word-lesson.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="wl-header"><div class="wl-wrap">
+<a class="wl-brand" href="./"><img src="tracuu360-icon.svg" width="32" height="32" alt="">Tra Cứu 365</a>
+<nav aria-label="Điều hướng"><a href="word-course.html#word-advanced">‹ Khóa học Word</a></nav>
+</div></header>
+<main class="wl-wrap wl-main">
+<nav class="tc-crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="tin-hoc.html">Tin học</a> › <a href="word-course.html">Word</a> › <span aria-current="page">Bài 30</span></nav>
+<div class="wl-layout">
+<article class="wl-article">
+<p class="wl-kicker">WORD NÂNG CAO · HỌC PHẦN 8 · BÀI 30/30</p>
+<h1>Bài 30. Mẫu văn bản, tự động hóa và thực hành tổng hợp</h1>
+<section id="objectives" class="wl-goal" aria-labelledby="goals-title"><h2 id="goals-title">Mục tiêu bài học</h2><p>Tạo mẫu dùng lại, lưu nội dung thường dùng, ghi thao tác lặp bằng Macro an toàn và hoàn thiện một báo cáo hoặc luận văn có cấu trúc chuyên nghiệp.</p></section>
+<details class="wl-mobile-toc"><summary>Nội dung bài học</summary><ul>
+<li><a href="#template">1.1. Tạo mẫu báo cáo dùng lại</a></li>
+<li><a href="#quickparts">1.2. Lưu và chèn một đoạn thường dùng</a></li>
+<li><a href="#macro">1.3. Ghi một macro định dạng trên tệp luyện tập</a></li>
+<li><a href="#assemble">1.4. Hoàn thiện báo cáo tổng hợp và xuất bản PDF</a></li>
+<li><a href="#repair">1.5. Soát lại khi mẫu hoặc thao tác không chạy như dự kiến</a></li>
+<li><a href="#example">2. Ví dụ thực hành</a></li>
+<li><a href="#exercise">3. Bài tập thực hành</a></li>
+</ul></details>
+<p class="wl-note">Bài đã xuất bản nội dung và bài tập. Các vị trí cần bổ sung ảnh được ghi bên cạnh thao tác. Bài chưa đạt nghiệm thu hình ảnh.</p>
+<section aria-labelledby="content"><h2 id="content">1. Nội dung bài học</h2>
+<h3 id="template">1.1. Tạo mẫu báo cáo dùng lại</h3>
+<p>Mỗi tháng bạn cần nộp một báo cáo cùng bố cục nhưng nội dung khác nhau. Thay vì sao chép báo cáo tháng trước rồi xóa dữ liệu cũ, hãy tạo một mẫu có tiêu đề, chỗ điền và kiểu định dạng thống nhất. Từ mẫu đó, bạn sẽ tạo một báo cáo mới có mục lục, bảng, danh mục bảng và bản PDF để gửi.</p>
+<p><strong>Template (Mẫu)</strong> là tệp làm điểm xuất phát. Tệp <code>.dotx</code> lưu bố cục và kiểu định dạng. Tệp <code>.dotm</code> có thể chứa macro. Báo cáo tạo từ mẫu thường được lưu thành <code>.docx</code>. Trong bài này, giữ mẫu báo cáo ở <code>.dotx</code> và dùng một tệp <code>.docm</code> riêng để thử macro.</p>
+<ol><li>Tạo tài liệu trống. Gõ các dòng mẫu dưới đây, mỗi dòng một đoạn.</li><li>Chọn dòng đầu và áp dụng <strong>Home (Trang đầu) → Styles (Kiểu) → Title (Tiêu đề tài liệu)</strong>. Áp dụng <strong>Heading 1 (Tiêu đề cấp 1)</strong> cho bốn mục từ “Tóm tắt” đến “Kiến nghị”. Giữ dòng kỳ báo cáo ở kiểu <strong>Normal (Thông thường)</strong>.</li><li>Chọn <strong>File (Tệp) → Save As (Lưu thành) → Browse (Duyệt)</strong>. Ở <strong>Save as type (Loại tệp)</strong>, chọn <strong>Word Template (*.dotx) (Mẫu Word)</strong>. Đặt tên <em>Mau-bao-cao-thang.dotx</em>. Ghi lại thư mục lưu. Word có thể đề xuất thư mục mẫu Office tùy chỉnh.</li><li>Tạo tài liệu mới qua <strong>File → New (Mới)</strong> và chọn mẫu trong vùng <strong>Personal (Cá nhân)</strong> hoặc <strong>Custom (Tùy chỉnh)</strong> nếu có. Nếu mẫu chưa xuất hiện ở đó, tìm tệp <code>.dotx</code> trong File Explorer và bấm đúp để tạo bản mới. Lưu bản mới thành <em>Bao-cao-thang-12.docx</em>. Mở lại mẫu để kiểm tra dòng <code>[tháng/năm]</code> vẫn còn.</li></ol>
+<div class="wl-example"><p>BÁO CÁO HOẠT ĐỘNG THÁNG<br>Kỳ báo cáo: [tháng/năm]<br>Tóm tắt<br>Kết quả thực hiện<br>Vướng mắc<br>Kiến nghị</p></div>
+<p>Để thay bố cục mặc định cho các báo cáo sau, mở chính tệp mẫu qua <strong>File → Open (Mở)</strong>, sửa rồi lưu mẫu. Báo cáo đã lưu trước đó cần rà lại riêng khi mẫu thay đổi.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Save As với loại Word Template và màn hình tạo tài liệu từ mẫu.</p>
+<h3 id="quickparts">1.2. Lưu và chèn một đoạn thường dùng</h3>
+<p><strong>Quick Parts (Thành phần nhanh)</strong> lưu các mảnh nội dung như một đoạn kết, thông tin liên hệ hoặc bảng chuẩn. <strong>AutoText (Văn bản tự động)</strong> là một bộ sưu tập trong Quick Parts. Dùng mẫu cho cấu trúc cả tài liệu. Dùng Quick Parts khi chỉ cần chèn một đoạn vào vị trí do bạn chọn.</p>
+<ol><li>Mở chính tệp <em>Mau-bao-cao-thang.dotx</em> bằng File → Open. Gõ tạm một đoạn cuối: “Đề nghị các tổ cập nhật tiến độ trước ngày 05 của tháng sau.” Quét chọn đúng câu, tránh lấy dấu kết đoạn nếu chỉ muốn tái sử dụng chữ.</li><li>Chọn <strong>Insert (Chèn) → Text (Văn bản) → Quick Parts → Save Selection to Quick Part Gallery (Lưu vùng chọn vào bộ sưu tập)</strong>.</li><li>Trong <strong>Create New Building Block (Tạo khối nội dung mới)</strong>, đặt <strong>Name (Tên)</strong> là <code>KetBaoCao</code>. Chọn <strong>Gallery (Bộ sưu tập) → AutoText</strong>. Ở <strong>Save in (Lưu trong)</strong>, chọn mẫu đang mở nếu danh sách có mẫu đó. Nếu chỉ có mẫu dùng chung trên máy, bạn có thể lưu ở đó để luyện và ghi nhớ rằng nó không đi kèm bản báo cáo đem gửi. Bấm OK.</li><li>Xóa đoạn gõ tạm trong thân mẫu. Lưu mẫu và xác nhận lưu thay đổi khối nội dung nếu Word hỏi. Mở một báo cáo tạo từ mẫu và đặt con trỏ dưới “Kiến nghị”. Chọn <strong>Insert → Quick Parts → AutoText</strong> rồi chọn KetBaoCao. Kiểm tra câu xuất hiện đúng chỗ và đúng một lần.</li></ol>
+<p>Đoạn chèn là bản sao tại thời điểm chèn. Khi sửa nội dung lưu trong bộ sưu tập, các bản đã chèn trước đó vẫn giữ nội dung cũ. Nếu mục không hiện, kiểm tra bộ sưu tập đã chọn, mẫu lưu và mẫu đang gắn với tài liệu.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> menu Quick Parts và hộp thoại Create New Building Block.</p>
+<h3 id="macro">1.3. Ghi một macro định dạng trên tệp luyện tập</h3>
+<p><strong>Macro (Lệnh tự động)</strong> có thể ghi và phát lại một chuỗi thao tác. Với một thay đổi kiểu duy nhất, dùng Styles trực tiếp thường nhanh hơn. Ví dụ dưới đây dùng một thao tác ngắn để bạn học cách ghi, dừng và kiểm tra phạm vi tác động trước khi áp dụng cho quy trình dài hơn.</p>
+<ol><li>Tạo tệp trống có hai đoạn “Mục thử thứ nhất” và “Mục thử thứ hai”. Đặt cả hai ở kiểu Normal. Dùng Save As và chọn <strong>Word Macro-Enabled Document (*.docm) (Tài liệu Word hỗ trợ macro)</strong>. Đặt tên <em>Thu-macro-dinh-dang.docm</em>.</li><li>Đặt con trỏ trong đoạn thứ nhất. Chọn <strong>View (Xem) → Macros (Macro) → Record Macro (Ghi macro)</strong>. Nhập tên <code>DatTieuDeThu</code> trong <strong>Macro name (Tên macro)</strong>. Ở <strong>Store macro in (Lưu macro trong)</strong>, chọn tệp luyện tập hiện tại. Bấm OK để bắt đầu nếu không cần gán nút hay phím tắt.</li><li>Giữ con trỏ trong đoạn thứ nhất. Chọn <strong>Home → Styles → Heading 2 (Tiêu đề cấp 2)</strong>. Chọn ngay <strong>View → Macros → Stop Recording (Dừng ghi)</strong>. Lưu tệp luyện tập.</li><li>Đặt con trỏ trong đoạn thứ hai, vào <strong>View → Macros → View Macros (Xem macro)</strong>. Chọn DatTieuDeThu, kiểm tra đúng nơi lưu rồi bấm <strong>Run (Chạy)</strong>. Bấm vào đoạn thứ hai và xác nhận Styles hiện Heading 2. Đoạn thứ nhất không bị đổi lại.</li></ol>
+<p>Giữ cài đặt bảo mật hiện hành. Chỉ thử macro do chính bạn ghi trong bản luyện tập đã biết nội dung. Nếu thiết bị cơ quan chặn macro, tôn trọng chính sách và áp dụng Heading 2 bằng tay để tiếp tục bài. Bản báo cáo kết quả không cần chứa macro. Kiểm tra còn đúng đuôi <code>.docx</code> trước khi gửi.</p>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> hộp thoại Record Macro, lệnh Stop Recording và danh sách View Macros.</p>
+<h3 id="assemble">1.4. Hoàn thiện báo cáo tổng hợp và xuất bản PDF</h3>
+<ol><li>Mở báo cáo tạo từ mẫu và thay kỳ báo cáo bằng “12/2026”. Viết dưới Tóm tắt: “Đã nhận 48 hồ sơ, trong đó 44 hồ sơ hoàn tất.” Giữ Kiến nghị và chèn KetBaoCao từ AutoText nếu đã tạo.</li><li>Ở mục Kết quả thực hiện, chèn bảng hai cột “Tình trạng” và “Số hồ sơ”. Nhập hai dòng “Hoàn tất — 44” và “Đang xử lý — 4”. Áp dụng kỹ năng ở <a href="word-bai-27.html">Bài 27</a> nếu muốn thêm hàng tổng. Kết quả đối chiếu là 48.</li><li>Chọn bảng, dùng <strong>References (Tham chiếu) → Insert Caption (Chèn chú thích)</strong> để chèn nhãn “Bảng” và tên “Tình trạng xử lý hồ sơ”. Chèn danh mục bảng phía đầu tài liệu nếu cần bàn giao theo mẫu bài tập. Xem lại <a href="word-bai-22.html">Bài 22</a> để chọn đúng nhãn khi tạo danh mục.</li><li>Đặt con trỏ sau dòng kỳ báo cáo. Chọn <strong>References → Table of Contents (Mục lục)</strong> và chọn một mục lục tự động. Đổi mục “Vướng mắc” thành “Vướng mắc và nguyên nhân”. Dùng <strong>Update Table (Cập nhật mục lục) → Update entire table (Cập nhật toàn bộ)</strong> để tên mới xuất hiện. Đối chiếu theo <a href="word-bai-21.html">Bài 21</a>.</li><li>Trên bản sao gửi đi, xử lý nhận xét và dấu sửa còn lại. Dùng <strong>File → Info (Thông tin) → Check for Issues (Kiểm tra sự cố) → Inspect Document (Kiểm tra tài liệu)</strong> theo <a href="word-bai-29.html">Bài 29</a>. Xem bố cục trong <strong>File → Print (In)</strong>, lưu <code>.docx</code> rồi xuất PDF qua <strong>File → Export (Xuất) → Create PDF/XPS (Tạo PDF/XPS)</strong> nếu có, hoặc chọn PDF trong Save As. Mở PDF để kiểm tra tiêu đề, bảng, số trang và ký tự tiếng Việt.</li></ol>
+<p class="wl-note"><strong>Ảnh cần bổ sung:</strong> báo cáo sau khi cập nhật mục lục và kiểm tra bố cục trong bản xem trước.</p>
+<h3 id="repair">1.5. Soát lại khi mẫu hoặc thao tác không chạy như dự kiến</h3>
+<ul><li><strong>Sửa nhầm mọi báo cáo tạo sau:</strong> có thể bạn đã mở tệp mẫu để nhập dữ liệu tháng. Kiểm tra tên và loại tệp đang mở, khôi phục phần chỗ điền trong mẫu rồi tạo một bản <code>.docx</code> riêng để làm báo cáo.</li><li><strong>AutoText bị thiếu ở máy khác:</strong> kiểm tra khối nội dung đã lưu vào mẫu nào. Người nhận bản báo cáo vẫn đọc được đoạn đã chèn. Nếu họ cần tái sử dụng mục AutoText, kiểm tra cách phân phối mẫu và mở thử trên máy được phép dùng.</li><li><strong>Macro đổi nhầm đoạn:</strong> hoàn tác và kiểm tra vị trí con trỏ trước khi chạy. Ghi lại thao tác ngắn trên bản thử, tránh ghi thêm các lần di chuyển không cần thiết. Chạy lại trên một đoạn Normal khác để xác nhận.</li><li><strong>Mục lục hoặc PDF còn tên cũ:</strong> xác nhận mục đã dùng Heading, cập nhật toàn bộ mục lục, cập nhật danh mục bảng nếu có rồi xuất PDF mới. Mở lại cả hai tệp để kiểm tra cùng một tên mục.</li></ul>
+</section>
+<section id="example"><h2>2. Ví dụ thực hành</h2><p>Kết quả của bài có ba phần độc lập: mẫu <em>Mau-bao-cao-thang.dotx</em> còn chỗ điền, báo cáo <em>Bao-cao-thang-12.docx</em> và bản PDF cùng nội dung, cùng một tệp <em>Thu-macro-dinh-dang.docm</em> chỉ để luyện. Báo cáo có tổng 48 hồ sơ, mục lục hiện “Vướng mắc và nguyên nhân”, bảng có chú thích, và câu kiến nghị xuất hiện đúng một lần. Thử tạo một báo cáo tháng sau từ mẫu để kiểm tra số liệu tháng 12 không lọt vào bản mới.</p></section>
+<section id="exercise"><h2>3. Bài tập thực hành</h2><p>Tạo mẫu báo cáo kiểm kê quý có các mục “Phạm vi”, “Kết quả” và “Đề xuất”. Lưu câu dùng lại “Đề nghị xác nhận chênh lệch trước ngày chốt số liệu.” Với quý thử, nhập bảng có “Khớp sổ — 31” và “Chờ xác minh — 2”. Đặt chú thích, tạo mục lục, đổi tên “Đề xuất” thành “Kế hoạch xử lý” rồi cập nhật. Xuất một bản Word và một bản PDF để kiểm tra. Nếu được phép, thực hành ghi macro Heading 2 trên tệp luyện riêng với đoạn tên “Đối chiếu quý”.</p>
+<details class="wl-solution"><summary>Hướng dẫn giải và tự chấm</summary><ol><li>Tạo tệp <code>.dotx</code> có chỗ điền kỳ báo cáo và Heading 1. Lưu đoạn đề nghị vào AutoText. Từ mẫu tạo báo cáo mới và chèn câu đề nghị ở phần xử lý.</li><li>Thêm bảng, đối chiếu tổng 33 và chèn chú thích. Sau khi đổi tên mục, cập nhật toàn bộ mục lục. Kiểm tra cả Word lẫn PDF.</li><li>Nếu được phép, dùng một tệp <code>.docm</code> riêng để ghi và thử thao tác. Nếu chính sách chặn, áp dụng Heading 2 thủ công và ghi rõ phần macro chưa thử. Kiểm tra tệp báo cáo gửi đi vẫn là <code>.docx</code>.</li></ol><p><strong>Tự chấm (5 điểm).</strong> Mỗi mục đúng được một điểm: mẫu tạo được bản mới, đoạn dùng lại đúng vị trí, bảng và chú thích đúng, mục lục cập nhật, Word và PDF thống nhất. Ghi riêng trạng thái thử macro.</p></details></section>
+<div class="wl-bottom" role="navigation" aria-label="Điều hướng bài học">
+<a class="wl-btn" href="word-bai-29.html">‹ Bài 29</a>
+<a class="wl-btn" href="word-course.html#word-advanced">Mục lục khóa học</a>
+</div>
+<details id="references" class="wl-sources"><summary>Phiên bản Word và tài liệu tham khảo</summary>
+<p>Thực hành bằng Microsoft Word dành cho Microsoft 365 hoặc Word 2024 trên Windows. Kiểm tra mục Applies To của từng trang khi dùng Word 2021, 2019 hoặc 2016. Dùng ứng dụng trên máy tính cho bước tạo mẫu, lưu Quick Parts và ghi macro. Nút hoặc tên vùng mẫu có thể khác theo phiên bản.</p>
+<ul>
+<li><a href="https://support.microsoft.com/vi-vn/word/save-a-word-document-as-a-template" target="_blank" rel="noopener noreferrer">Microsoft Support – Lưu tài liệu Word làm mẫu</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/use-quick-parts-and-autotext-in-word-and-outlook" target="_blank" rel="noopener noreferrer">Microsoft Support – Dùng Quick Parts và AutoText</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/create-or-run-a-macro" target="_blank" rel="noopener noreferrer">Microsoft Support – Tạo và chạy macro</a></li>
+<li><a href="https://support.microsoft.com/en-us/office/vba/enable-or-disable-macros-in-microsoft-365-files" target="_blank" rel="noopener noreferrer">Microsoft Support – Thiết lập bảo mật macro</a></li>
+<li><a href="https://support.microsoft.com/en-us/word/format-or-customize-a-table-of-contents-in-word" target="_blank" rel="noopener noreferrer">Microsoft Support – Tùy chỉnh mục lục</a></li>
+<li><a href="https://support.microsoft.com/vi-vn/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps" target="_blank" rel="noopener noreferrer">Microsoft Support – Lưu hoặc chuyển sang PDF</a></li>
+</ul></details>
+</article>
+<aside class="wl-sidebar"><nav aria-label="Mục lục bài học"><h2>Nội dung bài học</h2>
+<a href="#template">1.1. Tạo mẫu báo cáo dùng lại</a>
+<a href="#quickparts">1.2. Lưu và chèn một đoạn thường dùng</a>
+<a href="#macro">1.3. Ghi một macro định dạng trên tệp luyện tập</a>
+<a href="#assemble">1.4. Hoàn thiện báo cáo tổng hợp và xuất bản PDF</a>
+<a href="#repair">1.5. Soát lại khi mẫu hoặc thao tác không chạy như dự kiến</a>
+<a href="#example">2. Ví dụ thực hành</a>
+<a href="#exercise">3. Bài tập thực hành</a>
+<a class="wl-toc-home" href="word-course.html#word-advanced">‹ Mục lục khóa học</a>
+</nav></aside>
+</div></main>
+<footer class="wl-footer"><div class="wl-wrap">Tra Cứu 365 · Tin học thực hành</div></footer>
+</body>
+</html>
