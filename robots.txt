@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://tracuu365.github.io/sitemap.xml
+Sitemap: https://tracuu365.github.io/sitemap-phong-benh.xml
