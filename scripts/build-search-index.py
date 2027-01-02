@@ -386,6 +386,8 @@ def build():
         daily = [catalog[x["id"]] for x in old["daily"] if x["id"] in catalog]
         assert daily and all((ROOT/x["url"]).is_file() for x in catalog.values())
         discover_path.write_text(json.dumps({"daily":daily,"all":[{k:x[k] for k in ("id","title","url")} for x in catalog.values()]},ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+    urls.extend(["tu-vi-la-so.html", "y-te-nguoi-benh.html"])
+    urls.extend(path.name for path in ROOT.glob("dinh-duong-*.html"))
     update_sitemap(urls)
     print(f"Indexed {len(rows)} articles")
 
