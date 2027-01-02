@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lập lá số Tử Vi Đẩu Số theo ngày giờ sinh | Tra Cứu 365</title>
+  <meta name="description" content="Lập lá số Tử Vi theo ngày giờ sinh âm hoặc dương lịch. Xem 12 cung, Mệnh, Thân, 14 chính tinh, Tứ Hóa, Tuần, Triệt và đại hạn.">
+  <link rel="canonical" href="https://tracuu365.github.io/tu-vi-la-so.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tử vi lá số | Tra Cứu 365">
+  <meta property="og:description" content="Nhập ngày giờ sinh để lập lá số Tử Vi Đẩu Số theo âm lịch Việt Nam.">
+  <meta property="og:url" content="https://tracuu365.github.io/tu-vi-la-so.html">
+  <meta property="og:image" content="https://tracuu365.github.io/assets/share.png">
+  <meta name="theme-color" content="#1E4E5F">
+  <link rel="icon" href="tracuu360-icon.svg">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="tu-vi-la-so.css">
+  <script src="theme.js" defer></script>
+  <script src="calendar/am-lich.js" defer></script>
+  <script src="calendar/truc.js" defer></script>
+  <script src="calendar/ngay-gio-tuoi.js" defer></script>
+  <script src="calendar/tu-vi-la-so.js" defer></script>
+  <script src="calendar/tu-vi-la-so-ui.js" defer></script>
+</head>
+<body class="tuvi-page">
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="./"><img src="tracuu360-icon.svg" alt="" width="36" height="36">Tra Cứu 365</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="./">Trang chủ</a>
+        <a href="van-hoa.html">Văn hóa</a>
+        <a href="calendar/">Lịch Việt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap tuvi-main">
+    <nav class="tc-crumbs" aria-label="Đường dẫn">
+      <a href="./">Trang chủ</a> › <a href="van-hoa.html">Văn hóa</a> › <span aria-current="page">Tử vi lá số</span>
+    </nav>
+
+    <section class="tuvi-intro" aria-labelledby="tuvi-heading">
+      <div>
+        <h1 id="tuvi-heading">Tử vi lá số</h1>
+        <p>Lập lá số Tử Vi Đẩu Số theo ngày giờ sinh. Tra vị trí Mệnh, Thân và các sao trên 12 cung.</p>
+      </div>
+      <div class="tuvi-mini-map" aria-hidden="true">
+        <span>Tỵ</span><span>Ngọ</span><span>Mùi</span><span>Thân</span>
+        <span>Thìn</span><b>Địa bàn</b><span>Dậu</span>
+        <span>Mão</span><span>Tuất</span>
+        <span>Dần</span><span>Sửu</span><span>Tý</span><span>Hợi</span>
+      </div>
+    </section>
+
+    <div class="tuvi-workspace">
+      <section class="tuvi-card" aria-labelledby="birth-heading">
+        <h2 id="birth-heading">Thông tin ngày sinh</h2>
+        <form id="tuvi-form" autocomplete="off">
+          <fieldset class="tuvi-fieldset">
+            <legend>Loại lịch</legend>
+            <div class="tuvi-switch">
+              <label><input type="radio" name="calendar" value="solar" checked><span>Dương lịch</span></label>
+              <label><input type="radio" id="tuvi-lunar-mode" name="calendar" value="lunar"><span>Âm lịch</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="tuvi-fieldset" aria-describedby="tuvi-date-hint">
+            <legend id="tuvi-date-legend">Ngày sinh dương lịch</legend>
+            <div class="tuvi-date">
+              <label class="tuvi-field" for="tuvi-day">Ngày<input id="tuvi-day" type="number" inputmode="numeric" min="1" max="31" placeholder="DD" required></label>
+              <label class="tuvi-field" for="tuvi-month">Tháng<input id="tuvi-month" type="number" inputmode="numeric" min="1" max="12" placeholder="MM" required></label>
+              <label class="tuvi-field" for="tuvi-year">Năm<input id="tuvi-year" type="number" inputmode="numeric" min="1976" max="2100" placeholder="YYYY" required></label>
+            </div>
+            <p id="tuvi-date-hint" class="tuvi-hint">Hỗ trợ ngày sinh dương lịch từ 01/01/1976 đến 31/12/2100.</p>
+            <label id="tuvi-leap-field" class="tuvi-check" hidden><input id="tuvi-leap" type="checkbox" disabled> Đây là tháng nhuận</label>
+          </fieldset>
+          <div class="tuvi-pair">
+            <label class="tuvi-field" for="tuvi-time">Giờ sinh
+              <input id="tuvi-time" type="time" required aria-describedby="tuvi-time-hint">
+              <span class="tuvi-hint" id="tuvi-time-hint">Giờ Việt Nam (UTC+7)</span>
+            </label>
+            <label class="tuvi-field" for="tuvi-gender">Giới tính để tính đại hạn
+              <select id="tuvi-gender" required>
+                <option value="">Chọn giới tính</option>
+                <option value="male">Nam</option>
+                <option value="female">Nữ</option>
+              </select>
+            </label>
+          </div>
+          <label class="tuvi-field" for="tuvi-name">Tên hiển thị <span class="tuvi-field-note">(tùy chọn)</span>
+            <input id="tuvi-name" type="text" maxlength="60" placeholder="Tên ghi trên lá số">
+          </label>
+          <details class="tuvi-settings">
+            <summary>Quy ước giờ Tý và tháng nhuận</summary>
+            <div class="tuvi-pair">
+              <label class="tuvi-field" for="tuvi-late-ty">Sinh lúc 23:00–23:59
+                <select id="tuvi-late-ty">
+                  <option value="next">Tính sang ngày kế tiếp</option>
+                  <option value="same">Giữ ngày sinh đã nhập</option>
+                </select>
+              </label>
+              <label class="tuvi-field" for="tuvi-leap-rule">Sinh trong tháng nhuận
+                <select id="tuvi-leap-rule">
+                  <option value="split">Từ ngày 16 dùng tháng kế</option>
+                  <option value="keep">Giữ số tháng nhuận</option>
+                </select>
+              </label>
+            </div>
+            <p class="tuvi-hint">Khi dùng tháng kế để an cung và sao theo tháng, ngày và năm âm lịch vẫn giữ theo lịch.</p>
+          </details>
+          <p id="tuvi-error" class="tuvi-error" role="alert" tabindex="-1" hidden></p>
+          <div class="tuvi-actions">
+            <button type="submit" class="tuvi-button" id="tuvi-submit" disabled>Lập lá số</button>
+            <button type="button" class="tuvi-secondary" id="tuvi-example" disabled>Dùng ngày sinh mẫu</button>
+            <button type="reset" class="tuvi-text-button">Xóa thông tin</button>
+          </div>
+          <p class="tuvi-hint">Thông tin ngày giờ sinh chỉ được xử lý trong trình duyệt.</p>
+          <noscript><p>Bật JavaScript để sử dụng công cụ lập lá số.</p></noscript>
+        </form>
+      </section>
+
+      <aside class="tuvi-guide" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">Cách đọc lá số</h2>
+        <dl>
+          <div><dt>Mệnh và Thân</dt><dd>Ô Mệnh là điểm khởi đầu. Dấu Thân chỉ cung an Thân và có thể nằm ngay trong ô Mệnh.</dd></div>
+          <div><dt>Chính tinh</dt><dd>Tên sao in đậm là chính tinh. “Vô chính diệu” nghĩa là cung ấy không có chính tinh tọa thủ.</dd></div>
+          <div><dt>Đại hạn</dt><dd>Khoảng tuổi dưới mỗi cung dùng tuổi mụ, chia theo từng chặng 10 năm.</dd></div>
+        </dl>
+        <p>Lá số dùng để tìm hiểu Tử Vi Đẩu Số như một nét văn hóa truyền thống.</p>
+        <a href="#tuvi-rules">Xem quy tắc an sao và nguồn đối chiếu</a>
+      </aside>
+
+      <section id="tuvi-result" class="tuvi-result" aria-labelledby="tuvi-result-heading" hidden>
+        <div class="tuvi-result-bar">
+          <div>
+            <h2 id="tuvi-result-heading" tabindex="-1">Lá số Tử Vi</h2>
+            <p>12 cung · 14 chính tinh · 10 phụ tinh · Tứ Hóa · Tuần, Triệt · Đại hạn</p>
+          </div>
+          <button type="button" id="tuvi-print" class="tuvi-secondary">In / Lưu PDF</button>
+        </div>
+        <div class="tuvi-board" id="tuvi-board"></div>
+        <p class="tuvi-chart-note">Tra Cứu 365 · Tử Vi Đẩu Số theo quy ước âm lịch Việt Nam (UTC+7) · Tham khảo văn hóa</p>
+      </section>
+    </div>
+
+    <section class="tuvi-card tuvi-rules" id="tuvi-rules" aria-labelledby="tuvi-rules-heading">
+      <h2 id="tuvi-rules-heading">Quy tắc lập lá số</h2>
+      <ul>
+        <li><strong>Lịch Việt.</strong> Năm Can Chi đổi vào Tết âm lịch. Theo mặc định, giờ sinh từ 23:00 tính sang ngày kế tiếp. Với tháng nhuận, ngày 1–15 dùng số tháng đó, từ ngày 16 dùng số tháng kế tiếp khi an theo tháng.</li>
+        <li><strong>Mệnh, Thân và chính tinh.</strong> Mệnh và Thân được xác định từ tháng và giờ sinh. Ngũ hành cục và ngày âm dùng để an sao Tử Vi, rồi xếp hai vòng Tử Vi và Thiên Phủ.</li>
+        <li><strong>Phụ tinh và Tứ Hóa.</strong> Lá số hiển thị Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Lộc Tồn, Kình Dương, Đà La, Thiên Khôi, Thiên Việt và Thiên Mã. Tứ Hóa theo Can năm dùng bảng Toàn Thư. Dấu Tuần hoặc Triệt được ghi trong cả hai cung tương ứng.</li>
+        <li><strong>Đại hạn.</strong> Khởi tại Mệnh từ tuổi bằng số cục. Dương nam và âm nữ đi thuận theo địa chi. Âm nam và dương nữ đi nghịch.</li>
+      </ul>
+      <p>Nguồn đối chiếu</p>
+      <ul class="tuvi-sources">
+        <li><a href="https://mocthu.vn/sach/tu-vi-dau-so-toan-thu/an-than-menh-cuc-va-chinh-tinh/">Tử Vi Đẩu Số Toàn Thư, phần an Mệnh, Thân và chính tinh</a></li>
+        <li><a href="https://mingliatlas.org/vi/blog/tu-vi/cach-an-phu-tinh">Cách an phụ tinh, Mingli Atlas</a></li>
+        <li><a href="https://amlichvietnam.vn/kien-thuc/tu-vi/tu-hoa-tu-vi-la-gi">Bảng Tứ Hóa theo Toàn Thư</a></li>
+        <li><a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/sao-phu-nhom-c">Cách an Tuần và Triệt</a></li>
+        <li><a href="https://tuvisonhai.com/tu-vi/ngay-am-hay-duong">Đối chiếu giờ Tý và tháng nhuận, Tử Vi Sơn Hải</a></li>
+        <li><a href="https://huyenco.vn/kien-thuc/tu-vi/dai-han-tieu-han-luu-nien">Cách an đại hạn từ cung Mệnh</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>Tra Cứu 365</strong><p>Kiến thức miễn phí, dễ hiểu và có thể kiểm tra.</p></div>
+      <nav aria-label="Liên kết cuối trang"><a href="van-hoa.html">Văn hóa và công cụ tra cứu</a><a href="du-lieu-ca-nhan.html">Dữ liệu trên thiết bị</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
